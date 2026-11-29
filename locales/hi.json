@@ -1,0 +1,141 @@
+{
+  "app": {
+    "name": "मुंशी"
+  },
+  "langPicker": {
+    "title": "अपनी भाषा चुनिए",
+    "subtitle": "इसे बाद में बदल सकते हैं",
+    "continue": "आगे बढ़ें"
+  },
+  "setup": {
+    "title": "लेखक की जानकारी",
+    "writerName": "आपका नाम",
+    "licenceNo": "लाइसेंस नंबर",
+    "district": "ज़िला",
+    "flowTitle": "विस्पर फ़्लो का उपयोग",
+    "flowDesc": "फ़्लो ऐप इंस्टॉल करें और उसे कहानी वाले बॉक्स में टाइप करने दें — या माइक बटन दबाएँ",
+    "flowWordsTitle": "फ़्लो के शब्दकोश में जोड़ने के शब्द",
+    "flowWordsCopy": "शब्द सूची कॉपी करें",
+    "flowCopied": "कॉपी हो गया",
+    "save": "सहेजें",
+    "later": "बाद में"
+  },
+  "workspace": {
+    "storyLabel": "कहानी",
+    "storyPlaceholder": "समस्या बोलिए…",
+    "listen": "सुनिए",
+    "stopListening": "रोकें",
+    "voiceSourceBrowser": "ब्राउज़र माइक",
+    "voiceSourceFlowApp": "विस्पर फ़्लो",
+    "voiceSourceFlowApi": "फ़्लो एपीआई",
+    "munshiTitle": "मुंशी",
+    "replyPlaceholder": "मुंशी के जवाब यहाँ दिखेंगे",
+    "thinking": "सोच रहा हूँ…",
+    "storyTitle": "कहानी",
+    "suggestionTitle": "फ़ॉर्म का सुझाव",
+    "formTitle": "फ़ॉर्म",
+    "bottomActionListening": "समझिए",
+    "bottomActionChoosing": "फ़ॉर्म चुनें",
+    "bottomActionFilling": "भरें",
+    "bottomActionPreview": "पूर्वावलोकन",
+    "newSession": "नया",
+    "changeForm": "फ़ॉर्म बदलें",
+    "commandHint": "कहिए: हाँ · नहीं · प्रिंट · नया · फ़ॉर्म बदलें · पूर्ववत · रोकें"
+  },
+  "suggest": {
+    "bestMatch": "सबसे उपयुक्त",
+    "alternatives": "विकल्प",
+    "reasonLabel": "क्यों",
+    "accept": "हाँ, इसे भरें",
+    "noneFit": "कोई फ़ॉर्म उपयुक्त नहीं",
+    "noneFitQuestion": "सादा आवेदन पत्र बनाएँ?",
+    "fallbackLetter": "सादा आवेदन पत्र",
+    "understoodLabel": "मैंने जो सुना",
+    "confidenceLabel": "भरोसा"
+  },
+  "form": {
+    "showOriginal": "मूल दिखाएँ",
+    "hideOriginal": "मूल छिपाएँ",
+    "formLanguage": "फ़ॉर्म की भाषा",
+    "formLangHi": "हिन्दी",
+    "formLangEn": "अंग्रेज़ी",
+    "verifiedBadge": "आधिकारिक फ़ॉर्म से मिलान जाँचा गया",
+    "modelledBadge": "आधिकारिक फ़ॉर्म के आधार पर बनाया गया",
+    "fieldRequired": "आवश्यक",
+    "fieldOptional": "वैकल्पिक",
+    "statusOk": "भरा गया",
+    "statusUnsure": "संदेह",
+    "statusMissing": "बाकी",
+    "charCount": "{max} में से {count} अक्षर"
+  },
+  "ask": {
+    "printNow": "अभी प्रिंट करें",
+    "missingOne": "एक चीज़ अभी बाकी है",
+    "readyToPrint": "प्रिंट के लिए तैयार",
+    "printAnyway": "फिर भी प्रिंट करें",
+    "cancel": "रद्द करें"
+  },
+  "preview": {
+    "title": "प्रिंट पूर्वावलोकन",
+    "print": "प्रिंट करें",
+    "back": "वापस",
+    "declaration": "लेखक ने इस पृष्ठ को बोली गई बातों से मिलाकर जाँचा है। दूसरे पृष्ठ पर दस्तावेज़ और जमा करने का स्थान लिखा है।"
+  },
+  "portal": {
+    "title": "ऑनलाइन जमा करना",
+    "intro": "यह फ़ॉर्म सरकारी पोर्टल पर भरा जाता है। चरणों का पालन करें और एंट्री शीट से हर मान कॉपी करें",
+    "openPortal": "पोर्टल खोलें",
+    "entrySheet": "पोर्टल एंट्री शीट",
+    "entrySheetDesc": "पोर्टल के फ़ील्ड उसी क्रम में, टाइप करने या बोलने के लिए तैयार",
+    "stepOf": "चरण {total} में से {n}"
+  },
+  "today": {
+    "title": "आज",
+    "empty": "अभी कोई सत्र नहीं",
+    "reopen": "फिर खोलें",
+    "delete": "हटाएँ",
+    "statusFilling": "भरा जा रहा है",
+    "statusPrinted": "प्रिंट हो गया"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "close": "बंद करें",
+    "uiLanguage": "ऐप की भाषा",
+    "formLanguage": "फ़ॉर्म की भाषा",
+    "voiceOn": "आवाज़ में जवाब चालू",
+    "voiceOff": "आवाज़ में जवाब बंद",
+    "textSize": "अक्षर का आकार",
+    "text100": "100%",
+    "text125": "125%",
+    "text150": "150%",
+    "writerSection": "लेखक"
+  },
+  "errors": {
+    "aiKeyNotSet": "एआई कुंजी सेट नहीं है। नमूना आज़माएँ",
+    "trySample": "नमूना आज़माएँ",
+    "sampleBadge": "नमूना",
+    "offline": "इंटरनेट नहीं है। आपके शब्द सहेजे गए हैं; कनेक्शन लौटते ही मैं आगे बढ़ूँगा",
+    "retry": "फिर कोशिश करें",
+    "apiError": "कोई जवाब नहीं आया। फिर कोशिश करें?",
+    "noVoiceNotice": "इस ब्राउज़र में आवाज़ नहीं है, जवाब लिखे रूप में दिखेंगे",
+    "micDenied": "माइक्रोफ़ोन अवरुद्ध है — पता पट्टी में अनुमति दें",
+    "micUnsupported": "इस ब्राउज़र में माइक्रोफ़ोन समर्थन नहीं है, टाइप करें"
+  },
+  "readback": {
+    "filledOne": "{label}: {value}",
+    "confirm": "सही है?",
+    "askMissing": "{label} बताइए",
+    "corrected": "{label} {value} किया। सही है?",
+    "unsureNotice": "{label} पर संदेह है — कृपया दोबारा बोलिए",
+    "lengthError": "{label} में {got} अंक आए, {want} चाहिए। दोबारा बताइए",
+    "heardRepeat": "मैंने इतना सुना: {text}। कृपया दोबारा बोलिए",
+    "printConfirm": "एक चीज़ बाकी है: {label}। फिर भी प्रिंट करें?",
+    "printReady": "फ़ॉर्म तैयार है",
+    "nextVillager": "पिछला फ़ॉर्म सहेजा गया। अगले गाँव वाले के बारे में बताइए",
+    "noForm": "इसके लिए कोई फ़ॉर्म उपयुक्त नहीं है। सादा आवेदन पत्र बनाएँ?",
+    "secondProblem": "एक दूसरी समस्या भी है: {topic}। उसके लिए अलग फ़ॉर्म भरें?",
+    "contradiction": "पहले '{prev}' कहा था, अब '{now}'। कौन सा सही है?",
+    "switchedForm": "{form} खोला",
+    "valueReplaced": "{label} बदल दिया। सही है?"
+  }
+}

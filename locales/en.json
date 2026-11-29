@@ -1,0 +1,141 @@
+{
+  "app": {
+    "name": "Munshi"
+  },
+  "langPicker": {
+    "title": "Choose your language",
+    "subtitle": "You can change it later",
+    "continue": "Continue"
+  },
+  "setup": {
+    "title": "Writer profile",
+    "writerName": "Your name",
+    "licenceNo": "Licence number",
+    "district": "District",
+    "flowTitle": "Using Wispr Flow",
+    "flowDesc": "Install the Flow app and let it type into the story box — or use the mic button",
+    "flowWordsTitle": "Words to add to Flow's dictionary",
+    "flowWordsCopy": "Copy word list",
+    "flowCopied": "Copied",
+    "save": "Save",
+    "later": "Later"
+  },
+  "workspace": {
+    "storyLabel": "Story",
+    "storyPlaceholder": "Speak the problem…",
+    "listen": "Listen",
+    "stopListening": "Stop",
+    "voiceSourceBrowser": "Browser mic",
+    "voiceSourceFlowApp": "Wispr Flow",
+    "voiceSourceFlowApi": "Flow API",
+    "munshiTitle": "Munshi",
+    "replyPlaceholder": "Munshi's replies appear here",
+    "thinking": "Thinking…",
+    "storyTitle": "The story",
+    "suggestionTitle": "Form suggestion",
+    "formTitle": "The form",
+    "bottomActionListening": "Understand",
+    "bottomActionChoosing": "Choose form",
+    "bottomActionFilling": "Fill",
+    "bottomActionPreview": "Preview",
+    "newSession": "New",
+    "changeForm": "Change form",
+    "commandHint": "Say: yes · no · print · new · change form · undo · stop"
+  },
+  "suggest": {
+    "bestMatch": "Best match",
+    "alternatives": "Alternatives",
+    "reasonLabel": "Why",
+    "accept": "Yes, fill it",
+    "noneFit": "No form fits",
+    "noneFitQuestion": "Make a plain application letter?",
+    "fallbackLetter": "Plain application letter",
+    "understoodLabel": "What I heard",
+    "confidenceLabel": "confidence"
+  },
+  "form": {
+    "showOriginal": "Show original",
+    "hideOriginal": "Hide original",
+    "formLanguage": "Form language",
+    "formLangHi": "Hindi",
+    "formLangEn": "English",
+    "verifiedBadge": "Verified against official form",
+    "modelledBadge": "Modelled on official form",
+    "fieldRequired": "required",
+    "fieldOptional": "optional",
+    "statusOk": "filled",
+    "statusUnsure": "unsure",
+    "statusMissing": "missing",
+    "charCount": "{count} of {max} characters"
+  },
+  "ask": {
+    "printNow": "Print now",
+    "missingOne": "One thing is still missing",
+    "readyToPrint": "Ready to print",
+    "printAnyway": "Print anyway",
+    "cancel": "Cancel"
+  },
+  "preview": {
+    "title": "Print preview",
+    "print": "Print",
+    "back": "Back",
+    "declaration": "The writer checked this page against what was said. Page two lists documents and where to submit."
+  },
+  "portal": {
+    "title": "Filing online",
+    "intro": "This form is filed on a government portal. Follow the steps and copy each value from the entry sheet",
+    "openPortal": "Open the portal",
+    "entrySheet": "Portal entry sheet",
+    "entrySheetDesc": "The portal's fields in its order, ready to type or read out",
+    "stepOf": "Step {n} of {total}"
+  },
+  "today": {
+    "title": "Today",
+    "empty": "No sessions yet",
+    "reopen": "Reopen",
+    "delete": "Delete",
+    "statusFilling": "filling",
+    "statusPrinted": "printed"
+  },
+  "settings": {
+    "title": "Settings",
+    "close": "Close",
+    "uiLanguage": "App language",
+    "formLanguage": "Form language",
+    "voiceOn": "Voice replies on",
+    "voiceOff": "Voice replies off",
+    "textSize": "Text size",
+    "text100": "100%",
+    "text125": "125%",
+    "text150": "150%",
+    "writerSection": "Writer"
+  },
+  "errors": {
+    "aiKeyNotSet": "AI key not set. Try the sample",
+    "trySample": "Try the sample",
+    "sampleBadge": "Sample",
+    "offline": "No internet. Your words are saved; I'll continue when it reconnects",
+    "retry": "Retry",
+    "apiError": "No reply came. Try again?",
+    "noVoiceNotice": "No voice in this browser, replies will show as text",
+    "micDenied": "Microphone blocked — allow it in the address bar",
+    "micUnsupported": "This browser has no microphone support, type instead"
+  },
+  "readback": {
+    "filledOne": "{label}: {value}",
+    "confirm": "Is that right?",
+    "askMissing": "Please tell me the {label}",
+    "corrected": "{label} changed to {value}. Is that right?",
+    "unsureNotice": "{label} is unsure — please say it again",
+    "lengthError": "{label} has {got} digits, {want} needed. Please say it again",
+    "heardRepeat": "This is what I heard: {text}. Please say it again",
+    "printConfirm": "One thing is still missing: {label}. Print anyway?",
+    "printReady": "The form is ready",
+    "nextVillager": "Previous form saved. Tell me about the next villager",
+    "noForm": "No form fits this. Make a plain application letter?",
+    "secondProblem": "There is a second problem: {topic}. Fill a separate form for it?",
+    "contradiction": "Earlier you said '{prev}', now '{now}'. Which is right?",
+    "switchedForm": "Opened {form}",
+    "valueReplaced": "{label} replaced. Is that right?"
+  }
+}

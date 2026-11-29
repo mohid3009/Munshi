@@ -1,0 +1,83 @@
+{
+  "id": "electricity_bill_revision",
+  "name": { "hi": "बिजली बिल संशोधन", "en": "Electricity bill revision" },
+  "useWhen": {
+    "hi": "बिजली का बिल गलत आया हो या उसमें संशोधन चाहिए",
+    "en": "An electricity bill is wrong or needs a revision"
+  },
+  "submitTo": {
+    "hi": "संबंधित बिजली वितरण निगम (पीवीवीएनएल) या हेल्पलाइन 1912",
+    "en": "The concerned discom (PVVNL) or helpline 1912"
+  },
+  "sections": [
+    {
+      "title": { "hi": "उपभोक्ता का विवरण", "en": "Consumer" },
+      "fields": [
+        {
+          "key": "account_no",
+          "label": { "hi": "खाता संख्या", "en": "Account number" },
+          "type": "digits",
+          "length": 10,
+          "required": true
+        },
+        {
+          "key": "consumer_name",
+          "label": { "hi": "उपभोक्ता का नाम", "en": "Consumer's name" },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "address",
+          "label": { "hi": "पता", "en": "Address" },
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": { "hi": "बिल का विवरण", "en": "Bill details" },
+      "fields": [
+        {
+          "key": "bill_month",
+          "label": { "hi": "बिल का महीना", "en": "Bill month" },
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "billed_amount",
+          "label": { "hi": "बिल की राशि (रुपये)", "en": "Billed amount (rupees)" },
+          "type": "digits",
+          "maxLength": 7,
+          "required": true
+        },
+        {
+          "key": "meter_reading",
+          "label": { "hi": "मीटर रीडिंग", "en": "Meter reading" },
+          "type": "digits",
+          "maxLength": 7,
+          "required": false
+        },
+        {
+          "key": "reason",
+          "label": { "hi": "संशोधन का कारण", "en": "Reason for the revision" },
+          "type": "longtext",
+          "maxLength": 500,
+          "required": true
+        }
+      ]
+    }
+  ],
+  "documents": [
+    { "hi": "विवादित बिल", "en": "The disputed bill" },
+    { "hi": "पिछली भुगतान रसीदें", "en": "Last paid receipts" },
+    { "hi": "मीटर की फ़ोटो", "en": "Photo of the meter" },
+    { "hi": "आधार कार्ड", "en": "Aadhaar card" }
+  ],
+  "source": {
+    "url": "https://pvvnl.org/uploads/How-to-register-Bill-Revision-Complaint.pdf",
+    "retrievedOn": "2026-11-28",
+    "version": "draft from PRD 12.3",
+    "verified": false
+  },
+  "filedOnline": false
+}

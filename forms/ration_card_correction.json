@@ -1,0 +1,92 @@
+{
+  "id": "ration_card_correction",
+  "name": { "hi": "राशन कार्ड संशोधन", "en": "Ration card correction" },
+  "useWhen": {
+    "hi": "राशन कार्ड में नाम, उम्र, संबंध या पता सुधारना हो",
+    "en": "A name, age, relation or address on a ration card needs correcting"
+  },
+  "submitTo": {
+    "hi": "खाद्य एवं रसद विभाग कार्यालय या fcs.up.gov.in",
+    "en": "Food and Civil Supplies office or fcs.up.gov.in"
+  },
+  "sections": [
+    {
+      "title": { "hi": "कार्ड का विवरण", "en": "Card details" },
+      "fields": [
+        {
+          "key": "ration_card_no",
+          "label": { "hi": "राशन कार्ड नंबर", "en": "Ration card number" },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "head_of_family",
+          "label": { "hi": "परिवार के मुखिया का नाम", "en": "Head of family" },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "member_name",
+          "label": { "hi": "सदस्य का नाम", "en": "Member's name" },
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": { "hi": "क्या सुधारना है", "en": "What to correct" },
+      "fields": [
+        {
+          "key": "field_to_correct",
+          "label": { "hi": "कौन सी जानकारी सुधारनी है", "en": "Which detail to correct" },
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "value": "name", "label": { "hi": "नाम", "en": "Name" } },
+            { "value": "age", "label": { "hi": "उम्र", "en": "Age" } },
+            { "value": "relation", "label": { "hi": "संबंध", "en": "Relation" } },
+            { "value": "address", "label": { "hi": "पता", "en": "Address" } }
+          ]
+        },
+        {
+          "key": "wrong_value",
+          "label": { "hi": "कार्ड में अभी जो लिखा है", "en": "Value on the card now" },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "correct_value",
+          "label": { "hi": "सही जानकारी", "en": "Correct value" },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "aadhaar",
+          "label": { "hi": "आधार नंबर", "en": "Aadhaar number" },
+          "type": "digits",
+          "length": 12,
+          "required": true
+        },
+        {
+          "key": "reason",
+          "label": { "hi": "सुधार का कारण", "en": "Reason for the correction" },
+          "type": "longtext",
+          "maxLength": 500,
+          "required": false
+        }
+      ]
+    }
+  ],
+  "documents": [
+    { "hi": "राशन कार्ड की प्रतिलिपि", "en": "Copy of the ration card" },
+    { "hi": "सभी सदस्यों का आधार", "en": "Aadhaar of all members" },
+    { "hi": "सही विवरण का प्रमाण", "en": "Proof of the correct detail" }
+  ],
+  "source": {
+    "url": "https://fcs.up.gov.in",
+    "retrievedOn": "2026-11-28",
+    "version": "draft from PRD 12.2",
+    "verified": false
+  },
+  "filedOnline": false
+}

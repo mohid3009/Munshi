@@ -1,0 +1,218 @@
+{
+  "id": "jansunwai_complaint",
+  "name": { "hi": "जनसुनवाई शिकायत", "en": "Jansunwai complaint" },
+  "useWhen": {
+    "hi": "पेंशन, योजना का भुगतान या कोई सेवा रुक जाए या देर हो जाए",
+    "en": "Pension, scheme payment or a service has stopped or is delayed"
+  },
+  "submitTo": {
+    "hi": "जनसुनवाई पोर्टल या तहसील कार्यालय",
+    "en": "Jansunwai portal or tehsil office"
+  },
+  "sections": [
+    {
+      "title": { "hi": "आवेदक का विवरण", "en": "Applicant" },
+      "fields": [
+        {
+          "key": "applicant_name",
+          "label": { "hi": "आवेदक का नाम", "en": "Applicant's name" },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "relation_name",
+          "label": { "hi": "पिता या पति का नाम", "en": "Father's or husband's name" },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "mobile",
+          "label": { "hi": "मोबाइल नंबर", "en": "Mobile number" },
+          "type": "digits",
+          "length": 10,
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": { "hi": "स्थान", "en": "Place" },
+      "fields": [
+        {
+          "key": "district",
+          "label": { "hi": "ज़िला", "en": "District" },
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "value": "agra", "label": { "hi": "आगरा", "en": "Agra" } },
+            { "value": "aligarh", "label": { "hi": "अलीगढ़", "en": "Aligarh" } },
+            { "value": "ambedkar_nagar", "label": { "hi": "अम्बेडकर नगर", "en": "Ambedkar Nagar" } },
+            { "value": "amethi", "label": { "hi": "अमेठी", "en": "Amethi" } },
+            { "value": "amroha", "label": { "hi": "अमरोहा", "en": "Amroha" } },
+            { "value": "auraiya", "label": { "hi": "औरैया", "en": "Auraiya" } },
+            { "value": "ayodhya", "label": { "hi": "अयोध्या", "en": "Ayodhya" } },
+            { "value": "azamgarh", "label": { "hi": "आज़मगढ़", "en": "Azamgarh" } },
+            { "value": "baghpat", "label": { "hi": "बागपत", "en": "Baghpat" } },
+            { "value": "bahraich", "label": { "hi": "बहराइच", "en": "Bahraich" } },
+            { "value": "ballia", "label": { "hi": "बलिया", "en": "Ballia" } },
+            { "value": "balrampur", "label": { "hi": "बलरामपुर", "en": "Balrampur" } },
+            { "value": "banda", "label": { "hi": "बांदा", "en": "Banda" } },
+            { "value": "barabanki", "label": { "hi": "बाराबंकी", "en": "Barabanki" } },
+            { "value": "bareilly", "label": { "hi": "बरेली", "en": "Bareilly" } },
+            { "value": "basti", "label": { "hi": "बस्ती", "en": "Basti" } },
+            { "value": "bhadohi", "label": { "hi": "भदोही", "en": "Bhadohi" } },
+            { "value": "bijnor", "label": { "hi": "बिजनौर", "en": "Bijnor" } },
+            { "value": "budaun", "label": { "hi": "बदायूँ", "en": "Budaun" } },
+            { "value": "bulandshahr", "label": { "hi": "बुलंदशहर", "en": "Bulandshahr" } },
+            { "value": "chandauli", "label": { "hi": "चंदौली", "en": "Chandauli" } },
+            { "value": "chitrakoot", "label": { "hi": "चित्रकूट", "en": "Chitrakoot" } },
+            { "value": "deoria", "label": { "hi": "देवरिया", "en": "Deoria" } },
+            { "value": "etah", "label": { "hi": "एटा", "en": "Etah" } },
+            { "value": "etawah", "label": { "hi": "इटावा", "en": "Etawah" } },
+            { "value": "farrukhabad", "label": { "hi": "फ़र्रुख़ाबाद", "en": "Farrukhabad" } },
+            { "value": "fatehpur", "label": { "hi": "फ़तेहपुर", "en": "Fatehpur" } },
+            { "value": "firozabad", "label": { "hi": "फ़िरोज़ाबाद", "en": "Firozabad" } },
+            { "value": "gautam_buddha_nagar", "label": { "hi": "गौतम बुद्ध नगर", "en": "Gautam Buddha Nagar" } },
+            { "value": "ghaziabad", "label": { "hi": "ग़ाज़ियाबाद", "en": "Ghaziabad" } },
+            { "value": "ghazipur", "label": { "hi": "ग़ाज़ीपुर", "en": "Ghazipur" } },
+            { "value": "gonda", "label": { "hi": "गोंडा", "en": "Gonda" } },
+            { "value": "gorakhpur", "label": { "hi": "गोरखपुर", "en": "Gorakhpur" } },
+            { "value": "hamirpur", "label": { "hi": "हमीरपुर", "en": "Hamirpur" } },
+            { "value": "hapur", "label": { "hi": "हापुड़", "en": "Hapur" } },
+            { "value": "hardoi", "label": { "hi": "हरदोई", "en": "Hardoi" } },
+            { "value": "hathras", "label": { "hi": "हाथरस", "en": "Hathras" } },
+            { "value": "jalaun", "label": { "hi": "जालौन", "en": "Jalaun" } },
+            { "value": "jaunpur", "label": { "hi": "जौनपुर", "en": "Jaunpur" } },
+            { "value": "jhansi", "label": { "hi": "झांसी", "en": "Jhansi" } },
+            { "value": "kannauj", "label": { "hi": "कन्नौज", "en": "Kannauj" } },
+            { "value": "kanpur_dehat", "label": { "hi": "कानपुर देहात", "en": "Kanpur Dehat" } },
+            { "value": "kanpur_nagar", "label": { "hi": "कानपुर नगर", "en": "Kanpur Nagar" } },
+            { "value": "kasganj", "label": { "hi": "कासगंज", "en": "Kasganj" } },
+            { "value": "kaushambi", "label": { "hi": "कौशाम्बी", "en": "Kaushambi" } },
+            { "value": "kushinagar", "label": { "hi": "कुशीनगर", "en": "Kushinagar" } },
+            { "value": "lakhimpur_kheri", "label": { "hi": "लखीमपुर खीरी", "en": "Lakhimpur Kheri" } },
+            { "value": "lalitpur", "label": { "hi": "ललितपुर", "en": "Lalitpur" } },
+            { "value": "lucknow", "label": { "hi": "लखनऊ", "en": "Lucknow" } },
+            { "value": "maharajganj", "label": { "hi": "महराजगंज", "en": "Maharajganj" } },
+            { "value": "mahoba", "label": { "hi": "महोबा", "en": "Mahoba" } },
+            { "value": "mainpuri", "label": { "hi": "मैनपुरी", "en": "Mainpuri" } },
+            { "value": "mathura", "label": { "hi": "मथुरा", "en": "Mathura" } },
+            { "value": "mau", "label": { "hi": "मऊ", "en": "Mau" } },
+            { "value": "meerut", "label": { "hi": "मेरठ", "en": "Meerut" } },
+            { "value": "mirzapur", "label": { "hi": "मिर्ज़ापुर", "en": "Mirzapur" } },
+            { "value": "moradabad", "label": { "hi": "मुरादाबाद", "en": "Moradabad" } },
+            { "value": "muzaffarnagar", "label": { "hi": "मुज़फ़्फ़रनगर", "en": "Muzaffarnagar" } },
+            { "value": "pilibhit", "label": { "hi": "पीलीभीत", "en": "Pilibhit" } },
+            { "value": "pratapgarh", "label": { "hi": "प्रतापगढ़", "en": "Pratapgarh" } },
+            { "value": "prayagraj", "label": { "hi": "प्रयागराज", "en": "Prayagraj" } },
+            { "value": "raebareli", "label": { "hi": "रायबरेली", "en": "Raebareli" } },
+            { "value": "rampur", "label": { "hi": "रामपुर", "en": "Rampur" } },
+            { "value": "saharanpur", "label": { "hi": "सहारनपुर", "en": "Saharanpur" } },
+            { "value": "sambhal", "label": { "hi": "संभल", "en": "Sambhal" } },
+            { "value": "sant_kabir_nagar", "label": { "hi": "संत कबीर नगर", "en": "Sant Kabir Nagar" } },
+            { "value": "shahjahanpur", "label": { "hi": "शाहजहाँपुर", "en": "Shahjahanpur" } },
+            { "value": "shamli", "label": { "hi": "शामली", "en": "Shamli" } },
+            { "value": "shravasti", "label": { "hi": "श्रावस्ती", "en": "Shravasti" } },
+            { "value": "siddharthnagar", "label": { "hi": "सिद्धार्थनगर", "en": "Siddharthnagar" } },
+            { "value": "sitapur", "label": { "hi": "सीतापुर", "en": "Sitapur" } },
+            { "value": "sonbhadra", "label": { "hi": "सोनभद्र", "en": "Sonbhadra" } },
+            { "value": "sultanpur", "label": { "hi": "सुल्तानपुर", "en": "Sultanpur" } },
+            { "value": "unnao", "label": { "hi": "उन्नाव", "en": "Unnao" } },
+            { "value": "varanasi", "label": { "hi": "वाराणसी", "en": "Varanasi" } }
+          ]
+        },
+        {
+          "key": "tehsil",
+          "label": { "hi": "तहसील", "en": "Tehsil" },
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "village",
+          "label": { "hi": "गाँव", "en": "Village" },
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": { "hi": "पेंशन का विवरण", "en": "Pension details" },
+      "fields": [
+        {
+          "key": "pension_id",
+          "label": { "hi": "पेंशन आईडी", "en": "Pension ID" },
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": { "hi": "शिकायत", "en": "Complaint" },
+      "fields": [
+        {
+          "key": "subject",
+          "label": { "hi": "विषय", "en": "Subject" },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "description",
+          "label": { "hi": "समस्या का विवरण", "en": "Description of the problem" },
+          "type": "longtext",
+          "maxLength": 1000,
+          "required": true
+        }
+      ]
+    }
+  ],
+  "documents": [
+    { "hi": "आधार कार्ड", "en": "Aadhaar card" },
+    { "hi": "बैंक पासबुक की प्रतिलिपि", "en": "Copy of bank passbook" },
+    { "hi": "पेंशन आईडी या पिछले भुगतान का प्रमाण", "en": "Pension ID or proof of the last payment" },
+    { "hi": "आयु प्रमाण", "en": "Age proof" }
+  ],
+  "source": {
+    "url": "https://jansunwai.up.nic.in",
+    "retrievedOn": "2026-11-28",
+    "version": "draft from PRD 12.1",
+    "verified": false
+  },
+  "filedOnline": true,
+  "portalUrl": "https://jansunwai.up.nic.in",
+  "onlineGuide": [
+    {
+      "title": { "hi": "मोबाइल नंबर और ओटीपी", "en": "Mobile number and OTP" },
+      "detail": {
+        "hi": "पोर्टल पर अपना मोबाइल नंबर डालें और आए हुए ओटीपी से पंजीकरण पूरा करें।",
+        "en": "Enter your mobile number on the portal and complete registration with the OTP you receive."
+      }
+    },
+    {
+      "title": { "hi": "ज़िला और विभाग", "en": "District and department" },
+      "detail": {
+        "hi": "शिकायत के लिए अपना ज़िला और संबंधित विभाग चुनें।",
+        "en": "Choose your district and the department the complaint is about."
+      }
+    },
+    {
+      "title": { "hi": "समस्या लिखें", "en": "Describe the problem" },
+      "detail": {
+        "hi": "समस्या छोटे वाक्यों में लिखें: क्या हुआ, कब से हुआ और आप क्या चाहते हैं।",
+        "en": "Describe the problem in short sentences: what happened, since when, and what you need."
+      }
+    },
+    {
+      "title": { "hi": "दस्तावेज़ जोड़ें", "en": "Attach documents" },
+      "detail": {
+        "hi": "माँगे गए दस्तावेज़ अपलोड करें और जमा करने से पहले हर जानकारी जाँच लें।",
+        "en": "Upload the documents asked for and check every detail before submitting."
+      }
+    },
+    {
+      "title": { "hi": "शिकायत आईडी नोट करें", "en": "Note the complaint ID" },
+      "detail": {
+        "hi": "जमा करने के बाद मिली शिकायत संख्या लिख लें; उसी से स्थिति देखी जा सकती है।",
+        "en": "Write down the complaint number you receive after submitting; you can track the status with it."
+      }
+    }
+  ]
+}
