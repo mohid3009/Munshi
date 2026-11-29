@@ -1,0 +1,52 @@
+// Flow dictionary words (FR-5, FR-9 of the demo plan): scheme names, officer
+// titles and demo places so Flow types them correctly. Shown as a copyable
+// list on the setup card and sent as dictionary_context to the Flow API.
+export const FLOW_DICTIONARY_WORDS: readonly string[] = [
+  // Demo people and places (PRD script)
+  'Ram Dei',
+  'राम देई',
+  'Shyam Lal',
+  'श्याम लाल',
+  'Sarai',
+  'सराय',
+  'Mohanlalganj',
+  'मोहनलालगंज',
+  'Lucknow',
+  'लखनऊ',
+  // Schemes and services
+  'jansunwai',
+  'जनसुनवाई',
+  'Aadhaar',
+  'आधार',
+  'pension',
+  'पेंशन',
+  'वृद्धावस्था पेंशन',
+  'ration card',
+  'राशन कार्ड',
+  'NFSA',
+  'बिजली बिल',
+  'UPPCL',
+  'पैसा',
+  'हितग्राही',
+  // Officer and office titles
+  'tehsil',
+  'तहसील',
+  'लेखपाल',
+  'बीडीओ',
+  'डीएम',
+  'विधायक',
+  'अधिकारी',
+  'सचिव',
+  // Common words Flow might mangle
+  'आवेदन',
+  'आवेदिका',
+  'शिकायत',
+  'भुगतान',
+  'बहाल',
+  'संशोधन',
+  'आवाज़',
+  'awaz',
+  'मुंशी',
+  'arzi',
+  'अर्ज़ी',
+]
