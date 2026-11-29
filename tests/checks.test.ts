@@ -433,13 +433,13 @@ describe('SuggestResponseSchema', () => {
     expect(result.success).toBe(false)
   })
 
-  it('rejects an empty suggestions array', () => {
+  it('accepts an empty suggestions array (FR-13: ask to repeat, never guess)', () => {
     const result = SuggestResponseSchema.safeParse({
       requestId: 'r_1',
       suggestions: [],
       understood: 'x',
     })
-    expect(result.success).toBe(false)
+    expect(result.success).toBe(true)
   })
 
   it('rejects more than three suggestions', () => {

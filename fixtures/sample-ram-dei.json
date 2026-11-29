@@ -1,0 +1,63 @@
+{
+  "entries": [
+    {
+      "kind": "suggest",
+      "match": "pension chaar mahine se band hai",
+      "response": {
+        "suggestions": [
+          { "formId": "jansunwai_complaint", "reason": "पेंशन रुकने की शिकायत", "confidence": 0.86 },
+          { "formId": "ration_card_correction", "reason": "राशन कार्ड का विवरण बदलना", "confidence": 0.07 },
+          { "formId": "electricity_bill_revision", "reason": "बिजली बिल में संशोधन", "confidence": 0.03 }
+        ],
+        "understood": "राम देई की वृद्धावस्था पेंशन पाँच महीने से बंद है",
+        "facts": ["राम देई", "पाँच महीने", "सराय", "श्याम लाल"]
+      }
+    },
+    {
+      "kind": "fill",
+      "match": "pension chaar mahine",
+      "response": {
+        "values": {
+          "applicant_name": { "value": "राम देवी", "status": "ok", "heard": "Ram Devi" },
+          "relation_name": { "value": "श्याम लाल", "status": "ok", "heard": "Shyam Lal" },
+          "village": { "value": "सराय", "status": "ok", "heard": "gaon Sarai" },
+          "description": {
+            "value": "आवेदिका राम देवी, पति श्याम लाल, गाँव सराय, की वृद्धावस्था पेंशन पाँच माह से बंद है। कृपया भुगतान बहाल करने का कष्ट करें।",
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "kind": "fill",
+      "match": "nau aath saat",
+      "response": {
+        "values": {
+          "mobile": {
+            "value": "nau aath saat chhe paanch chaar teen do ek shunya",
+            "status": "ok",
+            "heard": "nau aath saat chhe paanch chaar teen do ek shunya"
+          }
+        }
+      }
+    },
+    {
+      "kind": "fill",
+      "match": "devi nahi",
+      "response": {
+        "values": {
+          "applicant_name": { "value": "राम देई", "status": "ok", "heard": "Ram Dei" }
+        }
+      }
+    },
+    {
+      "kind": "fill",
+      "match": "lucknow",
+      "response": {
+        "values": {
+          "district": { "value": "लखनऊ", "status": "ok", "heard": "Lucknow" }
+        }
+      }
+    }
+  ]
+}
