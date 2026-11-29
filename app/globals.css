@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens — first draft from the PRD section 11.2 colour table.
+ * Tailwind v4 CSS-first config: every --color-* here generates utilities
+ * like bg-sand-50, text-charcoal-900, border-sand-300, …
+ * A later design work package (WP2) refines these against DESIGN.md.
+ */
+@theme {
+  --color-sand-50: #f7f3ec;
+  --color-sand-100: #efe7da;
+  --color-sand-300: #d9cbb4;
+  --color-stone-500: #7a7268;
+  --color-charcoal-900: #1f1f1f;
+  --color-charcoal-600: #4a4640;
+  --color-ok: #2e6b3f;
+  --color-unsure: #8a5a00;
+  --color-missing: #a3362b;
+}
