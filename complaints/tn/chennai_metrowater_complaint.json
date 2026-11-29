@@ -1,0 +1,90 @@
+{
+  "id": "chennai_metrowater_complaint",
+  "state": "tn",
+  "category": "water",
+  "titles": {
+    "en": "Chennai Metrowater complaint (water supply and sewerage)",
+    "ta": "சென்னை குடிநீர் வாரியப் புகார் (குடிநீர், கழிவுநீர்)",
+    "hi": "चेन्नई मेट्रोवाटर शिकायत (पानी और सीवरेज)"
+  },
+  "summary": {
+    "en": "No water, dirty water, leaks or sewer overflow inside Chennai. Outside Chennai this board does not apply.",
+    "ta": "சென்னைக்குள் குடிநீர் வராதது, அசுத்த நீர், கசிவு அல்லது கழிவுநீர் வழிதல். சென்னைக்கு வெளியே இந்த வாரியம் பொருந்தாது.",
+    "hi": "चेन्नई में पानी न आना, गंदा पानी, रिसाव या सीवर ओवरफ़्लो। चेन्नई के बाहर यह बोर्ड लागू नहीं।"
+  },
+  "keywords": [
+    "water", "metrowater", "drinking water", "sewage", "sewer", "drainage", "leak", "tanker", "thanni", "thanni varala", "kazhivu neer", "cmwssb",
+    "குடிநீர்", "தண்ணீர்", "கழிவுநீர்", "சாக்கடை", "குழாய்", "சென்னை"
+  ],
+  "authority": {
+    "name": {
+      "en": "Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB)",
+      "ta": "சென்னை பெருநகர குடிநீர் வழங்கல் மற்றும் கழிவுநீரகற்று வாரியம்",
+      "hi": "चेन्नई महानगर जल आपूर्ति और सीवरेज बोर्ड (CMWSSB)"
+    },
+    "level": "district"
+  },
+  "channels": [
+    {
+      "type": "helpline",
+      "label": { "en": "Complaint cell", "ta": "புகார் பிரிவு", "hi": "शिकायत प्रकोष्ठ" },
+      "phone": "044-4567 4567",
+      "hours": "24x7"
+    },
+    {
+      "type": "helpline",
+      "label": { "en": "Toll-free petitions and grievances", "ta": "கட்டணமில்லா மனு எண்", "hi": "टोल-फ़्री शिकायत नंबर" },
+      "phone": "1916"
+    },
+    {
+      "type": "online",
+      "label": { "en": "Online complaint portal", "ta": "இணையவழி புகார்", "hi": "ऑनलाइन शिकायत पोर्टल" },
+      "url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+      "type": "office",
+      "label": { "en": "Open house at Area Offices: 2nd Saturday, 10 AM - 1 PM", "ta": "பகுதி அலுவலகங்களில் குறைதீர் கூட்டம்: 2வது சனி, காலை 10 - மதியம் 1", "hi": "एरिया कार्यालयों में खुली बैठक: दूसरा शनिवार, सुबह 10 - दोपहर 1" }
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Register the complaint", "ta": "புகாரைப் பதிவு செய்யவும்", "hi": "शिकायत दर्ज करें" },
+      "detail": { "en": "Call the complaint cell or file online.", "ta": "புகார் பிரிவை அழைக்கவும் அல்லது இணையத்தில் பதிவு செய்யவும்.", "hi": "शिकायत प्रकोष्ठ को कॉल करें या ऑनलाइन दर्ज करें।" }
+    },
+    {
+      "order": 2,
+      "title": { "en": "Keep the reference number", "ta": "குறிப்பு எண்ணை வைத்துக்கொள்ளவும்", "hi": "संदर्भ संख्या रखें" },
+      "detail": { "en": "A unique reference number is sent to you by SMS.", "ta": "தனி குறிப்பு எண் குறுஞ்செய்தியில் அனுப்பப்படும்.", "hi": "एक अलग संदर्भ संख्या एसएमएस से भेजी जाती है।" }
+    }
+  ],
+  "expectedTimeline": {
+    "text": { "en": "Redressal within the limit set in the board's Citizen Charter (not stated on this page).", "ta": "வாரியத்தின் குடிமக்கள் சாசனத்தில் உள்ள கால வரம்பிற்குள் (இந்தப் பக்கத்தில் நாட்கள் இல்லை).", "hi": "बोर्ड के नागरिक चार्टर में तय समय में (इस पन्ने पर दिन नहीं दिए)।" }
+  },
+  "escalation": [
+    {
+      "level": 1,
+      "title": { "en": "Escalation to higher officers", "ta": "உயர் அலுவலர்களுக்கு மேல்முறையீடு", "hi": "उच्च अधिकारियों तक शिकायत" },
+      "detail": { "en": "The system escalates complaints not redressed within the time limit.", "ta": "கால வரம்பிற்குள் தீர்க்கப்படாத புகார்கள் உயர் அலுவலர்களுக்கு அனுப்பப்படும்.", "hi": "समय सीमा में हल न होने वाली शिकायतें उच्च अधिकारियों को भेजी जाती हैं।" }
+    },
+    {
+      "level": 2,
+      "title": { "en": "Area Office open house", "ta": "பகுதி அலுவலக குறைதீர் கூட்டம்", "hi": "एरिया कार्यालय खुली बैठक" },
+      "detail": { "en": "Raise it in person on the 2nd Saturday at any of the 15 Area Offices.", "ta": "2வது சனிக்கிழமை 15 பகுதி அலுவலகங்களில் ஏதேனும் ஒன்றில் நேரில் தெரிவிக்கவும்.", "hi": "दूसरे शनिवार को 15 एरिया कार्यालयों में से किसी में खुद जाकर बताएँ।" }
+    }
+  ],
+  "statusTracking": {
+    "url": "https://cms-cmwssb.tn.gov.in/",
+    "how": { "en": "Use the SMS reference number on the complaint portal.", "ta": "புகார் இணையதளத்தில் குறுஞ்செய்தி குறிப்பு எண்ணைப் பயன்படுத்தவும்.", "hi": "शिकायत पोर्टल पर एसएमएस संदर्भ संख्या डालें।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://cmwssb.tn.gov.in/node/106",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "Numbers 044-4567 4567, 14420, 1916, SMS reference, escalation and 2nd-Saturday open house from this page. 14420 is described as a national helpline run from the call centre; left out to avoid confusion. Chennai only: TWAD Board (rest of TN) was not researched. No documents or required details listed."
+  }
+}

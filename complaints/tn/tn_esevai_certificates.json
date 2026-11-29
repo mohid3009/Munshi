@@ -1,0 +1,68 @@
+{
+  "id": "tn_esevai_certificates",
+  "state": "tn",
+  "category": "certificates",
+  "titles": {
+    "en": "Revenue certificates through e-Sevai (community, income, nativity and more)",
+    "ta": "இ-சேவை மூலம் வருவாய்ச் சான்றிதழ்கள் (சாதி, வருமானம், இருப்பிடம் மற்றும் பிற)",
+    "hi": "ई-सेवै से राजस्व प्रमाणपत्र (जाति, आय, निवास आदि)"
+  },
+  "summary": {
+    "en": "Apply for community, income, nativity, OBC and other revenue certificates at an e-Sevai centre, and track the application online.",
+    "ta": "சாதி, வருமானம், இருப்பிடம், OBC மற்றும் பிற வருவாய்ச் சான்றிதழ்களுக்கு இ-சேவை மையத்தில் விண்ணப்பித்து, நிலையை இணையத்தில் அறியலாம்.",
+    "hi": "जाति, आय, निवास, OBC और अन्य राजस्व प्रमाणपत्र के लिए ई-सेवै केंद्र पर आवेदन करें और स्थिति ऑनलाइन देखें।"
+  },
+  "keywords": [
+    "certificate", "community certificate", "caste certificate", "income certificate", "nativity", "obc", "e-sevai", "esevai", "csc", "certificate delay", "saathi certificate", "varumana certificate",
+    "சான்றிதழ்", "சாதிச் சான்றிதழ்", "வருமானச் சான்றிதழ்", "இருப்பிடச் சான்றிதழ்", "இ-சேவை"
+  ],
+  "authority": {
+    "name": {
+      "en": "Revenue Department, via Tamil Nadu e-Governance Agency (e-Sevai)",
+      "ta": "வருவாய்த் துறை, தமிழ்நாடு மின்னாளுமை முகமை (இ-சேவை) வழியாக",
+      "hi": "राजस्व विभाग, तमिलनाडु ई-गवर्नेंस एजेंसी (ई-सेवै) के माध्यम से"
+    },
+    "level": "taluk"
+  },
+  "channels": [
+    {
+      "type": "office",
+      "label": { "en": "Nearest e-Sevai / Common Service Centre", "ta": "அருகிலுள்ள இ-சேவை / பொது சேவை மையம்", "hi": "नज़दीकी ई-सेवै / कॉमन सर्विस सेंटर" }
+    },
+    {
+      "type": "helpline",
+      "label": { "en": "e-Sevai helpdesk (toll-free)", "ta": "இ-சேவை உதவி மையம் (கட்டணமில்லா)", "hi": "ई-सेवै हेल्पडेस्क (टोल-फ़्री)" },
+      "phone": "18004256000",
+      "email": "tnesevaihelpdesk@tn.gov.in"
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Apply at an e-Sevai centre", "ta": "இ-சேவை மையத்தில் விண்ணப்பிக்கவும்", "hi": "ई-सेवै केंद्र पर आवेदन करें" },
+      "detail": { "en": "Ask for the certificate you need; the centre applies on the e-Sevai system.", "ta": "தேவையான சான்றிதழைக் கேட்கவும்; மையம் இ-சேவை அமைப்பில் விண்ணப்பிக்கும்.", "hi": "जो प्रमाणपत्र चाहिए वह बताएँ; केंद्र ई-सेवै प्रणाली पर आवेदन करता है।" },
+      "channel": "office"
+    },
+    {
+      "order": 2,
+      "title": { "en": "Track the application", "ta": "விண்ணப்ப நிலையை அறியவும்", "hi": "आवेदन की स्थिति देखें" },
+      "detail": { "en": "Check \"Application Status\" on the e-District site; call the helpdesk if stuck.", "ta": "e-District தளத்தில் \"Application Status\" பார்க்கவும்; தடை இருந்தால் உதவி மையத்தை அழைக்கவும்.", "hi": "e-District साइट पर \"Application Status\" देखें; अटके तो हेल्पडेस्क को कॉल करें।" },
+      "channel": "online"
+    }
+  ],
+  "escalation": [],
+  "statusTracking": {
+    "url": "https://tnedistrict.tn.gov.in/tneda/",
+    "how": { "en": "\"Application Status\" on the e-District portal; \"Verify Certificate\" checks an issued one.", "ta": "e-District தளத்தில் \"Application Status\"; வழங்கப்பட்டதை \"Verify Certificate\" மூலம் சரிபார்க்கலாம்.", "hi": "e-District पोर्टल पर \"Application Status\"; जारी प्रमाणपत्र \"Verify Certificate\" से जाँचें।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://tnesevai.tn.gov.in/Default.aspx",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "Helpdesk 18004256000 and tnesevaihelpdesk@tn.gov.in, CSC delivery, and the Application Tracking link (tnedistrict.tn.gov.in/tneda) from the e-Sevai home page. Per-certificate document lists, fees and timelines are on pages not fetched (it.tn.gov.in failed with an expired certificate), so documents and requiredDetails are empty. A human should add them per certificate from official pages."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "general_grievance_letter",
+  "state": "tn",
+  "category": "general-grievance",
+  "titles": {
+    "en": "General grievance letter",
+    "ta": "பொது குறை மனு கடிதம்",
+    "hi": "सामान्य शिकायत पत्र"
+  },
+  "summary": {
+    "en": "When no specific route fits, write a plain application to the officer or department concerned. Munshi drafts the letter; you sign and submit it.",
+    "ta": "எந்தக் குறிப்பிட்ட வழியும் பொருந்தாதபோது, சம்பந்தப்பட்ட அலுவலர் அல்லது துறைக்கு சாதாரண மனு எழுதவும். முன்ஷி கடிதத்தை வரைகிறது; நீங்கள் கையொப்பமிட்டு சமர்ப்பிக்கவும்.",
+    "hi": "जब कोई ख़ास रास्ता न मिले, तो संबंधित अधिकारी या विभाग को सादा आवेदन लिखें। मुंशी पत्र तैयार करता है; आप हस्ताक्षर करके जमा करें।"
+  },
+  "keywords": [
+    "letter", "application", "petition", "other", "general", "manu", "kaditham", "vinnappam",
+    "மனு", "கடிதம்", "விண்ணப்பம்", "பொது"
+  ],
+  "authority": {
+    "name": {
+      "en": "The office of the department concerned",
+      "ta": "சம்பந்தப்பட்ட துறையின் அலுவலகம்",
+      "hi": "संबंधित विभाग का कार्यालय"
+    },
+    "level": "district"
+  },
+  "channels": [
+    {
+      "type": "office",
+      "label": { "en": "Hand it in at the office concerned and ask for an acknowledgement", "ta": "சம்பந்தப்பட்ட அலுவலகத்தில் கொடுத்து ஒப்புகை கேட்கவும்", "hi": "संबंधित कार्यालय में दें और पावती माँगें" }
+    },
+    {
+      "type": "online",
+      "label": { "en": "Tamil Nadu grievance portals list", "ta": "தமிழ்நாடு குறைதீர் தளங்கள் பட்டியல்", "hi": "तमिलनाडु शिकायत पोर्टलों की सूची" },
+      "url": "https://www.tn.gov.in/grievances.php"
+    }
+  ],
+  "requiredDetails": [
+    { "key": "addressee", "label": { "en": "To (officer and office)", "ta": "பெறுநர் (அலுவலர், அலுவலகம்)", "hi": "सेवा में (अधिकारी और कार्यालय)" } },
+    { "key": "subject", "label": { "en": "Subject", "ta": "பொருள்", "hi": "विषय" } },
+    { "key": "paragraph_who", "label": { "en": "Who is applying", "ta": "விண்ணப்பதாரர் யார்", "hi": "आवेदक कौन है" } },
+    { "key": "paragraph_what", "label": { "en": "What went wrong and since when", "ta": "என்ன தவறு, எப்போது முதல்", "hi": "क्या गड़बड़ हुई और कब से" } },
+    { "key": "paragraph_request", "label": { "en": "The request", "ta": "கோரிக்கை", "hi": "निवेदन" } }
+  ],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Dictate the letter", "ta": "கடிதத்தைச் சொல்லவும்", "hi": "पत्र बोलकर लिखवाएँ" },
+      "detail": { "en": "Say who you are, what went wrong and what you are asking for.", "ta": "நீங்கள் யார், என்ன தவறு, என்ன கேட்கிறீர்கள் எனச் சொல்லவும்.", "hi": "बताएँ आप कौन हैं, क्या गड़बड़ हुई और क्या माँग रहे हैं।" }
+    },
+    {
+      "order": 2,
+      "title": { "en": "Print, sign, keep a copy", "ta": "அச்சிட்டு, கையொப்பமிட்டு, நகல் வைக்கவும்", "hi": "छापें, हस्ताक्षर करें, प्रति रखें" },
+      "detail": { "en": "Keep a copy with the acknowledgement or date stamp.", "ta": "ஒப்புகை அல்லது தேதி முத்திரையுடன் ஒரு நகலை வைத்துக்கொள்ளவும்.", "hi": "पावती या तारीख़ की मुहर के साथ एक प्रति रखें।" }
+    }
+  ],
+  "escalation": [
+    {
+      "level": 1,
+      "title": { "en": "CM Helpline (Mudhalvarin Mugavari)", "ta": "முதல்வரின் முகவரி", "hi": "मुख्यमंत्री हेल्पलाइन" },
+      "detail": { "en": "If the office does not act, raise it on the state grievance platform.", "ta": "அலுவலகம் நடவடிக்கை எடுக்காவிட்டால் மாநில குறைதீர் தளத்தில் தெரிவிக்கவும்.", "hi": "कार्यालय कार्रवाई न करे तो राज्य शिकायत मंच पर उठाएँ।" },
+      "url": "https://cmhelpline.tnega.org/portal/en/home"
+    }
+  ],
+  "statusTracking": {
+    "how": { "en": "Follow up at the office with your acknowledgement copy.", "ta": "ஒப்புகை நகலுடன் அலுவலகத்தில் பின்தொடரவும்.", "hi": "पावती की प्रति के साथ कार्यालय में पता करें।" }
+  },
+  "formIds": ["fallback_letter"],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://www.tn.gov.in/grievances.php",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "The letter layout is Munshi's own custom template (forms/fallback_letter.json), not an official form. The source URL is the TN government page listing department grievance portals, used to point people to the right office. requiredDetails mirror the fallback letter's content blocks."
+  }
+}

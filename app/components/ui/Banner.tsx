@@ -60,7 +60,7 @@ export function Banner({
       role={isError ? 'alert' : 'status'}
       aria-live={isError ? 'assertive' : 'polite'}
       className={cn(
-        'flex items-start gap-3 rounded-lg border p-4 text-charcoal-900',
+        'animate-msg-in flex flex-wrap items-start gap-3 rounded-xl border p-4 text-charcoal-900',
         surface,
         className,
       )}
@@ -71,11 +71,11 @@ export function Banner({
         aria-hidden="true"
         className={cn('mt-0.5 shrink-0', iconTone)}
       />
-      <div className="min-w-0 flex-1 space-y-1">
+      <div className="min-w-0 flex-1 basis-48 space-y-1">
         {title ? <p className="text-body font-semibold">{title}</p> : null}
         {children ? <div className="text-body">{children}</div> : null}
       </div>
-      {action ? <div className="shrink-0">{action}</div> : null}
+      {action ? <div className="shrink-0 max-sm:w-full max-sm:[&>button]:w-full">{action}</div> : null}
     </div>
   )
 }

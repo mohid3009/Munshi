@@ -1,0 +1,74 @@
+{
+  "id": "tn_ration_pds",
+  "state": "tn",
+  "category": "ration",
+  "titles": {
+    "en": "Ration card and ration shop (PDS) complaint",
+    "ta": "குடும்ப அட்டை மற்றும் நியாயவிலைக் கடை புகார்",
+    "hi": "राशन कार्ड और राशन दुकान (PDS) शिकायत"
+  },
+  "summary": {
+    "en": "Problems with a ration (smart) card or a ration shop: items not given, card changes, wrong details. Handled by the Civil Supplies and Consumer Protection Department through the TNPDS portal.",
+    "ta": "குடும்ப அட்டை அல்லது நியாயவிலைக் கடை பிரச்சினைகள்: பொருள் வழங்காதது, அட்டை மாற்றம், தவறான விவரம். குடிமைப் பொருள் வழங்கல் மற்றும் நுகர்வோர் பாதுகாப்புத் துறை TNPDS தளம் மூலம் கையாளுகிறது.",
+    "hi": "राशन (स्मार्ट) कार्ड या राशन दुकान की समस्याएँ: सामान न मिलना, कार्ड में बदलाव, गलत विवरण। नागरिक आपूर्ति और उपभोक्ता संरक्षण विभाग TNPDS पोर्टल से देखता है।"
+  },
+  "keywords": [
+    "ration", "ration card", "smart card", "pds", "ration shop", "rice", "sugar", "kerosene", "tnpds", "ration kadai", "kudumba attai", "arisi kodukala", "ration card name change",
+    "ரேஷன்", "குடும்ப அட்டை", "நியாயவிலைக் கடை", "ரேஷன் கடை", "அரிசி", "சர்க்கரை", "ஸ்மார்ட் கார்டு"
+  ],
+  "authority": {
+    "name": {
+      "en": "Civil Supplies and Consumer Protection Department, Tamil Nadu",
+      "ta": "குடிமைப் பொருள் வழங்கல் மற்றும் நுகர்வோர் பாதுகாப்புத் துறை, தமிழ்நாடு",
+      "hi": "नागरिक आपूर्ति और उपभोक्ता संरक्षण विभाग, तमिलनाडु"
+    },
+    "level": "state"
+  },
+  "channels": [
+    {
+      "type": "online",
+      "label": { "en": "TNPDS portal", "ta": "TNPDS இணையதளம்", "hi": "TNPDS पोर्टल" },
+      "url": "https://tnpds.gov.in"
+    },
+    {
+      "type": "email",
+      "label": { "en": "Department email", "ta": "துறை மின்னஞ்சல்", "hi": "विभाग ईमेल" },
+      "email": "consumer@tn.gov.in"
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Use the TNPDS portal", "ta": "TNPDS தளத்தைப் பயன்படுத்தவும்", "hi": "TNPDS पोर्टल का उपयोग करें" },
+      "detail": { "en": "Ration card services and PDS matters are on the TNPDS portal. Exact complaint steps are not yet confirmed.", "ta": "குடும்ப அட்டை சேவைகள் TNPDS தளத்தில் உள்ளன. புகார் படிகள் இன்னும் உறுதிசெய்யப்படவில்லை.", "hi": "राशन कार्ड सेवाएँ TNPDS पोर्टल पर हैं। शिकायत के सटीक चरण अभी पक्के नहीं हैं।" },
+      "channel": "online"
+    },
+    {
+      "order": 2,
+      "title": { "en": "If unresolved", "ta": "தீர்வு இல்லையெனில்", "hi": "हल न हो तो" },
+      "detail": { "en": "Write to the department or use the CM Helpline.", "ta": "துறைக்கு எழுதவும் அல்லது முதல்வரின் முகவரியைப் பயன்படுத்தவும்.", "hi": "विभाग को लिखें या मुख्यमंत्री हेल्पलाइन का उपयोग करें।" }
+    }
+  ],
+  "escalation": [
+    {
+      "level": 1,
+      "title": { "en": "CM Helpline (Mudhalvarin Mugavari)", "ta": "முதல்வரின் முகவரி", "hi": "मुख्यमंत्री हेल्पलाइन" },
+      "detail": { "en": "State grievance platform; see the CM Helpline route.", "ta": "மாநில குறைதீர் தளம்; முதல்வரின் முகவரி வழியைப் பார்க்கவும்.", "hi": "राज्य शिकायत मंच; मुख्यमंत्री हेल्पलाइन वाला रास्ता देखें।" },
+      "url": "https://cmhelpline.tnega.org/portal/en/home"
+    }
+  ],
+  "statusTracking": {
+    "url": "https://tnpds.gov.in",
+    "how": { "en": "Not confirmed; check the TNPDS portal.", "ta": "உறுதிசெய்யப்படவில்லை; TNPDS தளத்தைப் பார்க்கவும்.", "hi": "पक्का नहीं; TNPDS पोर्टल देखें।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://consumer.tn.gov.in/",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "Department name, consumer@tn.gov.in and the TNPDS link from the department home page (linked as 'Civil Supplies' on tn.gov.in/grievances.php). tnpds.gov.in itself blocked the fetcher with a bot check, so no PDS helpline number, complaint fields or documents were read; all are omitted. Department landlines 28592255 / 28583139 are office lines, not a complaint helpline, so not listed. THIN ENTRY: a human must open tnpds.gov.in and fill steps."
+  }
+}

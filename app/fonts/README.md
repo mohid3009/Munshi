@@ -7,10 +7,9 @@ work with no network. Loaded through `next/font/local` in `app/layout.tsx`.
 |---|---|---|---|---|
 | `manrope-latin.woff2` | Manrope | 200-800 | latin | `--font-latin` |
 | `noto-sans-devanagari.woff2` | Noto Sans Devanagari | 100-900 | devanagari | `--font-devanagari` |
-| `noto-nastaliq-urdu.woff2` | Noto Nastaliq Urdu | 400-700 | arabic | `--font-urdu` |
 | `noto-sans-tamil.woff2` | Noto Sans Tamil | 100-900 | tamil | `--font-tamil` |
 
-All four are licensed under the SIL Open Font License 1.1, which permits bundling and
+All three are licensed under the SIL Open Font License 1.1, which permits bundling and
 self-hosting. Source: Google Fonts (`fonts.google.com`), fetched once from the css2
 stylesheet with a desktop Chrome user agent. Do not replace these with `next/font/google`:
 the build must not need the network, and the browser must never call Google.

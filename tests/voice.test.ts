@@ -54,7 +54,6 @@ describe('localeFor', () => {
   it('maps UI languages to recognition locales', () => {
     expect(localeFor('hi')).toBe('hi-IN')
     expect(localeFor('en')).toBe('en-IN')
-    expect(localeFor('ur')).toBe('ur-IN')
     expect(localeFor('ta')).toBe('ta-IN')
   })
 })

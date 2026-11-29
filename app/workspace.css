@@ -1,0 +1,17 @@
+/* Workspace-only motion: a field value rises in, staggered by --d (set per row). Transform and opacity only.
+   globals.css already turns every animation off under prefers-reduced-motion, so the value simply appears. */
+@keyframes ws-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ws-reveal {
+  animation: ws-reveal 400ms var(--ease-munshi) backwards;
+  animation-delay: var(--d, 0ms);
+}

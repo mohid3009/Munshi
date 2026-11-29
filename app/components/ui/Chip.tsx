@@ -31,7 +31,7 @@ export function Chip({ status, children, className }: ChipProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-label font-medium',
+        'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-label font-semibold',
         tone,
         className,
       )}

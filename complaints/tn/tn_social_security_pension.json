@@ -1,0 +1,94 @@
+{
+  "id": "tn_social_security_pension",
+  "state": "tn",
+  "category": "pension",
+  "titles": {
+    "en": "Social security pension (old age, widow, disability and others)",
+    "ta": "சமூகப் பாதுகாப்பு ஓய்வூதியம் (முதியோர், விதவை, மாற்றுத்திறனாளி மற்றும் பிற)",
+    "hi": "सामाजिक सुरक्षा पेंशन (वृद्धावस्था, विधवा, दिव्यांग आदि)"
+  },
+  "summary": {
+    "en": "Pensions for destitute elderly people, widows, deserted wives, unmarried women and people with disabilities. Applied for through the e-District \"Revenue Pension\" service.",
+    "ta": "ஆதரவற்ற முதியோர், விதவைகள், கைவிடப்பட்ட மனைவியர், திருமணமாகாத பெண்கள் மற்றும் மாற்றுத்திறனாளிகளுக்கான ஓய்வூதியம். e-District \"Revenue Pension\" சேவை மூலம் விண்ணப்பிக்கலாம்.",
+    "hi": "निराश्रित बुज़ुर्गों, विधवाओं, परित्यक्त पत्नियों, अविवाहित महिलाओं और दिव्यांगों के लिए पेंशन। e-District की \"Revenue Pension\" सेवा से आवेदन।"
+  },
+  "keywords": [
+    "pension", "old age pension", "oap", "widow pension", "disability pension", "pension stopped", "pension not received", "muthiyor pension", "pension varala",
+    "ஓய்வூதியம்", "முதியோர் உதவித்தொகை", "விதவை ஓய்வூதியம்", "மாற்றுத்திறனாளி", "பென்ஷன்"
+  ],
+  "authority": {
+    "name": {
+      "en": "Special Tahsildar (Social Security Scheme), Revenue Department",
+      "ta": "தனி வட்டாட்சியர் (சமூகப் பாதுகாப்புத் திட்டம்), வருவாய்த் துறை",
+      "hi": "विशेष तहसीलदार (सामाजिक सुरक्षा योजना), राजस्व विभाग"
+    },
+    "level": "taluk"
+  },
+  "channels": [
+    {
+      "type": "office",
+      "label": { "en": "e-Sevai / CSC centre (e-District \"Revenue Pension\" service)", "ta": "இ-சேவை / CSC மையம் (e-District \"Revenue Pension\" சேவை)", "hi": "ई-सेवै / CSC केंद्र (e-District \"Revenue Pension\" सेवा)" }
+    },
+    {
+      "type": "office",
+      "label": { "en": "Special Tahsildar (Social Security Scheme) at your taluk", "ta": "உங்கள் வட்டத்தின் தனி வட்டாட்சியர் (சமூகப் பாதுகாப்புத் திட்டம்)", "hi": "आपके तालुक के विशेष तहसीलदार (सामाजिक सुरक्षा योजना)" }
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [
+    { "label": { "en": "Photograph", "ta": "புகைப்படம்", "hi": "फ़ोटो" }, "required": true },
+    { "label": { "en": "Smart card / ration card", "ta": "ஸ்மார்ட் கார்டு / குடும்ப அட்டை", "hi": "स्मार्ट कार्ड / राशन कार्ड" }, "required": true },
+    { "label": { "en": "Aadhaar", "ta": "ஆதார்", "hi": "आधार" }, "required": true },
+    { "label": { "en": "Voter ID", "ta": "வாக்காளர் அடையாள அட்டை", "hi": "मतदाता पहचान पत्र" }, "required": true },
+    { "label": { "en": "Bank passbook", "ta": "வங்கிக் கணக்குப் புத்தகம்", "hi": "बैंक पासबुक" }, "required": true },
+    {
+      "label": { "en": "Scheme-specific certificate", "ta": "திட்டத்திற்கான சான்றிதழ்", "hi": "योजना से जुड़ा प्रमाणपत्र" },
+      "required": false,
+      "hint": { "en": "For example BPL, widow or disability certificate, depending on the scheme", "ta": "திட்டத்தைப் பொறுத்து BPL, விதவை அல்லது மாற்றுத்திறன் சான்றிதழ்", "hi": "योजना के अनुसार, जैसे BPL, विधवा या दिव्यांगता प्रमाणपत्र" }
+    }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Check which scheme fits", "ta": "எந்தத் திட்டம் பொருந்தும் எனப் பார்க்கவும்", "hi": "कौन-सी योजना लागू है देखें" },
+      "detail": { "en": "Each scheme has its own age band and conditions; all require destitute status.", "ta": "ஒவ்வொரு திட்டத்திற்கும் தனி வயது வரம்பு, நிபந்தனைகள் உண்டு; அனைத்திற்கும் ஆதரவற்ற நிலை தேவை.", "hi": "हर योजना की अपनी आयु सीमा और शर्तें हैं; सभी में निराश्रित होना ज़रूरी है।" }
+    },
+    {
+      "order": 2,
+      "title": { "en": "Apply at a CSC", "ta": "CSC இல் விண்ணப்பிக்கவும்", "hi": "CSC पर आवेदन करें" },
+      "detail": { "en": "Apply under the e-District \"Revenue Pension\" service with the documents listed.", "ta": "பட்டியலிட்ட ஆவணங்களுடன் e-District \"Revenue Pension\" சேவையில் விண்ணப்பிக்கவும்.", "hi": "सूची के दस्तावेज़ों के साथ e-District \"Revenue Pension\" सेवा में आवेदन करें।" },
+      "channel": "office"
+    },
+    {
+      "order": 3,
+      "title": { "en": "If the pension stops or is delayed", "ta": "ஓய்வூதியம் நின்றாலோ தாமதமானாலோ", "hi": "पेंशन रुके या देर हो तो" },
+      "detail": { "en": "Contact the Special Tahsildar (Social Security Scheme) of your taluk, or raise it on the CM Helpline.", "ta": "உங்கள் வட்டத்தின் தனி வட்டாட்சியரை (சமூகப் பாதுகாப்புத் திட்டம்) அணுகவும், அல்லது முதல்வரின் முகவரியில் மனு அளிக்கவும்.", "hi": "अपने तालुक के विशेष तहसीलदार (सामाजिक सुरक्षा योजना) से मिलें, या मुख्यमंत्री हेल्पलाइन पर शिकायत करें।" },
+      "channel": "office"
+    }
+  ],
+  "escalation": [
+    {
+      "level": 1,
+      "title": { "en": "Special Deputy Collector (Social Security Scheme)", "ta": "தனி துணை ஆட்சியர் (சமூகப் பாதுகாப்புத் திட்டம்)", "hi": "विशेष उप-कलेक्टर (सामाजिक सुरक्षा योजना)" },
+      "detail": { "en": "District-level officer for social security pensions.", "ta": "சமூகப் பாதுகாப்பு ஓய்வூதியத்திற்கான மாவட்ட அளவிலான அலுவலர்.", "hi": "सामाजिक सुरक्षा पेंशन के लिए ज़िला स्तर के अधिकारी।" }
+    },
+    {
+      "level": 2,
+      "title": { "en": "CM Helpline (Mudhalvarin Mugavari)", "ta": "முதல்வரின் முகவரி", "hi": "मुख्यमंत्री हेल्पलाइन" },
+      "detail": { "en": "State grievance platform; see the CM Helpline route.", "ta": "மாநில குறைதீர் தளம்; முதல்வரின் முகவரி வழியைப் பார்க்கவும்.", "hi": "राज्य शिकायत मंच; मुख्यमंत्री हेल्पलाइन वाला रास्ता देखें।" },
+      "url": "https://cmhelpline.tnega.org/portal/en/home"
+    }
+  ],
+  "statusTracking": {
+    "url": "https://tnedistrict.tn.gov.in/tneda/",
+    "how": { "en": "e-District \"Application Status\" for the application; the fetched pages describe no tracking for payments.", "ta": "விண்ணப்பத்திற்கு e-District \"Application Status\"; தொகை வழங்கல் நிலை அறியும் வழி பக்கங்களில் இல்லை.", "hi": "आवेदन के लिए e-District \"Application Status\"; भुगतान की स्थिति का तरीका पन्नों पर नहीं।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://chennai.nic.in/oap-eligibility/",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "Schemes, destitute requirement, documents and the e-District Revenue Pension service from the Chennai district page (last updated 2021-10-02, may be stale). Special Tahsildar / Special Deputy Collector (SSS) roles from karur.nic.in social security page; officer phone numbers are district-specific and left out. A toll-free number (1800 425 1333) and a 30-day disposal period appeared only in search snippets, not on a fetched page, so both are omitted. Pension amounts omitted. Escalation level 2 links the CM Helpline route as a general fallback."
+  }
+}

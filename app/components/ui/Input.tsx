@@ -31,7 +31,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   return (
     <div className={cn('flex w-full flex-col gap-2', className)}>
-      <label htmlFor={fieldId} className="text-label font-medium">
+      <label htmlFor={fieldId} className="text-label font-semibold">
         {label}
         {required ? (
           <span aria-hidden="true" className="text-missing">
@@ -46,7 +46,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          'focus-ring min-h-12 w-full rounded-lg border border-stone-500 bg-paper px-4 py-2 text-base text-charcoal-900 placeholder:text-charcoal-600 aria-invalid:border-missing',
+          'focus-ring min-h-12 w-full rounded-lg border border-stone-500 bg-paper px-4 py-2 text-base text-charcoal-900 transition-colors duration-200 ease-munshi placeholder:text-charcoal-600 hover:border-charcoal-600 focus:border-brand aria-invalid:border-missing',
           inputClassName,
         )}
         {...rest}

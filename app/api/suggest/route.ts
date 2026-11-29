@@ -1,57 +1,91 @@
-// POST /api/suggest (PRD 9.5, 9.7, FR-12, FR-13).
+// POST /api/suggest (PRD 9.5, 9.7, FR-12, FR-13): top 3 complaint ROUTES.
+// Order: the model (when a key is set) -> server checks; on any provider
+// failure, or with no key, the free keyword ranker (lib/complaints/rank.ts).
 // Stateless: no request bodies are logged, nothing is stored.
 import { z } from 'zod'
 import { completeJson } from '../../../lib/ai/providers'
 import { SUGGEST_MAX_TOKENS, suggestSystem } from '../../../lib/ai/prompts'
+import { findFixture } from '../../../lib/ai/fixtures'
 import {
+  ROUTE_REASON_MAX,
   SuggestPayloadSchema,
   SuggestRequestSchema,
   SuggestResponseSchema,
+  type RouteSuggestion,
   type SuggestPayload,
   type SuggestResponse,
+  type SuggestSource,
+  type Suggestion,
+  type UiLang,
 } from '../../../lib/ai/schemas'
-import { normaliseText } from '../../../lib/checks/heard'
-import { jsonError, llmErrorResponse } from '../../../lib/http/api'
+import { formForRoute, getRoute, suggestRoutesLocally } from '../../../lib/complaints'
+import { jsonError } from '../../../lib/http/api'
 import { clientIp, rateLimit } from '../../../lib/http/rateLimit'
-import fixture from '../../../fixtures/sample-ram-dei.json'
-
-const FIXTURE = fixture as {
-  entries: Array<{ kind: 'suggest' | 'fill'; match: string; response: unknown }>
-}
 
 function makeRequestId(): string {
   return `r_${crypto.randomUUID().slice(0, 8)}`
 }
 
-function findFixture(kind: 'suggest' | 'fill', text: string): unknown | undefined {
-  const wanted = normaliseText(text)
-  const entry = FIXTURE.entries.find(
-    (candidate) => candidate.kind === kind && wanted.includes(normaliseText(candidate.match)),
-  )
-  return entry?.response
+/** Catalogue ids only (unknown dropped, never invented), deduplicated, clamped, capped, best first. */
+function sanitiseRoutes(raw: SuggestPayload['routes']): RouteSuggestion[] {
+  const seen = new Set<string>()
+  const out: RouteSuggestion[] = []
+  for (const r of raw) {
+    const routeId = r.routeId.trim()
+    if (!getRoute(routeId) || seen.has(routeId)) continue
+    seen.add(routeId)
+    const confidence = Number.isFinite(r.confidence) ? Math.min(1, Math.max(0, r.confidence)) : 0
+    out.push({ routeId, reason: r.reason.trim().slice(0, ROUTE_REASON_MAX), confidence })
+  }
+  return out.sort((a, b) => b.confidence - a.confidence).slice(0, 3)
 }
 
 /**
- * FR-13: guess nothing. When the best confidence is under 0.6 or fewer than
- * two facts were recognised, return no suggestions — the UI asks to repeat.
+ * FR-13: guess nothing. Best confidence under 0.6, or (for the model) fewer
+ * than two recognised facts => no routes, and the UI asks to repeat. The
+ * keyword ranker has no facts: it only returns routes whose keywords literally
+ * occur in the text, so only the confidence floor applies to it.
  */
-function applyFr13(payload: SuggestPayload): SuggestPayload {
-  const top = payload.suggestions[0]?.confidence ?? 0
-  const facts = payload.facts?.length ?? 0
-  if (top < 0.6 || facts < 2) return { ...payload, suggestions: [] }
-  return payload
+function applyFr13(routes: RouteSuggestion[], facts: number | null): RouteSuggestion[] {
+  const top = routes[0]?.confidence ?? 0
+  if (top < 0.6 || (facts !== null && facts < 2)) return []
+  return routes
 }
 
-function toResponse(payload: SuggestPayload, requestId: string, fallbackUnderstood: string): SuggestResponse {
-  const applied = applyFr13(payload)
-  const suggestions = [...applied.suggestions]
-    .sort((a, b) => b.confidence - a.confidence)
-    .slice(0, 3)
+/** The legacy form view: each route's form, first occurrence wins. */
+function formSuggestions(routes: RouteSuggestion[]): Suggestion[] {
+  const out: Suggestion[] = []
+  for (const r of routes) {
+    const route = getRoute(r.routeId)
+    if (!route) continue
+    const formId = formForRoute(route)
+    if (!out.some((s) => s.formId === formId)) out.push({ formId, reason: r.reason, confidence: r.confidence })
+  }
+  return out
+}
+
+function toResponse(
+  routes: RouteSuggestion[],
+  understood: string,
+  source: SuggestSource,
+  requestId: string,
+  text: string,
+): SuggestResponse {
   return SuggestResponseSchema.parse({
     requestId,
-    suggestions,
-    understood: applied.understood.trim() || fallbackUnderstood,
+    routes,
+    suggestions: formSuggestions(routes),
+    source,
+    understood: understood.trim() || text,
   })
+}
+
+function fromPayload(payload: SuggestPayload): RouteSuggestion[] {
+  return applyFr13(sanitiseRoutes(payload.routes), payload.facts?.length ?? 0)
+}
+
+function fromKeywords(text: string, uiLang: UiLang): RouteSuggestion[] {
+  return applyFr13(suggestRoutesLocally(text, uiLang), null)
 }
 
 async function completeValidated(system: string, user: string): Promise<SuggestPayload | null> {
@@ -88,17 +122,20 @@ export async function POST(request: Request): Promise<Response> {
   const requestId = makeRequestId()
 
   if (demo === true) {
-    const response = findFixture('suggest', text)
-    const validated = SuggestPayloadSchema.safeParse(response)
+    const validated = SuggestPayloadSchema.safeParse(findFixture('suggest', text))
     if (!validated.success) return jsonError('no_fixture', 404)
-    return Response.json(toResponse(validated.data, requestId, text))
+    return Response.json(toResponse(fromPayload(validated.data), validated.data.understood, 'demo', requestId, text))
   }
 
+  let payload: SuggestPayload | null = null
   try {
-    const payload = await completeValidated(suggestSystem(uiLang), text)
-    if (payload === null) return jsonError('invalid_output', 502)
-    return Response.json(toResponse(payload, requestId, text))
-  } catch (error) {
-    return llmErrorResponse(error)
+    payload = await completeValidated(suggestSystem(uiLang), text)
+  } catch {
+    // No key, timeout, quota or bad JSON: fall through to the keyword ranker.
+    payload = null
   }
+  if (payload !== null) {
+    return Response.json(toResponse(fromPayload(payload), payload.understood, 'llm', requestId, text))
+  }
+  return Response.json(toResponse(fromKeywords(text, uiLang), '', 'keywords', requestId, text))
 }

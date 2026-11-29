@@ -4,10 +4,10 @@
       "kind": "suggest",
       "match": "pension chaar mahine se band hai",
       "response": {
-        "suggestions": [
-          { "formId": "jansunwai_complaint", "reason": "पेंशन रुकने की शिकायत", "confidence": 0.86 },
-          { "formId": "ration_card_correction", "reason": "राशन कार्ड का विवरण बदलना", "confidence": 0.07 },
-          { "formId": "electricity_bill_revision", "reason": "बिजली बिल में संशोधन", "confidence": 0.03 }
+        "routes": [
+          { "routeId": "tn_social_security_pension", "reason": "पेंशन रुकने की शिकायत", "confidence": 0.86 },
+          { "routeId": "tn_cm_helpline", "reason": "मुख्यमंत्री हेल्पलाइन पर शिकायत", "confidence": 0.2 },
+          { "routeId": "general_grievance_letter", "reason": "अधिकारी को सादा आवेदन", "confidence": 0.05 }
         ],
         "understood": "राम देई की वृद्धावस्था पेंशन पाँच महीने से बंद है",
         "facts": ["राम देई", "पाँच महीने", "सराय", "श्याम लाल"]

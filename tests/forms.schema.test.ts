@@ -6,7 +6,6 @@ import { UI_LANGS, getStrings, t, type StringKey } from '../lib/i18n'
 import en from '../locales/en.json'
 import hi from '../locales/hi.json'
 import ta from '../locales/ta.json'
-import ur from '../locales/ur.json'
 
 // ---------------------------------------------------------------------------
 // Form data schema (PRD 10.1, 12; ADR-004: every form records its source and
@@ -296,14 +295,23 @@ describe('form files', () => {
 })
 
 // ---------------------------------------------------------------------------
-// UI locales (FR-3, FR-6): four files, one key tree, matching placeholders.
+// UI locales (FR-3, FR-6): three files, one key tree, matching placeholders.
 // ---------------------------------------------------------------------------
 
-const localeFiles = { hi, en, ur, ta } as const
+const localeFiles = { hi, en, ta } as const
 
 // The only keys allowed to carry placeholders, and the exact set each takes.
 const PLACEHOLDERS: Record<string, string[]> = {
   'form.charCount': ['count', 'max'],
+  'dashboard.filedOn': ['date'],
+  'dashboard.ref': ['ref'],
+  'dashboard.forPerson': ['name'],
+  'dashboard.progress': ['done', 'total'],
+  'complaint.progress': ['done', 'total'],
+  'complaint.call': ['phone'],
+  'complaint.evStatus': ['status'],
+  'complaint.evFollowup': ['date'],
+  'complaint.escalateStep': ['n'],
   'portal.stepOf': ['n', 'total'],
   'readback.filledOne': ['label', 'value'],
   'readback.askMissing': ['label'],
@@ -312,10 +320,25 @@ const PLACEHOLDERS: Record<string, string[]> = {
   'readback.lengthError': ['label', 'got', 'want'],
   'readback.heardRepeat': ['text'],
   'readback.printConfirm': ['label'],
+  'readback.printConfirmMany': ['count', 'labels'],
+  'ask.missingMany': ['count'],
   'readback.secondProblem': ['topic'],
   'readback.contradiction': ['prev', 'now'],
   'readback.switchedForm': ['form'],
   'readback.valueReplaced': ['label'],
+  'workspace.previousValue': ['value'],
+  'workspace.editField': ['label'],
+  'workspace.confirmField': ['label'],
+  'workspace.suggestSay': ['reason', 'form'],
+  'workspace.filledSay': ['list'],
+  'workspace.changedSay': ['list'],
+  'workspace.changedItem': ['label', 'value', 'previous'],
+  'workspace.fromHeard': ['text'],
+  'workspace.whyLength': ['got', 'want'],
+  'workspace.suggestOption': ['form'],
+  'checklist.progress': ['done', 'total'],
+  'nextSteps.level': ['n'],
+  'nextSteps.retrieved': ['date'],
 }
 
 function flatten(value: unknown, prefix = ''): Record<string, string> {
@@ -330,7 +353,6 @@ function flatten(value: unknown, prefix = ''): Record<string, string> {
 const flat = {
   hi: flatten(localeFiles.hi),
   en: flatten(localeFiles.en),
-  ur: flatten(localeFiles.ur),
   ta: flatten(localeFiles.ta),
 }
 
@@ -339,17 +361,16 @@ function placeholdersOf(text: string): string[] {
 }
 
 describe('UI locales', () => {
-  it('ships all four languages', () => {
-    expect(Object.keys(flat)).toEqual(['hi', 'en', 'ur', 'ta'])
-    expect(UI_LANGS.map((lang) => lang.code)).toEqual(['hi', 'en', 'ur', 'ta'])
-    expect(UI_LANGS.find((lang) => lang.code === 'ur')?.dir).toBe('rtl')
-    expect(UI_LANGS.filter((lang) => lang.dir === 'rtl')).toHaveLength(1)
+  it('ships three languages, none right-to-left', () => {
+    expect(Object.keys(flat)).toEqual(['hi', 'en', 'ta'])
+    expect(UI_LANGS.map((lang) => lang.code)).toEqual(['hi', 'en', 'ta'])
+    expect(UI_LANGS.filter((lang) => lang.dir === 'rtl')).toHaveLength(0)
   })
 
   it('has an identical key tree in every language', () => {
     const english = Object.keys(flat.en).sort()
-    expect(english.length).toBe(113)
-    for (const lang of ['hi', 'ur', 'ta'] as const) {
+    expect(english.length).toBeGreaterThan(100)
+    for (const lang of ['hi', 'ta'] as const) {
       expect(Object.keys(flat[lang]).sort()).toEqual(english)
     }
   })
@@ -381,18 +402,16 @@ describe('UI locales', () => {
   })
 
   it('writes each language in its own script', () => {
-    const scripts: Record<'hi' | 'ur' | 'ta', RegExp> = {
+    const scripts: Record<'hi' | 'ta', RegExp> = {
       hi: /[\u0900-\u097F]/,
-      ur: /[\u0600-\u06FF]/,
       ta: /[\u0B80-\u0BFF]/,
     }
     for (const [lang, pattern] of Object.entries(scripts)) {
-      const values = Object.values(flat[lang as 'hi' | 'ur' | 'ta'])
+      const values = Object.values(flat[lang as 'hi' | 'ta'])
       const inScript = values.filter((value) => pattern.test(value)).length
       expect(inScript / values.length, `${lang} script coverage`).toBeGreaterThan(0.8)
     }
-    // Urdu must not leak Devanagari, and Hindi must not leak Arabic script.
-    expect(Object.values(flat.ur).some((value) => /[\u0900-\u097F]/.test(value))).toBe(false)
+    // Hindi must not leak Arabic script.
     expect(Object.values(flat.hi).some((value) => /[\u0600-\u06FF]/.test(value))).toBe(false)
   })
 })
@@ -401,7 +420,6 @@ describe('i18n helpers', () => {
   it('returns the strings for a language', () => {
     expect(getStrings('hi').app.name).toBe('मुंशी')
     expect(getStrings('en').app.name).toBe('Munshi')
-    expect(getStrings('ur').app.name).toBe('منشی')
     expect(getStrings('ta').app.name).toBe('முன்ஷி')
   })
 

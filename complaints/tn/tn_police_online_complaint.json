@@ -1,0 +1,67 @@
+{
+  "id": "tn_police_online_complaint",
+  "state": "tn",
+  "category": "police",
+  "titles": {
+    "en": "Police complaint online (TN Police Citizen Portal)",
+    "ta": "இணையவழி காவல் புகார் (தமிழ்நாடு காவல் குடிமக்கள் தளம்)",
+    "hi": "ऑनलाइन पुलिस शिकायत (तमिलनाडु पुलिस नागरिक पोर्टल)"
+  },
+  "summary": {
+    "en": "Register a non-emergency police complaint, report a lost document, and check complaint, CSR or FIR status online. In an emergency, go to the nearest police station.",
+    "ta": "அவசரமில்லாத காவல் புகார் பதிவு, தொலைந்த ஆவண அறிக்கை, புகார் / CSR / FIR நிலையை இணையத்தில் அறியலாம். அவசரத்தில் அருகிலுள்ள காவல் நிலையத்திற்குச் செல்லவும்.",
+    "hi": "गैर-आपात पुलिस शिकायत दर्ज करें, खोए दस्तावेज़ की रिपोर्ट करें, और शिकायत, CSR या FIR की स्थिति ऑनलाइन देखें। आपात स्थिति में नज़दीकी थाने जाएँ।"
+  },
+  "keywords": [
+    "police", "fir", "csr", "complaint", "theft", "lost document", "lost phone", "missing", "cheating", "police station", "thirudu", "kaanom", "police complaint",
+    "காவல்", "போலீஸ்", "புகார்", "திருட்டு", "தொலைந்தது", "காணவில்லை", "முதல் தகவல் அறிக்கை"
+  ],
+  "authority": {
+    "name": {
+      "en": "Tamil Nadu Police",
+      "ta": "தமிழ்நாடு காவல்துறை",
+      "hi": "तमिलनाडु पुलिस"
+    },
+    "level": "state"
+  },
+  "channels": [
+    {
+      "type": "online",
+      "label": { "en": "TN Police Citizen Portal", "ta": "தமிழ்நாடு காவல் குடிமக்கள் தளம்", "hi": "तमिलनाडु पुलिस नागरिक पोर्टल" },
+      "url": "https://eservices.tnpolice.gov.in"
+    },
+    {
+      "type": "office",
+      "label": { "en": "Nearest police station", "ta": "அருகிலுள்ள காவல் நிலையம்", "hi": "नज़दीकी पुलिस थाना" }
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Choose the service", "ta": "சேவையைத் தேர்வு செய்யவும்", "hi": "सेवा चुनें" },
+      "detail": { "en": "On the portal pick \"Register Online Complaints\" or \"Lost Document Report\".", "ta": "தளத்தில் \"Register Online Complaints\" அல்லது \"Lost Document Report\" தேர்வு செய்யவும்.", "hi": "पोर्टल पर \"Register Online Complaints\" या \"Lost Document Report\" चुनें।" },
+      "channel": "online"
+    },
+    {
+      "order": 2,
+      "title": { "en": "Track the status", "ta": "நிலையை அறியவும்", "hi": "स्थिति देखें" },
+      "detail": { "en": "Use \"Online Complaints Status\", \"CSR Status\" or \"FIR Status\" on the same portal.", "ta": "அதே தளத்தில் \"Online Complaints Status\", \"CSR Status\" அல்லது \"FIR Status\" பயன்படுத்தவும்.", "hi": "उसी पोर्टल पर \"Online Complaints Status\", \"CSR Status\" या \"FIR Status\" देखें।" },
+      "channel": "online"
+    }
+  ],
+  "escalation": [],
+  "statusTracking": {
+    "url": "https://eservices.tnpolice.gov.in",
+    "how": { "en": "Online Complaints Status, CSR Status and FIR Status on the portal.", "ta": "தளத்தில் Online Complaints Status, CSR Status, FIR Status.", "hi": "पोर्टल पर Online Complaints Status, CSR Status और FIR Status।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://tirunelveli.nic.in/service/tamil-nadu-police-citizen-portal/",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "Service list from the Tirunelveli district NIC page. The portal itself (eservices.tnpolice.gov.in) and tnpolice.gov.in failed with an expired TLS certificate on 2026-11-30, so the complaint form fields, documents and emergency numbers could not be read and are omitted. A human must check the portal and add emergency numbers from an official page."
+  }
+}

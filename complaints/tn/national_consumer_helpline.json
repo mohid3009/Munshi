@@ -1,0 +1,90 @@
+{
+  "id": "national_consumer_helpline",
+  "state": "in",
+  "category": "consumer",
+  "titles": {
+    "en": "National Consumer Helpline (1915)",
+    "ta": "தேசிய நுகர்வோர் உதவி மையம் (1915)",
+    "hi": "राष्ट्रीय उपभोक्ता हेल्पलाइन (1915)"
+  },
+  "summary": {
+    "en": "Complaints against a shop, company or service provider: defective product, refund refused, overcharging, poor service. NCH forwards it to the company.",
+    "ta": "கடை, நிறுவனம் அல்லது சேவை வழங்குநர் மீதான புகார்: குறைபாடுள்ள பொருள், பணம் திருப்பித் தர மறுப்பு, அதிக கட்டணம், மோசமான சேவை. NCH அதை நிறுவனத்திற்கு அனுப்பும்.",
+    "hi": "दुकान, कंपनी या सेवा देने वाले के ख़िलाफ़ शिकायत: ख़राब सामान, रिफ़ंड न देना, ज़्यादा पैसे लेना, ख़राब सेवा। NCH इसे कंपनी को भेजता है।"
+  },
+  "keywords": [
+    "consumer", "refund", "defective", "shop", "company", "online order", "overcharge", "warranty", "1915", "nch", "consumer court", "kadai", "refund tharala",
+    "நுகர்வோர்", "பணம் திருப்பி", "குறைபாடு", "கடை", "நிறுவனம்", "உத்தரவாதம்"
+  ],
+  "authority": {
+    "name": {
+      "en": "Department of Consumer Affairs, Government of India",
+      "ta": "நுகர்வோர் விவகாரத் துறை, இந்திய அரசு",
+      "hi": "उपभोक्ता मामले विभाग, भारत सरकार"
+    },
+    "level": "central"
+  },
+  "channels": [
+    {
+      "type": "helpline",
+      "label": { "en": "Toll-free 1915", "ta": "கட்டணமில்லா 1915", "hi": "टोल-फ़्री 1915" },
+      "phone": "1915",
+      "hours": "8 AM to 8 PM"
+    },
+    {
+      "type": "helpline",
+      "label": { "en": "Alternative toll-free", "ta": "மாற்று கட்டணமில்லா எண்", "hi": "वैकल्पिक टोल-फ़्री" },
+      "phone": "1800114000"
+    },
+    {
+      "type": "whatsapp",
+      "label": { "en": "WhatsApp", "ta": "வாட்ஸ்அப்", "hi": "व्हाट्सऐप" },
+      "phone": "+918800001915"
+    },
+    {
+      "type": "online",
+      "label": { "en": "NCH online portal", "ta": "NCH இணையதளம்", "hi": "NCH ऑनलाइन पोर्टल" },
+      "url": "https://consumerhelpline.gov.in/user/"
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Register the grievance", "ta": "புகாரைப் பதிவு செய்யவும்", "hi": "शिकायत दर्ज करें" },
+      "detail": { "en": "Call 1915, WhatsApp, the NCH or UMANG app, or the online portal.", "ta": "1915, வாட்ஸ்அப், NCH அல்லது UMANG செயலி, அல்லது இணையதளம்.", "hi": "1915, व्हाट्सऐप, NCH या UMANG ऐप, या ऑनलाइन पोर्टल।" }
+    },
+    {
+      "order": 2,
+      "title": { "en": "NCH forwards it", "ta": "NCH அனுப்பும்", "hi": "NCH आगे भेजता है" },
+      "detail": { "en": "The complaint goes to the company or entity responsible, which replies.", "ta": "புகார் பொறுப்பான நிறுவனத்திற்கு அனுப்பப்பட்டு அது பதிலளிக்கும்.", "hi": "शिकायत ज़िम्मेदार कंपनी को जाती है, जो जवाब देती है।" }
+    },
+    {
+      "order": 3,
+      "title": { "en": "Track it", "ta": "நிலையை அறியவும்", "hi": "स्थिति देखें" },
+      "detail": { "en": "See replies and status on the same portal.", "ta": "அதே தளத்தில் பதிலும் நிலையும் பார்க்கலாம்.", "hi": "उसी पोर्टल पर जवाब और स्थिति देखें।" },
+      "channel": "online"
+    }
+  ],
+  "escalation": [
+    {
+      "level": 1,
+      "title": { "en": "Consumer Commission (e-Jagriti)", "ta": "நுகர்வோர் ஆணையம் (e-Jagriti)", "hi": "उपभोक्ता आयोग (e-Jagriti)" },
+      "detail": { "en": "If the company does not settle, a case can be filed before a consumer commission. Procedure and fees not yet confirmed.", "ta": "நிறுவனம் தீர்க்காவிட்டால் நுகர்வோர் ஆணையத்தில் வழக்குத் தொடரலாம். நடைமுறை, கட்டணம் இன்னும் உறுதிசெய்யப்படவில்லை.", "hi": "कंपनी हल न करे तो उपभोक्ता आयोग में मामला दायर किया जा सकता है। प्रक्रिया और शुल्क अभी पक्के नहीं।" },
+      "url": "https://e-jagriti.gov.in/"
+    }
+  ],
+  "statusTracking": {
+    "url": "https://consumerhelpline.gov.in/user/",
+    "how": { "en": "Log in on the NCH portal to see the latest response.", "ta": "NCH தளத்தில் உள்நுழைந்து சமீபத்திய பதிலைப் பார்க்கவும்.", "hi": "NCH पोर्टल पर लॉग इन करके ताज़ा जवाब देखें।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://consumerhelpline.gov.in/",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "1915 (8AM-8PM), 1800114000, WhatsApp +918800001915, app and portal channels and the four-step flow from the NCH home page. e-jagriti.gov.in page only rendered its title (Ministry of Consumer Affairs platform), so commission filing steps and fees are omitted. edaakhil.nic.in did not resolve. No required details or documents listed on the home page."
+  }
+}

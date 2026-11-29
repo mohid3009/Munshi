@@ -7,16 +7,20 @@ import {
   type WriterProfile,
 } from '../lib/state/reducer'
 
-// PRD 9.3 state machine:
-// language → setup → listening → suggesting → choosingForm → filling ⇄ confirming
-// → describing → preview → printed → listening; error sits beside every
-// networked state and RETRY returns to the previous state.
+// PRD 9.3 state machine, extended for the complaint assistant:
+// landing → language → setup → dashboard → listening → suggesting → choosingForm
+// → (checklist) → filling ⇄ confirming → describing → preview → printed
+// → nextSteps → complaint; error sits beside every networked state and RETRY
+// returns to the previous state.
 
 const profile: WriterProfile = { name: 'Suresh Kumar', licenceNo: 'UP1234', district: 'Lucknow' }
 
 const base = initialState()
 const withLang = reducer(base, { type: 'SET_LANG', uiLang: 'hi' }) // → setup
-const listening = reducer(withLang, { type: 'SET_PROFILE', profile }) // → listening
+// Changed for the complaint assistant: setup now lands on the dashboard, and
+// NEW_COMPLAINT opens the story box (was: SET_PROFILE → listening).
+const dashboard = reducer(withLang, { type: 'SET_PROFILE', profile }) // → dashboard
+const listening = reducer(dashboard, { type: 'NEW_COMPLAINT', sessionId: 's1', createdAt: '2026-11-29T10:00:00Z' })
 const suggesting = reducer(listening, {
   type: 'SUBMIT_STORY',
   story: 'Pension chaar mahine se band hai',
@@ -46,10 +50,21 @@ const preview = reducer(describing, { type: 'OPEN_PREVIEW' })
 const printed = reducer(preview, { type: 'PRINTED' })
 
 describe('happy path (PRD 9.3 + FR journey)', () => {
-  it('starts at the language picker', () => {
-    expect(base.screen).toBe('language')
+  it('starts at the landing screen', () => {
+    expect(base.screen).toBe('landing')
     expect(base.session).toBeNull()
     expect(base.offline).toBe(false)
+  })
+
+  it('START moves landing → language and is a no-op elsewhere', () => {
+    expect(reducer(base, { type: 'START' }).screen).toBe('language')
+    expect(reducer(withLang, { type: 'START' }).screen).toBe('setup')
+  })
+
+  it('hydration SET_LANG on the landing screen continues into setup', () => {
+    const resumed = reducer(base, { type: 'SET_LANG', uiLang: 'ta' })
+    expect(resumed.screen).toBe('setup')
+    expect(resumed.uiLang).toBe('ta')
   })
 
   it('SET_LANG moves language → setup and stores the language', () => {
@@ -57,14 +72,21 @@ describe('happy path (PRD 9.3 + FR journey)', () => {
     expect(withLang.uiLang).toBe('hi')
   })
 
-  it('SET_PROFILE moves setup → listening', () => {
+  it('SET_PROFILE moves setup → dashboard', () => {
+    expect(dashboard.screen).toBe('dashboard')
+    expect(dashboard.profile).toEqual(profile)
+  })
+
+  it('NEW_COMPLAINT moves dashboard → listening with a draft complaint', () => {
     expect(listening.screen).toBe('listening')
     expect(listening.profile).toEqual(profile)
+    expect(listening.session).toMatchObject({ id: 's1', story: '', trackStatus: 'draft' })
+    expect(listening.session?.timeline).toEqual([{ id: 'e1', at: '2026-11-29T10:00:00Z', kind: 'created' }])
   })
 
   it('SUBMIT_STORY moves listening → suggesting and opens the session', () => {
     expect(suggesting.screen).toBe('suggesting')
-    expect(suggesting.session).toEqual({
+    expect(suggesting.session).toMatchObject({
       id: 's1',
       createdAt: '2026-11-29T10:00:00Z',
       formId: null,
@@ -207,9 +229,9 @@ describe('global events (FR-1, ER-10)', () => {
   })
 
   it('SET_LANG outside the picker switches language but keeps the screen (FR-1)', () => {
-    const switched = reducer(filled, { type: 'SET_LANG', uiLang: 'ur' })
+    const switched = reducer(filled, { type: 'SET_LANG', uiLang: 'ta' })
     expect(switched.screen).toBe('filling')
-    expect(switched.uiLang).toBe('ur')
+    expect(switched.uiLang).toBe('ta')
   })
 
   it('SET_LANG inside the picker moves to setup', () => {
@@ -226,6 +248,9 @@ describe('illegal events are no-ops returning the same state', () => {
     { label: 'DESCRIBE_OK in choosingForm', state: choosing, event: { type: 'DESCRIBE_OK', description: 'd' } },
     { label: 'OPEN_PREVIEW in filling', state: filled, event: { type: 'OPEN_PREVIEW' } },
     { label: 'PRINTED in filling', state: filled, event: { type: 'PRINTED' } },
+    { label: 'BACK_TO_FILLING in filling', state: filled, event: { type: 'BACK_TO_FILLING' } },
+    { label: 'BACK_TO_FILLING in listening', state: listening, event: { type: 'BACK_TO_FILLING' } },
+    { label: 'BACK_TO_FILLING in describing', state: describing, event: { type: 'BACK_TO_FILLING' } },
     { label: 'CONFIRM outside filling', state: listening, event: { type: 'CONFIRM', fieldKey: 'mobile' } },
     { label: 'FILL_OK in printed', state: printed, event: { type: 'FILL_OK', values: {} } },
     { label: 'NEW_SESSION outside printed', state: base, event: { type: 'NEW_SESSION', sessionId: 's9', createdAt: 'x' } },
@@ -240,6 +265,51 @@ describe('illegal events are no-ops returning the same state', () => {
   }
 })
 
+describe('OPEN_SESSION / RESET_SESSION (FR-34)', () => {
+  const stored = (over: Partial<NonNullable<AppState['session']>>) => ({
+    id: 's7',
+    createdAt: '2026-11-29T09:00:00Z',
+    formId: 'jansunwai_complaint',
+    values: { mobile: { value: '9876543210', status: 'unsure' as const, heard: 'x' } },
+    story: 'story',
+    status: 'filling' as const,
+    ...over,
+  })
+  const legal: Array<[string, AppState]> = [
+    ['listening', listening],
+    ['choosingForm', choosing],
+    ['filling', filled],
+    ['describing', describing],
+    ['preview', preview],
+    ['printed', printed],
+  ]
+  for (const [name, st] of legal) {
+    it(`OPEN_SESSION in ${name}: filling session loads as-is, clears extras`, () => {
+      const s = stored({})
+      const next = reducer(st, { type: 'OPEN_SESSION', session: s })
+      expect(next.screen).toBe('filling')
+      expect(next.session).toBe(s)
+      expect(next.suggestions).toBeNull()
+      expect(next.description).toBeNull()
+    })
+    it(`RESET_SESSION in ${name}`, () => {
+      const next = reducer(st, { type: 'RESET_SESSION' })
+      expect(next).toMatchObject({ screen: 'listening', session: null, suggestions: null, description: null })
+    })
+  }
+  it('printed → preview, no formId → listening', () => {
+    expect(reducer(filled, { type: 'OPEN_SESSION', session: stored({ status: 'printed' }) }).screen).toBe('preview')
+    expect(reducer(filled, { type: 'OPEN_SESSION', session: stored({ formId: null }) }).screen).toBe('listening')
+  })
+  it('illegal screens return the same object', () => {
+    const err = reducer(suggesting, { type: 'API_ERROR' })
+    for (const st of [base, withLang, suggesting, err]) {
+      expect(reducer(st, { type: 'OPEN_SESSION', session: stored({}) })).toBe(st)
+      expect(reducer(st, { type: 'RESET_SESSION' })).toBe(st)
+    }
+  })
+})
+
 describe('purity', () => {
   it('never mutates the state it receives', () => {
     const fresh = initialState()
@@ -247,6 +317,22 @@ describe('purity', () => {
     reducer(fresh, { type: 'SET_LANG', uiLang: 'hi' })
     reducer(fresh, { type: 'OFFLINE' })
     expect(JSON.stringify(fresh)).toBe(snapshot)
-    expect(fresh.screen).toBe('language')
+    expect(fresh.screen).toBe('landing')
+  })
+})
+
+describe('BACK_TO_FILLING (Preview back button)', () => {
+  it('preview → filling keeps values and description', () => {
+    const next = reducer(preview, { type: 'BACK_TO_FILLING' })
+    expect(next.screen).toBe('filling')
+    expect(next.session?.values).toEqual(preview.session?.values)
+    expect(next.description).toBe(preview.description)
+  })
+  it('printed → filling reopens the session as filling', () => {
+    expect(printed.session?.status).toBe('printed')
+    const next = reducer(printed, { type: 'BACK_TO_FILLING' })
+    expect(next.screen).toBe('filling')
+    expect(next.session?.status).toBe('filling')
+    expect(next.session?.values).toEqual(printed.session?.values)
   })
 })

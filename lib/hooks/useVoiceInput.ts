@@ -38,6 +38,7 @@ export function useVoiceInput(options: UseVoiceInputOptions): UseVoiceInputResul
   const [listening, setListening] = useState(false)
   const inputRef = useRef<WebSpeechInput | null>(null)
   const recorderRef = useRef<import('../voice/flowApi').FlowApiRecorder | null>(null)
+  const startToken = useRef(0)
   const [browserSupported, setBrowserSupported] = useState(true)
 
   useEffect(() => {
@@ -45,8 +46,10 @@ export function useVoiceInput(options: UseVoiceInputOptions): UseVoiceInputResul
   }, [])
 
   const stop = useCallback(() => {
+    startToken.current += 1 // cancels a Flow recorder still being imported
     inputRef.current?.stop()
     inputRef.current = null
+    recorderRef.current?.stop().catch(() => {}) // releases the microphone
     recorderRef.current = null
     setListening(false)
   }, [])
@@ -64,7 +67,9 @@ export function useVoiceInput(options: UseVoiceInputOptions): UseVoiceInputResul
     }
     if (flowApiAvailable) {
       // Lazy import keeps the AudioContext code out of the initial bundle.
+      const token = startToken.current
       void import('../voice/flowApi').then(({ FlowApiRecorder }) => {
+        if (token !== startToken.current) return // stopped or unmounted meanwhile
         const recorder = new FlowApiRecorder()
         recorderRef.current = recorder
         setListening(true)

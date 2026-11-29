@@ -2,7 +2,7 @@
 // Pure TypeScript: no React, no Node APIs. Zod v4.
 import { z } from 'zod'
 
-export const UiLangSchema = z.enum(['hi', 'en', 'ur', 'ta'])
+export const UiLangSchema = z.enum(['hi', 'en', 'ta'])
 export type UiLang = z.infer<typeof UiLangSchema>
 
 export const FieldStatusSchema = z.enum(['ok', 'unsure', 'missing'])
@@ -38,6 +38,24 @@ export const SuggestionSchema = z.object({
 })
 export type Suggestion = z.infer<typeof SuggestionSchema>
 
+/** Longest route reason the server passes on (longer model text is cut). */
+export const ROUTE_REASON_MAX = 160
+
+/**
+ * A suggested complaint route. Server-guaranteed: routeId exists in the
+ * catalogue (lib/complaints), confidence is within 0..1, reason is capped.
+ */
+export const RouteSuggestionSchema = z.object({
+  routeId: z.string().min(1),
+  reason: z.string().max(ROUTE_REASON_MAX),
+  confidence: z.number().min(0).max(1),
+})
+export type RouteSuggestion = z.infer<typeof RouteSuggestionSchema>
+
+/** Where a suggest answer came from: the model, the keyword ranker, or the demo fixture. */
+export const SuggestSourceSchema = z.enum(['llm', 'keywords', 'demo'])
+export type SuggestSource = z.infer<typeof SuggestSourceSchema>
+
 export const SuggestRequestSchema = z.object({
   // PRD security: input length capped at 4,000 characters.
   text: z.string().min(1).max(4000),
@@ -52,15 +70,23 @@ export const SuggestResponseSchema = z.object({
   // Top 3 with a reason and a 0–1 confidence (FR-12). An empty array is the
   // FR-13 signal: confidence too low or too few facts — the UI asks to repeat
   // instead of guessing.
+  // Legacy form view: each route's form (formForRoute), deduplicated, same order.
   suggestions: z.array(SuggestionSchema).min(0).max(3),
+  // Top 3 complaint routes, best first. Empty = ask to repeat (FR-13).
+  routes: z.array(RouteSuggestionSchema).max(3).default([]),
+  source: SuggestSourceSchema.optional(),
   // What Munshi understood; the model answers "unknown" when unsure (PRD 9.7).
   understood: z.string().min(1),
 })
 export type SuggestResponse = z.infer<typeof SuggestResponseSchema>
 
-/** What the model must return for a suggestion call (server-side only). */
+/**
+ * What the model must return for a suggestion call (server-side only). Loose
+ * on purpose: unknown ids are dropped, confidence clamped and reasons cut by
+ * the server, not rejected (rejecting would only burn a retry).
+ */
 export const SuggestPayloadSchema = z.object({
-  suggestions: z.array(SuggestionSchema).max(3),
+  routes: z.array(z.object({ routeId: z.string(), reason: z.string(), confidence: z.number() })),
   understood: z.string(),
   // Recognisable facts (names, numbers, places) exactly as heard; feeds FR-13.
   facts: z.array(z.string()).optional(),

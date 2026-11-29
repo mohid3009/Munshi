@@ -7,6 +7,7 @@ If this file and another doc disagree, this file wins on visuals. Implementation
 
 ## 1. Principles
 
+0. Theme: **paper and ink**. Warm paper, green-black ink, one deep teal for the action, saffron kept for the mark and small accents. Civic and warm, never a SaaS dashboard.
 1. Calm, paper-like, legible at arm's length in a crowded office.
 2. One primary action per screen; everything else recedes.
 3. Status is always icon **and** word; colour is a reinforcement, never the message.
@@ -20,8 +21,8 @@ If this file and another doc disagree, this file wins on visuals. Implementation
 | `brand/munshi-mark.svg` | App icon, favicon, avatar, print header mark | 24 px |
 | `brand/munshi-logo.svg` | Landing header, README, print footer | 120 px wide |
 
-- Motif: a flat quill nib (charcoal-900 `#1F1F1F`) with an accent vent, slit and writing
-  stroke (accent `#5D917D`). Two colours only. No gradients, no outlines, no shadows.
+- Motif: a flat quill nib (brand teal `#1D5B55`) with a saffron vent, slit and writing
+  stroke (`#E59A2B`). Two colours only. In the app (`Logo.tsx`) both follow the theme tokens. No gradients, no outlines, no shadows.
 - Geometry is built from straight edges and circles so it survives at 16 px.
 - Clear space on all sides: half the mark's width. Never place the mark on a photo.
 - The wordmark is Manrope semibold, tracked -0.2. Do not re-typeset it in another face.
@@ -35,54 +36,51 @@ Flat fills only. Tokens are the API: components use `bg-sand-100`, never `#EFE7D
 
 | Token | Value | Role |
 |---|---|---|
-| `sand-50` | `#F7F3EC` | Page background |
-| `sand-100` | `#EFE7DA` | Cards, banners, chips (neutral) |
-| `sand-200` | `#E5DACA` | Hover surface, neutral chip fill |
-| `sand-300` | `#D9CBB4` | Card and divider borders |
-| `stone-500` | `#7A7268` | Input borders (3:1 on sand and paper) |
-| `charcoal-900` | `#1F1F1F` | Body text, primary button |
-| `charcoal-800` | `#33302B` | Primary button hover |
-| `charcoal-600` | `#4A4640` | Secondary text, hints, placeholders |
-| `paper` | `#FFFCF6` | Input and print surface |
-| `ok` / `ok-soft` | `#2E6B3F` / `#E3EEE4` | Confirmed |
-| `unsure` / `unsure-soft` | `#8A5A00` / `#F6EBD3` | Please check |
-| `missing` / `missing-soft` | `#A3362B` / `#F6E1DD` | Missing or invalid |
-| `accent` | `#5D917D` | Brand mark, decorative fills, large graphics |
-| `accent-strong` | `#3F6E5C` | Accent text and links (5.3:1 on sand-50) |
-| `focus` | `#3F6E5C` | 2 px focus ring |
-| `scrim` | `rgb(31 31 31 / 0.55)` | Sheet backdrop |
+| `sand-50` | `#F4EDE0` | Page (paper on the desk) |
+| `sand-100` | `#FBF7EC` | Raised surface: cards, bubbles, sheets |
+| `sand-200` | `#EAE1CF` | Hover surface, neutral chip fill, skeleton |
+| `sand-300` | `#D3C5A8` | Card borders, dividers (decorative) |
+| `stone-500` | `#797C70` | Input and control borders |
+| `charcoal-900` | `#1B2420` | Ink: body text |
+| `charcoal-800` | `#2A3732` | Ink, one step softer |
+| `charcoal-600` | `#46524B` | Secondary text, hints, placeholders |
+| `paper` | `#FFFDF8` | Input and print surface |
+| `brand` / `brand-hover` | `#1D5B55` / `#154641` | Primary button, links, selected state |
+| `on-brand` | `#FAF5E9` | Label on `brand` |
+| `saffron` | `#E59A2B` | Decorative only: mark, page rule, highlight bars |
+| `ok` / `ok-soft` | `#23653A` / `#E0EDDC` | Confirmed |
+| `unsure` / `unsure-soft` | `#855000` / `#FBEAC4` | Please check |
+| `missing` / `missing-soft` | `#A22F27` / `#F8DFD8` | Missing or invalid |
+| `accent` | `#2F7A70` | Decorative fills, large graphics |
+| `accent-strong` / `focus` | `#1D5B55` | Accent text and links, 2 px focus ring |
+| `scrim` | `rgb(27 36 32 / 0.55)` | Sheet backdrop |
 
-Measured: charcoal-900 on sand-50 is 14.9:1; charcoal-600 on sand-50 is 8.5:1;
-`ok` on `ok-soft` is 5.3:1; `unsure` on `unsure-soft` 5.0:1; `missing` on `missing-soft`
-5.4:1. `accent` on sand is 3.3:1, so it is **not** used for body text.
+Measured (WCAG ratios): ink on page 13.7, on card 14.9; `charcoal-600` on page 7.0, on card 7.6,
+on sand-200 6.3; `on-brand` on `brand` 7.2 (hover 9.7); `brand` text on page 6.7, on card 7.3;
+`ok` on `ok-soft` 5.8; `unsure` on `unsure-soft` 5.6; `missing` on `missing-soft` 5.6;
+`stone-500` against page 3.7, card 4.0, paper 4.2, sand-200 3.3 (UI, needs 3:1).
+`saffron` is 2.0:1 on paper and `accent` 4.4:1, so neither carries text or a lone signal.
 
-### Dark (derived; warm, not blue-black)
+### Dark (its own palette: green-black paper, cream ink, lifted teal)
 
 Applied by `prefers-color-scheme: dark`, or `.dark` / `[data-theme='dark']` on `<html>`.
-The same token names invert, so components need no `dark:` variants.
+The same token names are redefined, so components need no `dark:` variants.
 
 | Token | Dark value | Role |
 |---|---|---|
-| `sand-50` | `#16130F` | Page |
-| `sand-100` | `#221E19` | Cards |
-| `sand-200` | `#2B261F` | Hover |
-| `sand-300` | `#3A342B` | Borders |
-| `stone-500` | `#7A7268` | Input borders (3.5:1 on dark card) |
-| `charcoal-900` | `#F2ECE1` | Body text (15.8:1 on page) |
-| `charcoal-800` | `#DCD5C9` | Primary hover |
-| `charcoal-600` | `#C4BAA9` | Secondary text (9.6:1) |
-| `paper` | `#1B1814` | Input surface |
-| `ok` / `ok-soft` | `#6FBF8B` / `#1E3527` | Brightened status |
-| `unsure` / `unsure-soft` | `#E0A93A` / `#3A2F17` | Brightened status |
-| `missing` / `missing-soft` | `#E98A80` / `#3D211D` | Brightened status |
-| `accent` | `#7FB49E` | Brand |
-| `accent-strong` | `#9AC7B2` | Accent text (7.9:1) |
-| `focus` | `#9AC7B2` | Focus ring (9.9:1) |
-| `scrim` | `rgb(8 7 6 / 0.7)` | Sheet backdrop |
+| `sand-50` / `100` / `200` / `300` | `#111917` / `#18211E` / `#212D29` / `#33433D` | Page, card, hover, border |
+| `stone-500` | `#7E8F86` | Control borders (5.2 on page, 4.8 on card) |
+| `charcoal-900` / `800` / `600` | `#F0EADB` / `#DAD6C6` / `#B8C2B8` | Ink (14.9), softer, secondary (9.7) |
+| `paper` | `#141C19` | Input surface |
+| `brand` / `brand-hover` / `on-brand` | `#7CC6B8` / `#9AD6CA` / `#0E1816` | Action fill, hover, label (9.2) |
+| `saffron` | `#F0B450` | Decorative |
+| `ok` / `ok-soft` | `#78C595` / `#1B3326` | 6.6 |
+| `unsure` / `unsure-soft` | `#EDB04A` / `#392C14` | 7.1 |
+| `missing` / `missing-soft` | `#EE9188` / `#3E2220` | 6.2 |
+| `accent` / `accent-strong` / `focus` | `#5FA89B` / `#7CC6B8` / `#7CC6B8` | Brand text 9.0 on page |
+| `scrim` | `rgb(5 9 8 / 0.72)` | Sheet backdrop |
 
-Every dark pair above is AA for its role. Primary buttons invert automatically:
-`charcoal-900` fill with `sand-50` label (light on dark becomes dark on light).
-
+The primary button is `brand` fill with an `on-brand` label in both themes.
 Print always uses the light palette on white, whatever the screen theme.
 
 ## 4. Typography
@@ -101,7 +99,7 @@ Body copy is never below 16 px. Nothing heavier than semibold (600). No italics 
 
 | Token | Size / line | Use |
 |---|---|---|
-| `text-display` | 36 / 44 | Language picker heading, print title |
+| `text-display` | 40 / 46 | Welcome greeting (md and up), print title |
 | `text-h1` | 30 / 38 | Screen title |
 | `text-h2` | 24 / 32 | Section title |
 | `text-h3` | 20 / 28 | Card title, sheet title |
@@ -110,9 +108,11 @@ Body copy is never below 16 px. Nothing heavier than semibold (600). No italics 
 | `text-label` | 14 / 20 | Field labels, hints, chips |
 | `text-meta` | 12 / 18 | Timestamps only, never field content |
 
-Nastaliq needs extra leading: `:lang(ur)` uses line-height 2.1 and `text-end` in RTL.
-Devanagari keeps default leading; do not tighten below 1.4 or matras clip.
-Latin tracking is `-0.01em` on display and h1 only.
+Urdu is no longer a UI language; its font file and locale were removed.
+Devanagari and Tamil get more leading: `:root:lang(hi)` and `:root:lang(ta)` in `globals.css`
+redefine every `--text-*--line-height` (body 1.8 and 1.85, h1 1.45 and 1.5). Do not tighten.
+Latin tracking is -0.02em display, -0.015em h1, -0.01em h2; it is reset to 0 for hi and ta
+(negative tracking breaks conjuncts). Headings and labels are semibold, body regular.
 
 ## 5. Spacing, shape and layout
 
@@ -130,30 +130,48 @@ Latin tracking is `-0.01em` on display and h1 only.
 
 ## 6. Motion
 
-- Easing: `cubic-bezier(0.22, 1, 0.36, 1)` (`ease-munshi`), 300-500 ms.
-- Animate **transform and opacity only**. Never height, width, top, left, or colour alone.
-- Active press: `scale(0.98)`. Sheet: 16 px rise plus fade, 360 ms.
-- Reduced motion: movement is replaced by a 200 ms fade; no travel, no bounce, no spin.
-- No looping decorative animation. The only permitted loop is the loading spinner.
+- Easing: `cubic-bezier(0.22, 1, 0.36, 1)` (`ease-munshi`), 300-500 ms; micro-interactions
+  (hover, press, control colour) 150-200 ms.
+- Animate **transform and opacity only** (colour transitions on hover are the single exception).
+  Never height, width, top, left.
+- Active press: `scale(0.98)`.
+
+| Name (`animate-*`) | Effect | Time | Used for |
+|---|---|---|---|
+| `screen-in` | fade + 8 px rise | 400 ms | Each screen family (wrapper in `page.tsx`), welcome sketch |
+| `msg-in` | fade + 8 px rise + scale .98 | 400 ms | Chat bubbles, banners, language rows, Today rows |
+| `tick` | scale .6 to 1 + fade | 300 ms | Step-trail "done" icon |
+| `settle` | scale 1.25 to 1 + fade | 500 ms | The "New" marker on a field |
+| `rule-in` | scaleX 0 to 1 + fade | 500 ms | Saffron page rule, welcome sketch bars |
+| `sheet-in` / `sheet-out` | 16 px rise or drop + fade | 360 / 300 ms | Sheet; it stays mounted (inert) until the exit ends |
+| `fade-in` / `fade-out` | opacity | 300 ms | Scrim |
+| `ws-reveal` | fade + 8 px rise, staggered 120 ms | 400 ms | New field values |
+
+- Nothing delays interaction or status: animations are entrances only, `aria-live` regions are
+  untouched, and exits never block focus (the exiting sheet is `inert`).
+- Reduced motion: every entrance becomes a 200 ms fade; `tick`, press scale, hover underline and
+  loops stop. No travel, no bounce.
+- Loops: the loading spinner, and the **skeleton opacity pulse** (1600 ms, 1 to .5), only while work
+  is running (`data-busy="true"`). No other looping animation.
 
 ## 7. States
 
 | State | Treatment |
 |---|---|
-| Hover | Surface moves one step: `sand-100` → `sand-200`; primary → `charcoal-800` |
+| Hover | Surface moves one step: `sand-100` → `sand-200`; primary → `brand-hover`; borders darken to `charcoal-600` |
 | Active | `scale(0.98)`, 300 ms |
 | Focus | 2 px `focus` ring, 2 px offset, on every interactive element |
 | Disabled | 60% opacity, no pointer events, still labelled |
 | Loading | Label kept, spinner replaces the leading icon, `aria-busy="true"` |
 | Error | `missing` border plus inline text under the field, `role="alert"` |
 | Empty | Composed sentence plus the next action, never a bare icon |
-| Skeleton | Blocks shaped like the form rows, opacity pulse only |
+| Skeleton | `.skeleton` blocks shaped like the form rows; opacity pulse only while `data-busy="true"` |
 
 ## 8. Components (`app/components/ui/`)
 
 All are client components, typed, tokenised, and take their copy from props.
 
-- **Button**: `primary` (one per screen), `secondary`, `ghost`. `min-h-12`, `rounded-lg`,
+- **Button**: `primary` (`brand` fill, one per screen), `secondary`, `ghost`. `min-h-12`, `rounded-lg`,
   `px-6`, semibold 16, active scale .98, `loading` and `block` flags.
 - **Input**: `label` is required; optional `hint`, `error`, `id`. 48 px tall, `paper` fill,
   `stone-500` border, 3:1 minimum, error sets `aria-invalid` and `aria-describedby`.
@@ -163,6 +181,19 @@ All are client components, typed, tokenised, and take their copy from props.
   `role="status"` with `aria-live="polite"`. Optional title and trailing action.
 - **Sheet**: bottom sheet below 768 px, floating side panel above; `role="dialog"`,
   `aria-modal`, focus trap, Escape and backdrop close, focus restored on exit.
+
+App shell and screen components (`app/components/shell`, `screens`, `workspace`):
+
+- **Header**: logo, wordmark, `nav` with Today and Settings (underline grows from the centre on
+  hover), language select. 72 px tall, bottom border, not sticky. Wordmark hides under 25 rem when nav shows.
+- **PageTitle**: saffron rule (48 x 4 px), h1, one intro line. Used on Setup; the form panel repeats the rule.
+- **Welcome** (`LanguagePicker`): two columns from 768 px. Start: mark, greeting in Devanagari, Latin
+  and Tamil (art, `aria-hidden`), a form sketch built from bars. End: h1 and three 80 px language rows.
+  Stacked on phones with the sketch hidden.
+- **Chat**: Munshi bubbles on `sand-100` with a mark avatar; writer bubbles in `brand` with `on-brand`
+  text; the corner nearest the speaker is squared (`rounded-ss-sm` / `rounded-se-sm`).
+- **Segmented** (Settings): selected = `brand` fill plus a check icon, so it is not colour alone.
+- **Empty and loading**: icon tile, sentence, hint; skeleton rows in the form panel while busy.
 
 Munshi's reply line is an `aria-live="polite"` region and is never interrupted by banners.
 
@@ -194,7 +225,7 @@ Munshi's reply line is an `aria-live="polite"` region and is never interrupted b
 4. One icon set, Phosphor Regular. No hand-drawn SVG icons beside it.
 5. Tokens only. No arbitrary hex, no arbitrary spacing, no off-scale type.
 6. No exclamation marks in any user-facing message.
-7. No shadows, glass, blur, 3D, glow or noise textures.
+7. No shadows, glass, blur, 3D, glow or noise textures. Saffron is decoration, never text.
 8. No italics, no weight above 600, no body text under 16 px.
 9. No pure black (`#000`) or pure white (`#FFF`) surfaces; use the tokens.
 10. No emoji in product UI.

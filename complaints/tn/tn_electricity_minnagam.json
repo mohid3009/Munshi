@@ -1,0 +1,75 @@
+{
+  "id": "tn_electricity_minnagam",
+  "state": "tn",
+  "category": "electricity",
+  "titles": {
+    "en": "Electricity complaint (Minnagam)",
+    "ta": "மின்சாரப் புகார் (மின்னகம்)",
+    "hi": "बिजली शिकायत (मिन्नगम)"
+  },
+  "summary": {
+    "en": "Power cuts, faults and billing problems with the Tamil Nadu electricity board. Unresolved grievances go to the Consumer Grievance Redressal Forum (CGRF).",
+    "ta": "மின்தடை, கோளாறு மற்றும் கட்டணப் பிரச்சினைகள். தீர்வு கிடைக்காத குறைகள் நுகர்வோர் குறைதீர் மன்றத்திற்கு (CGRF) செல்லும்.",
+    "hi": "बिजली कटौती, खराबी और बिल की समस्याएँ। हल न होने पर शिकायत उपभोक्ता शिकायत निवारण फ़ोरम (CGRF) में जाती है।"
+  },
+  "keywords": [
+    "electricity", "power cut", "current", "eb", "tneb", "tangedco", "bill", "meter", "transformer", "minnagam", "current illa", "current bill", "power illa",
+    "மின்சாரம்", "மின்தடை", "கரண்ட்", "மின் கட்டணம்", "மின்னகம்", "மீட்டர்"
+  ],
+  "authority": {
+    "name": {
+      "en": "Tamil Nadu Electricity Board (TNEB Ltd)",
+      "ta": "தமிழ்நாடு மின்சார வாரியம் (TNEB Ltd)",
+      "hi": "तमिलनाडु विद्युत बोर्ड (TNEB Ltd)"
+    },
+    "level": "state"
+  },
+  "channels": [
+    {
+      "type": "helpline",
+      "label": { "en": "Minnagam complaint line", "ta": "மின்னகம் புகார் எண்", "hi": "मिन्नगम शिकायत नंबर" },
+      "phone": "94987 94987",
+      "hours": "24 x 7"
+    },
+    {
+      "type": "online",
+      "label": { "en": "CGRF online portal", "ta": "CGRF இணையதளம்", "hi": "CGRF ऑनलाइन पोर्टल" },
+      "url": "https://www.tnebltd.gov.in/cgrfonline/"
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Call Minnagam", "ta": "மின்னகத்தை அழைக்கவும்", "hi": "मिन्नगम को कॉल करें" },
+      "detail": { "en": "Report the power failure or problem on 94987 94987 and note any complaint number you are given.", "ta": "94987 94987 இல் மின்தடை அல்லது பிரச்சினையைத் தெரிவித்து, கொடுக்கப்படும் புகார் எண்ணைக் குறித்துக்கொள்ளவும்.", "hi": "94987 94987 पर बिजली गुल या समस्या बताएँ और जो शिकायत संख्या मिले उसे लिख लें।" },
+      "channel": "helpline"
+    },
+    {
+      "order": 2,
+      "title": { "en": "If not resolved, petition the CGRF", "ta": "தீர்வு இல்லையெனில் CGRF இல் மனு", "hi": "हल न हो तो CGRF में याचिका" },
+      "detail": { "en": "Submit a consumer grievance or petition before the Consumer Grievance Redressal Forum on the CGRF portal.", "ta": "CGRF இணையதளத்தில் நுகர்வோர் குறைதீர் மன்றத்தில் குறை அல்லது மனுவைச் சமர்ப்பிக்கவும்.", "hi": "CGRF पोर्टल पर उपभोक्ता शिकायत निवारण फ़ोरम के सामने शिकायत या याचिका दें।" },
+      "channel": "online"
+    }
+  ],
+  "escalation": [
+    {
+      "level": 1,
+      "title": { "en": "Consumer Grievance Redressal Forum", "ta": "நுகர்வோர் குறைதீர் மன்றம்", "hi": "उपभोक्ता शिकायत निवारण फ़ोरम" },
+      "detail": { "en": "Formal petition when the board does not resolve the complaint.", "ta": "வாரியம் புகாரைத் தீர்க்காதபோது முறையான மனு.", "hi": "बोर्ड शिकायत हल न करे तो औपचारिक याचिका।" },
+      "url": "https://www.tnebltd.gov.in/cgrfonline/"
+    }
+  ],
+  "statusTracking": {
+    "how": { "en": "Not described on the fetched pages; keep the complaint number and ask Minnagam.", "ta": "பெறப்பட்ட பக்கங்களில் விவரம் இல்லை; புகார் எண்ணை வைத்து மின்னகத்தில் கேட்கவும்.", "hi": "प्राप्त पन्नों पर तरीका नहीं दिया; शिकायत संख्या रखें और मिन्नगम से पूछें।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://www.tnebltd.org/",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "tnebltd.gov.in now redirects to tnebltd.org; both list Minnagam 94987 94987 (24x7). CGRF portal URL from tn.gov.in/grievances.php and confirmed at tnebltd.gov.in/cgrfonline/. The old 1912 number was not shown on any official page fetched, so it is omitted. No required details, documents, timelines or Electricity Ombudsman details were on the fetched pages."
+  }
+}

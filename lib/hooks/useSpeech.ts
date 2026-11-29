@@ -3,13 +3,12 @@
 // Numbers arrive already spaced digit by digit from the read-back templates
 // (FR-21); if no voice exists for the language the UI shows the ER-8 notice
 // once and keeps replies as text.
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Locales } from '../i18n'
 
 const BCP47: Record<Locales, string> = {
   hi: 'hi-IN',
   en: 'en-IN',
-  ur: 'ur-IN',
   ta: 'ta-IN',
 }
 
@@ -89,5 +88,5 @@ export function useSpeech(lang: Locales): UseSpeechResult {
     setSpeaking(false)
   }, [])
 
-  return { supported, speaking, speak, stop }
+  return useMemo(() => ({ supported, speaking, speak, stop }), [supported, speaking, speak, stop])
 }

@@ -1,0 +1,71 @@
+{
+  "id": "chennai_corporation_grievance",
+  "state": "tn",
+  "category": "municipal",
+  "titles": {
+    "en": "Greater Chennai Corporation grievance",
+    "ta": "பெருநகர சென்னை மாநகராட்சி புகார்",
+    "hi": "ग्रेटर चेन्नई कॉर्पोरेशन शिकायत"
+  },
+  "summary": {
+    "en": "Garbage, streetlights, roads, stray animals and other civic problems inside Greater Chennai.",
+    "ta": "பெருநகர சென்னைக்குள் குப்பை, தெருவிளக்கு, சாலை, தெருநாய் மற்றும் பிற பொது வசதிப் பிரச்சினைகள்.",
+    "hi": "ग्रेटर चेन्नई में कचरा, स्ट्रीटलाइट, सड़क, आवारा जानवर और अन्य नागरिक समस्याएँ।"
+  },
+  "keywords": [
+    "corporation", "gcc", "garbage", "streetlight", "road", "pothole", "drain", "stray dog", "mosquito", "1913", "kuppai", "theru vilakku", "road kuzhi",
+    "மாநகராட்சி", "குப்பை", "தெருவிளக்கு", "சாலை", "தெருநாய்", "கொசு"
+  ],
+  "authority": {
+    "name": {
+      "en": "Greater Chennai Corporation",
+      "ta": "பெருநகர சென்னை மாநகராட்சி",
+      "hi": "ग्रेटर चेन्नई कॉर्पोरेशन"
+    },
+    "level": "district"
+  },
+  "channels": [
+    {
+      "type": "helpline",
+      "label": { "en": "Complaint number", "ta": "புகார் எண்", "hi": "शिकायत नंबर" },
+      "phone": "1913"
+    },
+    {
+      "type": "online",
+      "label": { "en": "Online public grievance", "ta": "இணையவழி பொதுமக்கள் குறைதீர்", "hi": "ऑनलाइन जन शिकायत" },
+      "url": "https://gccservices.chennaicorporation.gov.in/pgr"
+    },
+    {
+      "type": "whatsapp",
+      "label": { "en": "WhatsApp chatbot", "ta": "வாட்ஸ்அப் உதவி", "hi": "व्हाट्सऐप चैटबॉट" },
+      "phone": "+919445061913"
+    },
+    {
+      "type": "app",
+      "label": { "en": "Namma Chennai GCC app", "ta": "நம்ம சென்னை GCC செயலி", "hi": "नम्मा चेन्नई GCC ऐप" },
+      "url": "https://chennaicorporation.gov.in/gcc/"
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Raise the complaint", "ta": "புகார் தெரிவிக்கவும்", "hi": "शिकायत दर्ज करें" },
+      "detail": { "en": "Call 1913, message the WhatsApp chatbot, use the app, or file on the online grievance portal.", "ta": "1913 ஐ அழைக்கவும், வாட்ஸ்அப் உதவிக்கு செய்தி அனுப்பவும், செயலி அல்லது இணையவழி குறைதீர் தளத்தைப் பயன்படுத்தவும்.", "hi": "1913 पर कॉल करें, व्हाट्सऐप चैटबॉट को संदेश भेजें, ऐप या ऑनलाइन शिकायत पोर्टल का उपयोग करें।" }
+    }
+  ],
+  "escalation": [],
+  "statusTracking": {
+    "url": "https://gccservices.chennaicorporation.gov.in/pgr",
+    "how": { "en": "Not described on the home page; check the online grievance portal.", "ta": "முகப்புப் பக்கத்தில் விவரம் இல்லை; இணையவழி குறைதீர் தளத்தில் பார்க்கவும்.", "hi": "मुख्य पन्ने पर तरीका नहीं दिया; ऑनलाइन शिकायत पोर्टल देखें।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://chennaicorporation.gov.in/gcc/",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "1913, PGR portal URL, WhatsApp +919445061913 / +919445551913 and Namma Chennai GCC app from the GCC home page (linked from tn.gov.in/grievances.php). Second WhatsApp number left out for brevity. Corruption complaints go to DVAC (numbers on the same page, not added here). Chennai only: other municipalities and village panchayats were not researched. No steps beyond channels, no timelines or escalation stated."
+  }
+}

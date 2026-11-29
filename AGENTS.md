@@ -36,10 +36,10 @@ Set the model through the Agent tool's `model`; set effort in the subagent defin
 | Tier | Model | Effort | Use for |
 |---|---|---|---|
 | T0 mechanical | haiku | low | file search, renames, formatting, copying fixtures, checking icon names exist, translation string plumbing, README/env boilerplate |
-| T1 standard build | sonnet | low–medium | scaffolding, components, routes, config, Docker, PWA, styling from tokens, most tests |
-| T2 careful | sonnet | high | provider adapters, voice adapters, i18n/RTL, print stylesheet, a11y fixes, debugging a failing test |
-| T3 critical | opus | medium–high | the verification core (heard-substring, number normaliser, merge, command parser), prompt/schema design, final review of safety paths |
-| T4 judgment | fable or opus | high | cross-document consistency, architecture changes, anything the user asked to be rethought. Rare; at most once per milestone. |
+| T1 standard build | sonnet | low | scaffolding, components, routes, config, Docker, PWA, styling from tokens, most tests |
+| T2 careful | sonnet | medium | provider adapters, voice adapters, i18n/RTL, print stylesheet, a11y fixes, debugging a failing test |
+| T3 critical | opus | low | the verification core (heard-substring, number normaliser, merge, command parser), prompt/schema design, final review of safety paths |
+| T4 judgment | opus | low | cross-document consistency, architecture changes, anything the user asked to be rethought. Rare; at most once per milestone. |
 
 Rules: start at the tier in the WP table; go up one tier only after a real failure; go down for a follow-up that is purely mechanical. The orchestrator runs at medium effort; raise it only to plan a milestone or resolve a conflict between specs.
 

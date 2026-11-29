@@ -1,0 +1,41 @@
+{
+  "_note": "Made-up demo data: no real person, place details or complaint number. Recorded responses for 'Try the sample' (PRD 13); replayed only when demo: true.",
+  "story": "En peyar Kavitha Murugan, Ponneri, Thiruvallur district. Enga theruvula current illa 3 naala. Minnagam ku call panninen, complaint number 4521 kuduthanga, innum sari pannala.",
+  "entries": [
+    {
+      "kind": "suggest",
+      "match": "current illa 3 naala",
+      "response": {
+        "routes": [
+          { "routeId": "tn_electricity_minnagam", "reason": "மூன்று நாட்களாக மின்சாரம் இல்லை; மின்னகத்தில் புகார் செய்தும் சரியாகவில்லை", "confidence": 0.91 },
+          { "routeId": "tn_cm_helpline", "reason": "துறை தீர்க்காவிட்டால் முதல்வரின் முகவரியில் மனு", "confidence": 0.32 },
+          { "routeId": "general_grievance_letter", "reason": "அதிகாரிக்கு நேரடி கடிதம்", "confidence": 0.12 }
+        ],
+        "understood": "பொன்னேரியில் கவிதா முருகன் அவர்களின் தெருவில் மூன்று நாட்களாக மின்சாரம் இல்லை",
+        "facts": ["Kavitha Murugan", "Ponneri", "Thiruvallur", "3 naala", "4521"]
+      }
+    },
+    {
+      "kind": "fill",
+      "match": "kavitha murugan",
+      "response": {
+        "values": {
+          "subject": { "value": "மின்தடை புகார்", "status": "ok", "heard": "current illa" },
+          "paragraph_who": {
+            "value": "நான் கவிதா முருகன், பொன்னேரி, திருவள்ளூர் மாவட்டம்.",
+            "status": "ok"
+          },
+          "paragraph_what": {
+            "value": "எங்கள் தெருவில் மூன்று நாட்களாக மின்சாரம் இல்லை. மின்னகத்தில் புகார் செய்தேன்; இன்னும் சரி செய்யப்படவில்லை.",
+            "status": "ok"
+          },
+          "paragraph_request": {
+            "value": "மின் இணைப்பை விரைவில் சரி செய்ய வேண்டுகிறேன்.",
+            "status": "ok"
+          },
+          "closing": { "value": "கவிதா முருகன், பொன்னேரி", "status": "ok", "heard": "Kavitha Murugan, Ponneri" }
+        }
+      }
+    }
+  ]
+}

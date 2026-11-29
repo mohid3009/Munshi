@@ -1,35 +1,78 @@
-// The state machine of PRD 9.3, as a pure reducer.
-// language → setup → listening → suggesting → choosingForm → filling (with the
-// confirm loop) → describing → preview → printed → listening; error sits
-// beside the networked states and RETRY returns to the previous state.
+// The state machine of PRD 9.3, extended for the complaint assistant
+// (docs/COMPLAINT-MODEL.md), as a pure reducer.
+// landing --START--> language → setup → dashboard → listening → suggesting
+//   → choosingForm → (ACCEPT_ROUTE) checklist → filling (confirm loop)
+//   → describing → preview → printed; FORM_DONE → nextSteps → (MARK_FILED)
+//   complaint.
+// Hydration (a returning user with a stored language) sends SET_LANG, which
+// moves landing → setup exactly as it used to move language → setup; the
+// follow-up SET_PROFILE / SET_MODE land on the dashboard. ACCEPT_FORM
+// (choosingForm → filling) still works for direct form picks.
+// error sits beside the networked states and RETRY returns to the previous state.
 // Pure TypeScript: no React, no Node APIs, no randomness — ids and timestamps
 // arrive in event payloads.
 import { mergeValue, type FieldValue } from '../checks/merge'
-import type { Suggestion } from '../ai/schemas'
+import type { RouteSuggestion, Suggestion } from '../ai/schemas'
+import { getRoute } from '../complaints'
+import {
+  addTimeline,
+  formForRoute,
+  setStatus,
+  toggleChecklist,
+  type ChecklistGroup,
+  type ChecklistState,
+  type ComplaintStatus,
+  type TimelineEvent,
+  type TimelineKind,
+} from '../complaints/model'
 
 export type ScreenState =
+  | 'landing'
   | 'language'
   | 'setup'
+  | 'dashboard'
   | 'listening'
   | 'suggesting'
   | 'choosingForm'
+  | 'checklist'
   | 'filling'
   | 'describing'
   | 'preview'
   | 'printed'
+  | 'nextSteps'
+  | 'complaint'
   | 'error'
 
 export type SessionStatus = 'filling' | 'printed'
 
-/** A session record as stored in IndexedDB (PRD 10.2). */
+/**
+ * A session record as stored in IndexedDB (PRD 10.2). A complaint is a session
+ * with the optional tracking fields; records saved before they existed still
+ * load (lib/complaints/model.ts normaliseSession fills the defaults).
+ */
 export interface SessionRecord {
   id: string
   createdAt: string // ISO 8601
   formId: string | null
   values: Record<string, FieldValue>
   story: string
+  /** Print status of the form (unchanged meaning). */
   status: SessionStatus
+  routeId?: string
+  title?: string
+  /** Reference number the portal or office gave; typed by the user. */
+  referenceNo?: string
+  filedAt?: string // ISO 8601
+  /** Tracking status, set by the user; never fetched from a portal. */
+  trackStatus?: ComplaintStatus
+  timeline?: TimelineEvent[]
+  checklist?: ChecklistState
+  followUpAt?: string // ISO 8601
+  /** Writer mode: whom this complaint is filed for. */
+  onBehalfOf?: string
 }
+
+export type AppMode = 'citizen' | 'writer'
 
 export interface WriterProfile {
   name: string
@@ -37,34 +80,67 @@ export interface WriterProfile {
   district: string
 }
 
+/** Citizen mode profile; every field optional (Settings). */
+export interface CitizenProfile {
+  name?: string
+  mobile?: string
+  district?: string
+  address?: string
+}
+
+export type ComplaintPatch = Partial<Pick<SessionRecord, 'title' | 'referenceNo' | 'followUpAt' | 'onBehalfOf'>>
+
 export interface AppState {
   screen: ScreenState
   uiLang: string | null
+  mode: AppMode
   profile: WriterProfile | null
   offline: boolean
   /** Where RETRY returns to. */
   errorFrom: ScreenState | null
   errorMessage: string | null
   suggestions: Suggestion[] | null
+  /** Route suggestions from /api/suggest (the complaint flow). */
+  routes: RouteSuggestion[] | null
   description: string | null
   session: SessionRecord | null
 }
 
 export type StateEvent =
+  | { type: 'START' }
   | { type: 'SET_LANG'; uiLang: string }
   | { type: 'SET_PROFILE'; profile: WriterProfile }
+  | { type: 'SET_MODE'; mode: AppMode }
+  | { type: 'NEW_COMPLAINT'; sessionId: string; createdAt: string; onBehalfOf?: string }
+  | { type: 'OPEN_COMPLAINT'; session: SessionRecord }
+  | { type: 'BACK_TO_DASHBOARD' }
   | { type: 'SUBMIT_STORY'; story: string; sessionId?: string; createdAt?: string }
-  | { type: 'SUGGESTIONS_OK'; suggestions: Suggestion[] }
+  | { type: 'SUGGESTIONS_OK'; suggestions: Suggestion[]; routes?: RouteSuggestion[] }
   | { type: 'SUGGESTIONS_FAIL' }
   | { type: 'ACCEPT_FORM'; formId: string }
+  | { type: 'ACCEPT_ROUTE'; routeId: string }
   | { type: 'REJECT_FORM' }
+  | { type: 'TOGGLE_CHECKLIST'; group: ChecklistGroup; key: string; done?: boolean }
+  | { type: 'CHECKLIST_CONTINUE' }
   | { type: 'FILL_OK'; values: Record<string, FieldValue>; formId?: string }
   | { type: 'CONFIRM'; fieldKey?: string }
   | { type: 'CORRECTION'; fieldKey?: string; value?: string }
   | { type: 'DESCRIBE_OK'; description: string }
   | { type: 'OPEN_PREVIEW' }
   | { type: 'PRINTED' }
+  | { type: 'FORM_DONE' }
+  | { type: 'MARK_FILED'; at: string; referenceNo?: string }
+  | {
+      type: 'UPDATE_COMPLAINT'
+      at: string
+      patch?: ComplaintPatch
+      status?: ComplaintStatus
+      log?: { kind: Extract<TimelineKind, 'note' | 'followup'>; text?: string }
+    }
   | { type: 'NEW_SESSION'; sessionId: string; createdAt: string }
+  | { type: 'OPEN_SESSION'; session: SessionRecord }
+  | { type: 'RESET_SESSION' }
+  | { type: 'BACK_TO_FILLING' }
   | { type: 'RETRY' }
   | { type: 'OFFLINE' }
   | { type: 'ONLINE' }
@@ -72,44 +148,122 @@ export type StateEvent =
 
 export function initialState(): AppState {
   return {
-    screen: 'language',
+    screen: 'landing',
     uiLang: null,
+    mode: 'citizen',
     profile: null,
     offline: false,
     errorFrom: null,
     errorMessage: null,
     suggestions: null,
+    routes: null,
     description: null,
     session: null,
   }
 }
 
+/** Screens where Today/Settings may reopen or reset a session (FR-34). */
+const REOPENABLE: ReadonlySet<ScreenState> = new Set([
+  'listening', 'filling', 'describing', 'preview', 'printed', 'choosingForm',
+])
+
+/** Screens after setup: BACK_TO_DASHBOARD is legal from all of them. */
+const IN_APP: ReadonlySet<ScreenState> = new Set([
+  'listening', 'suggesting', 'choosingForm', 'checklist', 'filling', 'describing',
+  'preview', 'printed', 'nextSteps', 'complaint', 'error',
+])
+
+/** FORM_DONE (on to next steps) is legal from these. */
+const FORM_SCREENS: ReadonlySet<ScreenState> = new Set(['filling', 'describing', 'preview', 'printed'])
+
 function newSession(id: string, createdAt: string, story: string): SessionRecord {
   return { id, createdAt, formId: null, values: {}, story, status: 'filling' }
 }
 
+/** Where a stored complaint resumes. */
+function resumeScreen(session: SessionRecord): ScreenState {
+  if (session.trackStatus && session.trackStatus !== 'draft') return 'complaint'
+  if (session.status === 'printed') return 'preview'
+  if (session.formId) return 'filling'
+  if (session.routeId) return 'checklist'
+  return 'listening'
+}
+
+const CLEARED = { suggestions: null, routes: null, description: null, errorFrom: null, errorMessage: null }
+
 /**
  * Legal events return a new state; illegal events are no-ops that return the
- * same state object. SET_LANG, OFFLINE and ONLINE are legal in every screen:
- * the language is switchable from the header at any time (FR-1) and offline is
- * a banner, not a screen (ER-10).
+ * same state object. SET_LANG, SET_MODE, OFFLINE and ONLINE are legal in every
+ * screen: the language is switchable from the header at any time (FR-1) and
+ * offline is a banner, not a screen (ER-10).
  */
 export function reducer(state: AppState, event: StateEvent): AppState {
   switch (event.type) {
+    case 'START':
+      // The landing page's only way forward (a new user picks a language next).
+      return state.screen === 'landing' ? { ...state, screen: 'language' } : state
     case 'SET_LANG':
-      return state.screen === 'language'
+      // From the picker, or from hydration on the landing screen (a returning
+      // user with a stored language); both continue into setup.
+      return state.screen === 'language' || state.screen === 'landing'
         ? { ...state, uiLang: event.uiLang, screen: 'setup' }
         : { ...state, uiLang: event.uiLang }
+    case 'SET_MODE':
+      // In setup, choosing citizen or writer mode finishes setup.
+      return state.screen === 'setup'
+        ? { ...state, mode: event.mode, screen: 'dashboard' }
+        : state.mode === event.mode ? state : { ...state, mode: event.mode }
     case 'OFFLINE':
       return { ...state, offline: true }
     case 'ONLINE':
       return { ...state, offline: false }
+    case 'BACK_TO_DASHBOARD':
+      // The session stays in memory (and in IndexedDB); only the screen changes.
+      return IN_APP.has(state.screen)
+        ? { ...state, screen: 'dashboard', errorFrom: null, errorMessage: null }
+        : state
+  }
+
+  if (event.type === 'OPEN_SESSION' || event.type === 'RESET_SESSION') {
+    if (!REOPENABLE.has(state.screen)) return state
+    if (event.type === 'RESET_SESSION') {
+      return { ...state, ...CLEARED, screen: 'listening', session: null }
+    }
+    const { session } = event // stored values are loaded as-is
+    return {
+      ...state,
+      ...CLEARED,
+      session,
+      screen: session.status === 'printed' ? 'preview' : session.formId ? 'filling' : 'listening',
+    }
+  }
+
+  if (event.type === 'OPEN_COMPLAINT') {
+    if (state.screen !== 'dashboard' && state.screen !== 'complaint') return state
+    return { ...state, ...CLEARED, session: event.session, screen: resumeScreen(event.session) }
   }
 
   switch (state.screen) {
     case 'setup':
       if (event.type === 'SET_PROFILE') {
-        return { ...state, profile: event.profile, screen: 'listening' }
+        return { ...state, profile: event.profile, screen: 'dashboard' }
+      }
+      return state
+
+    case 'dashboard':
+      if (event.type === 'NEW_COMPLAINT') {
+        const fresh: SessionRecord = {
+          ...newSession(event.sessionId, event.createdAt, ''),
+          trackStatus: 'draft',
+          checklist: { details: {}, documents: {} },
+          ...(event.onBehalfOf ? { onBehalfOf: event.onBehalfOf } : {}),
+        }
+        return {
+          ...state,
+          ...CLEARED,
+          screen: 'listening',
+          session: addTimeline({ ...fresh, timeline: [] }, { at: event.createdAt, kind: 'created' }),
+        }
       }
       return state
 
@@ -127,7 +281,7 @@ export function reducer(state: AppState, event: StateEvent): AppState {
 
     case 'suggesting':
       if (event.type === 'SUGGESTIONS_OK') {
-        return { ...state, screen: 'choosingForm', suggestions: event.suggestions }
+        return { ...state, screen: 'choosingForm', suggestions: event.suggestions, routes: event.routes ?? null }
       }
       if (event.type === 'SUGGESTIONS_FAIL') {
         // FR-13: say what was heard and ask the writer to repeat.
@@ -148,8 +302,34 @@ export function reducer(state: AppState, event: StateEvent): AppState {
             : { ...newSession('', '', ''), formId: event.formId },
         }
       }
+      if (event.type === 'ACCEPT_ROUTE') {
+        // Only catalogue routes: an unknown id is ignored, never invented.
+        if (!state.session || !getRoute(event.routeId)) return state
+        return {
+          ...state,
+          screen: 'checklist',
+          session: {
+            ...state.session,
+            routeId: event.routeId,
+            checklist: state.session.checklist ?? { details: {}, documents: {} },
+          },
+        }
+      }
       if (event.type === 'REJECT_FORM') {
         return { ...state, screen: 'listening' }
+      }
+      return state
+
+    case 'checklist':
+      if (event.type === 'TOGGLE_CHECKLIST') {
+        if (!state.session) return state
+        return { ...state, session: toggleChecklist(state.session, event.group, event.key, event.done) }
+      }
+      if (event.type === 'CHECKLIST_CONTINUE') {
+        const route = state.session?.routeId ? getRoute(state.session.routeId) : undefined
+        if (!state.session || !route) return state
+        // The route's own form, else the editable complaint letter (fallback_letter).
+        return { ...state, screen: 'filling', session: { ...state.session, formId: formForRoute(route) } }
       }
       return state
 
@@ -203,7 +383,7 @@ export function reducer(state: AppState, event: StateEvent): AppState {
       if (event.type === 'API_ERROR') {
         return { ...state, screen: 'error', errorFrom: 'filling', errorMessage: event.message ?? null }
       }
-      return state
+      return formDone(state, event)
 
     case 'describing':
       if (event.type === 'DESCRIBE_OK') {
@@ -215,9 +395,12 @@ export function reducer(state: AppState, event: StateEvent): AppState {
       if (event.type === 'API_ERROR') {
         return { ...state, screen: 'error', errorFrom: 'describing', errorMessage: event.message ?? null }
       }
-      return state
+      return formDone(state, event)
 
     case 'preview':
+      if (event.type === 'BACK_TO_FILLING') {
+        return { ...state, screen: 'filling' }
+      }
       if (event.type === 'PRINTED') {
         return {
           ...state,
@@ -225,17 +408,52 @@ export function reducer(state: AppState, event: StateEvent): AppState {
           session: state.session ? { ...state.session, status: 'printed' } : state.session,
         }
       }
-      return state
+      return formDone(state, event)
 
     case 'printed':
+      if (event.type === 'BACK_TO_FILLING') {
+        // Editing after a print: the form is no longer the printed one.
+        return {
+          ...state,
+          screen: 'filling',
+          session: state.session ? { ...state.session, status: 'filling' } : state.session,
+        }
+      }
       if (event.type === 'NEW_SESSION') {
         return {
           ...state,
           screen: 'listening',
           suggestions: null,
+          routes: null,
           description: null,
           session: newSession(event.sessionId, event.createdAt, ''),
         }
+      }
+      return formDone(state, event)
+
+    case 'nextSteps':
+      if (event.type === 'MARK_FILED') {
+        if (!state.session) return state
+        const referenceNo = event.referenceNo?.trim()
+        const filed = addTimeline(
+          { ...state.session, trackStatus: 'filed', filedAt: event.at, ...(referenceNo ? { referenceNo } : {}) },
+          { at: event.at, kind: 'filed', status: 'filed', ...(referenceNo ? { text: referenceNo } : {}) },
+        )
+        return { ...state, screen: 'complaint', session: filed }
+      }
+      return state
+
+    case 'complaint':
+      if (event.type === 'UPDATE_COMPLAINT') {
+        const before = state.session
+        if (!before) return state
+        let next: SessionRecord = event.patch ? { ...before, ...event.patch } : before
+        if (event.status) next = setStatus(next, event.status, event.at)
+        if (event.log && (event.log.kind === 'followup' || event.log.text?.trim())) {
+          const text = event.log.text?.trim()
+          next = addTimeline(next, { at: event.at, kind: event.log.kind, ...(text ? { text } : {}) })
+        }
+        return next === before ? state : { ...state, session: next }
       }
       return state
 
@@ -253,4 +471,10 @@ export function reducer(state: AppState, event: StateEvent): AppState {
     default:
       return state
   }
+}
+
+/** FORM_DONE from a form screen → next steps (where to go, how, escalation). */
+function formDone(state: AppState, event: StateEvent): AppState {
+  if (event.type !== 'FORM_DONE' || !FORM_SCREENS.has(state.screen) || !state.session) return state
+  return { ...state, screen: 'nextSteps' }
 }

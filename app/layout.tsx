@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
+import { AppProvider } from '@/lib/app/AppContext'
 
 /*
  * Self-hosted variable faces (app/fonts/*.woff2), committed so the Docker build
@@ -22,16 +23,6 @@ const devanagari = localFont({
   style: 'normal',
   display: 'swap',
   variable: '--font-devanagari',
-  preload: false,
-  adjustFontFallback: false,
-})
-
-const urdu = localFont({
-  src: './fonts/noto-nastaliq-urdu.woff2',
-  weight: '400 700',
-  style: 'normal',
-  display: 'swap',
-  variable: '--font-urdu',
   preload: false,
   adjustFontFallback: false,
 })
@@ -61,13 +52,10 @@ export default function RootLayout({
     <html
       lang="en"
       data-text="100"
-      className={`${latin.variable} ${devanagari.variable} ${urdu.variable} ${tamil.variable}`}
+      className={`${latin.variable} ${devanagari.variable} ${tamil.variable}`}
     >
       <body className="min-h-dvh bg-sand-50 font-sans text-charcoal-900 antialiased">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        {children}
+        <AppProvider>{children}</AppProvider>
       </body>
     </html>
   )

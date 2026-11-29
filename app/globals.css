@@ -14,42 +14,51 @@
 
 @theme {
   /* ---- Colour: light (default) -------------------------------------------
-   * sand-*   warm surfaces, page to card to raised
-   * stone    input borders (3:1 against sand-50, sand-100 and paper)
-   * charcoal text and primary action
-   * paper    input and print surface
-   * ok / unsure / missing carry an icon and a text label, never colour alone
+   * Theme "paper and ink": warm paper, green-black ink, a deep teal for the
+   * single action, saffron kept for the mark and "check this" accents.
+   * sand-50   page (paper on the desk)      sand-100  raised surface, cards
+   * sand-200  hover and neutral fill        sand-300  hairlines and dividers
+   * stone-500 input borders (3:1 on every surface that carries an input)
+   * charcoal  ink: 900 body, 800 hover, 600 secondary
+   * brand     deep teal: primary button, links, focus; on-brand is its label
+   * saffron   decorative only (2:1 on paper, never text, never the only cue)
+   * ok / unsure / missing always travel with an icon and a word
    */
-  --color-sand-50: #f7f3ec;
-  --color-sand-100: #efe7da;
-  --color-sand-200: #e5daca;
-  --color-sand-300: #d9cbb4;
-  --color-stone-500: #7a7268;
-  --color-charcoal-900: #1f1f1f;
-  --color-charcoal-800: #33302b;
-  --color-charcoal-600: #4a4640;
-  --color-paper: #fffcf6;
+  --color-sand-50: #f4ede0;
+  --color-sand-100: #fbf7ec;
+  --color-sand-200: #eae1cf;
+  --color-sand-300: #d3c5a8;
+  --color-stone-500: #797c70;
+  --color-charcoal-900: #1b2420;
+  --color-charcoal-800: #2a3732;
+  --color-charcoal-600: #46524b;
+  --color-paper: #fffdf8;
 
-  --color-ok: #2e6b3f;
-  --color-ok-soft: #e3eee4;
-  --color-unsure: #8a5a00;
-  --color-unsure-soft: #f6ebd3;
-  --color-missing: #a3362b;
-  --color-missing-soft: #f6e1dd;
+  --color-brand: #1d5b55;
+  --color-brand-hover: #154641;
+  --color-on-brand: #faf5e9;
+  --color-saffron: #e59a2b;
 
-  --color-accent: #5d917d;
-  --color-accent-strong: #3f6e5c;
-  --color-focus: #3f6e5c;
+  --color-ok: #23653a;
+  --color-ok-soft: #e0eddc;
+  --color-unsure: #855000;
+  --color-unsure-soft: #fbeac4;
+  --color-missing: #a22f27;
+  --color-missing-soft: #f8dfd8;
+
+  --color-accent: #2f7a70;
+  --color-accent-strong: #1d5b55;
+  --color-focus: #1d5b55;
   /* Scrim keeps its own values: charcoal-900 inverts, a scrim must not. */
-  --color-scrim: rgb(31 31 31 / 0.55);
+  --color-scrim: rgb(27 36 32 / 0.55);
 
   /* ---- Type ---------------------------------------------------------------
    * Manrope (latin) first; the script faces follow so mixed strings keep
    * Latin digits and punctuation from Manrope. Weight ceiling is 600.
+   * Headings carry a little negative tracking in Latin only (see :lang rules).
    */
   --font-sans: var(--font-latin), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-script-devanagari: var(--font-devanagari), var(--font-latin), sans-serif;
-  --font-script-urdu: var(--font-urdu), var(--font-latin), serif;
   --font-script-tamil: var(--font-tamil), var(--font-latin), sans-serif;
 
   --text-meta: 0.75rem;
@@ -64,10 +73,13 @@
   --text-h3--line-height: 1.4;
   --text-h2: 1.5rem;
   --text-h2--line-height: 1.33;
+  --text-h2--letter-spacing: -0.01em;
   --text-h1: 1.875rem;
   --text-h1--line-height: 1.27;
-  --text-display: 2.25rem;
-  --text-display--line-height: 1.22;
+  --text-h1--letter-spacing: -0.015em;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.02em;
 
   /* ---- Spacing ------------------------------------------------------------
    * Base unit 4 px. Use only 1, 2, 3, 4, 6, 8, 12, 16 (4, 8, 12, 16, 24, 32,
@@ -77,13 +89,15 @@
 
   /* ---- Shape --------------------------------------------------------------
    * Cards 2xl, inner elements lg. Borders on all sides, never one side.
+   * Elevation is a border plus a surface step, never a shadow.
    */
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
 
   /* ---- Motion -------------------------------------------------------------
-   * Transform and opacity only, 300-500 ms. Reduced motion falls back to fades.
+   * Transform and opacity only, 300-500 ms (micro-interactions 150-200 ms).
+   * Reduced motion falls back to a 200 ms fade, or nothing for loops.
    */
   --ease-munshi: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-duration: 300ms;
@@ -91,6 +105,14 @@
 
   --animate-fade-in: fade-in 300ms var(--ease-munshi);
   --animate-sheet-in: sheet-in 360ms var(--ease-munshi);
+  --animate-fade-out: fade-out 300ms var(--ease-munshi) forwards;
+  --animate-sheet-out: sheet-out 300ms var(--ease-munshi) forwards;
+  --animate-screen-in: screen-in 400ms var(--ease-munshi) backwards;
+  --animate-msg-in: msg-in 400ms var(--ease-munshi) backwards;
+  --animate-tick: tick 300ms var(--ease-munshi) backwards;
+  --animate-settle: settle 500ms var(--ease-munshi) backwards;
+  --animate-rule-in: rule-in 500ms var(--ease-munshi) backwards;
+  --animate-skeleton: skeleton 1600ms ease-in-out infinite;
 
   @keyframes fade-in {
     from {
@@ -111,55 +133,188 @@
       transform: none;
     }
   }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sheet-out {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes msg-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes tick {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* The "New" marker lands slightly large and settles to size. */
+  @keyframes settle {
+    0% {
+      opacity: 0;
+      transform: scale(1.25);
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* A rule drawn in from the centre. */
+  @keyframes rule-in {
+    from {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes skeleton {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+/* ---- Script-aware leading --------------------------------------------------
+ * Devanagari and Tamil carry marks above and below the line; they need more
+ * leading than Latin, and no negative tracking (it breaks conjuncts).
+ */
+:root:lang(hi) {
+  --text-meta--line-height: 1.7;
+  --text-label--line-height: 1.65;
+  --text-body--line-height: 1.8;
+  --text-body-lg--line-height: 1.7;
+  --text-h3--line-height: 1.6;
+  --text-h2--line-height: 1.5;
+  --text-h1--line-height: 1.45;
+  --text-display--line-height: 1.35;
+  --text-h2--letter-spacing: 0;
+  --text-h1--letter-spacing: 0;
+  --text-display--letter-spacing: 0;
+}
+
+:root:lang(ta) {
+  --text-meta--line-height: 1.75;
+  --text-label--line-height: 1.7;
+  --text-body--line-height: 1.85;
+  --text-body-lg--line-height: 1.75;
+  --text-h3--line-height: 1.65;
+  --text-h2--line-height: 1.55;
+  --text-h1--line-height: 1.5;
+  --text-display--line-height: 1.4;
+  --text-h2--letter-spacing: 0;
+  --text-h1--letter-spacing: 0;
+  --text-display--letter-spacing: 0;
 }
 
 /* ---- Colour: dark ---------------------------------------------------------
- * Warm dark surfaces, off-white text, brightened status colours. Every pair
- * below keeps WCAG AA (4.5:1 body text, 3:1 borders and focus).
+ * A real dark theme, not an inversion: deep green-black paper, cream ink, the
+ * teal lifted to a light tint with a dark label. Every pair keeps WCAG AA
+ * (4.5:1 text, 3:1 borders and focus); measured values are in DESIGN.md.
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --color-sand-50: #16130f;
-    --color-sand-100: #221e19;
-    --color-sand-200: #2b261f;
-    --color-sand-300: #3a342b;
-    --color-charcoal-900: #f2ece1;
-    --color-charcoal-800: #dcd5c9;
-    --color-charcoal-600: #c4baa9;
-    --color-paper: #1b1814;
-    --color-ok: #6fbf8b;
-    --color-ok-soft: #1e3527;
-    --color-unsure: #e0a93a;
-    --color-unsure-soft: #3a2f17;
-    --color-missing: #e98a80;
-    --color-missing-soft: #3d211d;
-    --color-accent: #7fb49e;
-    --color-accent-strong: #9ac7b2;
-    --color-focus: #9ac7b2;
-    --color-scrim: rgb(8 7 6 / 0.7);
+    --color-sand-50: #111917;
+    --color-sand-100: #18211e;
+    --color-sand-200: #212d29;
+    --color-sand-300: #33433d;
+    --color-stone-500: #7e8f86;
+    --color-charcoal-900: #f0eadb;
+    --color-charcoal-800: #dad6c6;
+    --color-charcoal-600: #b8c2b8;
+    --color-paper: #141c19;
+    --color-brand: #7cc6b8;
+    --color-brand-hover: #9ad6ca;
+    --color-on-brand: #0e1816;
+    --color-saffron: #f0b450;
+    --color-ok: #78c595;
+    --color-ok-soft: #1b3326;
+    --color-unsure: #edb04a;
+    --color-unsure-soft: #392c14;
+    --color-missing: #ee9188;
+    --color-missing-soft: #3e2220;
+    --color-accent: #5fa89b;
+    --color-accent-strong: #7cc6b8;
+    --color-focus: #7cc6b8;
+    --color-scrim: rgb(5 9 8 / 0.72);
   }
 }
 
 .dark,
 :root[data-theme='dark'] {
-  --color-sand-50: #16130f;
-  --color-sand-100: #221e19;
-  --color-sand-200: #2b261f;
-  --color-sand-300: #3a342b;
-  --color-charcoal-900: #f2ece1;
-  --color-charcoal-800: #dcd5c9;
-  --color-charcoal-600: #c4baa9;
-  --color-paper: #1b1814;
-  --color-ok: #6fbf8b;
-  --color-ok-soft: #1e3527;
-  --color-unsure: #e0a93a;
-  --color-unsure-soft: #3a2f17;
-  --color-missing: #e98a80;
-  --color-missing-soft: #3d211d;
-  --color-accent: #7fb49e;
-  --color-accent-strong: #9ac7b2;
-  --color-focus: #9ac7b2;
-  --color-scrim: rgb(8 7 6 / 0.7);
+  --color-sand-50: #111917;
+  --color-sand-100: #18211e;
+  --color-sand-200: #212d29;
+  --color-sand-300: #33433d;
+  --color-stone-500: #7e8f86;
+  --color-charcoal-900: #f0eadb;
+  --color-charcoal-800: #dad6c6;
+  --color-charcoal-600: #b8c2b8;
+  --color-paper: #141c19;
+  --color-brand: #7cc6b8;
+  --color-brand-hover: #9ad6ca;
+  --color-on-brand: #0e1816;
+  --color-saffron: #f0b450;
+  --color-ok: #78c595;
+  --color-ok-soft: #1b3326;
+  --color-unsure: #edb04a;
+  --color-unsure-soft: #392c14;
+  --color-missing: #ee9188;
+  --color-missing-soft: #3e2220;
+  --color-accent: #5fa89b;
+  --color-accent-strong: #7cc6b8;
+  --color-focus: #7cc6b8;
+  --color-scrim: rgb(5 9 8 / 0.72);
 }
 
 @layer base {
@@ -203,15 +358,23 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Nastaliq needs extra leading; its descenders sit far below the baseline. */
-  :lang(ur) {
-    line-height: 2.1;
+  :root:lang(hi) body {
+    line-height: 1.8;
+  }
+
+  :root:lang(ta) body {
+    line-height: 1.85;
   }
 
   /* Never italics; the type system has no italic role. */
   em,
   i {
     font-style: normal;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -224,10 +387,19 @@
       scroll-behavior: auto !important;
     }
 
-    /* Movement is replaced by a fade, never removed outright. */
+    /* Movement is replaced by a fade, never removed outright. Loops simply stop. */
     .animate-fade-in,
-    .animate-sheet-in {
-      animation: fade-in 200ms ease-out !important;
+    .animate-sheet-in,
+    .animate-screen-in,
+    .animate-msg-in,
+    .animate-settle,
+    .animate-rule-in {
+      animation: fade-in 200ms ease-out backwards !important;
+    }
+
+    .animate-fade-out,
+    .animate-sheet-out {
+      animation: fade-out 200ms ease-out forwards !important;
     }
   }
 
@@ -252,6 +424,71 @@
 
   .focus-ring:focus:not(:focus-visible) {
     outline: none;
+  }
+
+  /* Card surface: one radius, border and padding everywhere (24 px, 16 px on phones). */
+  .card {
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--color-sand-300);
+    background-color: var(--color-sand-100);
+    padding: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .card {
+      padding: 1.5rem;
+    }
+  }
+
+  /* Page container: 72 rem content, gutters 16 / 24 / 32 px (DESIGN.md section 5). */
+  .container-page {
+    margin-inline: auto;
+    inline-size: 100%;
+    max-inline-size: 72rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Skeleton block: an opacity pulse while busy, static otherwise. Never a moving highlight. */
+  .skeleton {
+    border-radius: var(--radius-lg);
+    background-color: var(--color-sand-200);
+  }
+
+  .skeleton[data-busy='true'] {
+    animation: var(--animate-skeleton);
+  }
+
+  /* Nav link: an underline that grows from the centre on hover and focus (transform only). */
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.75rem;
+    inset-block-end: 0.5rem;
+    block-size: 2px;
+    background-color: var(--color-brand);
+    transform: scaleX(0);
+    transition: transform 300ms var(--ease-munshi);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
   }
 
   /* Skip link: visible only on keyboard focus. */

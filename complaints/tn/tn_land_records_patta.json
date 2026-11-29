@@ -1,0 +1,68 @@
+{
+  "id": "tn_land_records_patta",
+  "state": "tn",
+  "category": "revenue-land",
+  "titles": {
+    "en": "Land records: Patta, Chitta and patta transfer",
+    "ta": "நில ஆவணங்கள்: பட்டா, சிட்டா, பட்டா மாறுதல்",
+    "hi": "भूमि अभिलेख: पट्टा, चिट्टा और पट्टा हस्तांतरण"
+  },
+  "summary": {
+    "en": "View your Patta/Chitta and land record online, and check the history of online patta transfers for a survey number.",
+    "ta": "பட்டா/சிட்டா மற்றும் நில ஆவணத்தை இணையத்தில் பார்க்கவும்; ஒரு புல எண்ணுக்கான இணையவழி பட்டா மாறுதல் வரலாற்றை அறியவும்.",
+    "hi": "अपना पट्टा/चिट्टा और भूमि अभिलेख ऑनलाइन देखें, और किसी सर्वे नंबर के ऑनलाइन पट्टा हस्तांतरण का इतिहास जाँचें।"
+  },
+  "keywords": [
+    "patta", "chitta", "land", "survey number", "fmb", "a register", "patta transfer", "patta name change", "land record", "nilam", "patta maaruthal",
+    "பட்டா", "சிட்டா", "நிலம்", "புல எண்", "பட்டா மாறுதல்", "தமிழ் நிலம்"
+  ],
+  "authority": {
+    "name": {
+      "en": "Commissioner of Land Administration / Revenue Department, Tamil Nadu",
+      "ta": "நில நிர்வாக ஆணையர் / வருவாய்த் துறை, தமிழ்நாடு",
+      "hi": "भूमि प्रशासन आयुक्त / राजस्व विभाग, तमिलनाडु"
+    },
+    "level": "taluk"
+  },
+  "channels": [
+    {
+      "type": "online",
+      "label": { "en": "Integrated Land Record (view Patta/Chitta)", "ta": "ஒருங்கிணைந்த நில ஆவணம் (பட்டா/சிட்டா பார்க்க)", "hi": "एकीकृत भूमि अभिलेख (पट्टा/चिट्टा देखें)" },
+      "url": "https://eservices.tn.gov.in/"
+    },
+    {
+      "type": "online",
+      "label": { "en": "Tamil Nilam citizen portal (patta transfer)", "ta": "தமிழ் நிலம் குடிமக்கள் தளம் (பட்டா மாறுதல்)", "hi": "तमिल निलम नागरिक पोर्टल (पट्टा हस्तांतरण)" },
+      "url": "https://tamilnilam.tn.gov.in/citizen"
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Check the record", "ta": "ஆவணத்தைச் சரிபார்க்கவும்", "hi": "अभिलेख जाँचें" },
+      "detail": { "en": "Open the Integrated Land Record and look up your land.", "ta": "ஒருங்கிணைந்த நில ஆவணத்தில் உங்கள் நிலத்தைத் தேடவும்.", "hi": "एकीकृत भूमि अभिलेख खोलें और अपनी ज़मीन खोजें।" },
+      "channel": "online"
+    },
+    {
+      "order": 2,
+      "title": { "en": "Check transfer history", "ta": "மாறுதல் வரலாற்றைப் பார்க்கவும்", "hi": "हस्तांतरण इतिहास देखें" },
+      "detail": { "en": "On Tamil Nilam, see patta transfers done online for a survey number since 2016.", "ta": "தமிழ் நிலத்தில், 2016 முதல் ஒரு புல எண்ணுக்கு இணையவழியில் செய்யப்பட்ட பட்டா மாறுதல்களைப் பார்க்கவும்.", "hi": "तमिल निलम पर किसी सर्वे नंबर के 2016 से ऑनलाइन हुए पट्टा हस्तांतरण देखें।" },
+      "channel": "online"
+    }
+  ],
+  "escalation": [],
+  "statusTracking": {
+    "url": "https://tamilnilam.tn.gov.in/citizen",
+    "how": { "en": "Patta Transfer History on Tamil Nilam, by survey number.", "ta": "தமிழ் நிலத்தில் புல எண் மூலம் பட்டா மாறுதல் வரலாறு.", "hi": "तमिल निलम पर सर्वे नंबर से पट्टा हस्तांतरण इतिहास।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://tn.nic.in/news/additional-land-records-services-launch-by-honourable-minister-for-revenue-and-disaster-management-tamil-nadu/",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "Both portal URLs and service descriptions from the NIC Tamil Nadu news item (updated 2026-03-04). The eservices.tn.gov.in pages only showed a redirect, tamilnilam returned a header error, and the nic.in patta-transfer article returned 403, so the transfer application steps, fee and document list (deeds, ID, residence proof per a search snippet) are NOT included. A human must confirm them."
+  }
+}

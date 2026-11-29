@@ -1,0 +1,108 @@
+{
+  "id": "tn_cm_helpline",
+  "state": "tn",
+  "category": "general-grievance",
+  "titles": {
+    "en": "CM Helpline (Mudhalvarin Mugavari)",
+    "ta": "முதல்வரின் முகவரி (முதலமைச்சர் உதவி மையம்)",
+    "hi": "मुख्यमंत्री हेल्पलाइन (मुदल्वरिन मुगवरी)"
+  },
+  "summary": {
+    "en": "Tamil Nadu's single grievance platform for problems with government schemes, services and civic issues. Routed to the responsible department.",
+    "ta": "அரசுத் திட்டங்கள், சேவைகள் மற்றும் பொது வசதிகள் தொடர்பான குறைகளுக்கான தமிழ்நாடு அரசின் ஒற்றை மனு தளம். உரிய துறைக்கு அனுப்பப்படும்.",
+    "hi": "सरकारी योजनाओं, सेवाओं और नागरिक समस्याओं की शिकायत के लिए तमिलनाडु का एकल शिकायत मंच। शिकायत संबंधित विभाग को भेजी जाती है।"
+  },
+  "keywords": [
+    "cm helpline", "1100", "chief minister", "grievance", "petition", "complaint", "mudhalvarin mugavari", "mudalvar mugavari", "cm cell", "manu",
+    "முதல்வரின் முகவரி", "முதலமைச்சர்", "மனு", "புகார்", "குறை"
+  ],
+  "authority": {
+    "name": {
+      "en": "Mudhalvarin Mugavari Department, Government of Tamil Nadu",
+      "ta": "முதல்வரின் முகவரி துறை, தமிழ்நாடு அரசு",
+      "hi": "मुदल्वरिन मुगवरी विभाग, तमिलनाडु सरकार"
+    },
+    "level": "state"
+  },
+  "channels": [
+    {
+      "type": "helpline",
+      "label": { "en": "Call 1100", "ta": "1100 ஐ அழைக்கவும்", "hi": "1100 पर कॉल करें" },
+      "phone": "1100",
+      "hours": "7 AM - 10 PM, Monday - Sunday, including government holidays"
+    },
+    {
+      "type": "online",
+      "label": { "en": "Mudhalvarin Mugavari portal", "ta": "முதல்வரின் முகவரி இணையதளம்", "hi": "मुदल्वरिन मुगवरी पोर्टल" },
+      "url": "https://cmhelpline.tnega.org/portal/en/home"
+    },
+    {
+      "type": "email",
+      "label": { "en": "Email the CM Cell", "ta": "முதல்வர் தனிப்பிரிவுக்கு மின்னஞ்சல்", "hi": "सीएम सेल को ईमेल" },
+      "email": "cmcell@tn.gov.in"
+    }
+  ],
+  "requiredDetails": [
+    {
+      "key": "mobile_or_email",
+      "label": { "en": "Mobile number or email", "ta": "கைபேசி எண் அல்லது மின்னஞ்சல்", "hi": "मोबाइल नंबर या ईमेल" },
+      "hint": { "en": "Used to register and to receive SMS updates", "ta": "பதிவு செய்யவும் குறுஞ்செய்தி பெறவும்", "hi": "पंजीकरण और एसएमएस सूचना के लिए" }
+    },
+    {
+      "key": "department",
+      "label": { "en": "Department concerned", "ta": "சம்பந்தப்பட்ட துறை", "hi": "संबंधित विभाग" },
+      "hint": { "en": "Choose \"Other Petitions\" if you do not know", "ta": "தெரியவில்லை என்றால் \"பிற மனுக்கள்\" தேர்வு செய்யவும்", "hi": "पता न हो तो \"अन्य याचिकाएँ\" चुनें" }
+    },
+    {
+      "key": "description",
+      "label": { "en": "Description of the problem", "ta": "பிரச்சினையின் விவரம்", "hi": "समस्या का विवरण" }
+    }
+  ],
+  "documents": [
+    {
+      "label": { "en": "Supporting documents, photos or videos", "ta": "ஆதார ஆவணங்கள், புகைப்படங்கள் அல்லது காணொளிகள்", "hi": "सहायक दस्तावेज़, फ़ोटो या वीडियो" },
+      "required": false,
+      "hint": { "en": "Up to 20 MB in total", "ta": "மொத்தம் 20 MB வரை", "hi": "कुल 20 MB तक" }
+    }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Register", "ta": "பதிவு செய்யவும்", "hi": "पंजीकरण करें" },
+      "detail": { "en": "Sign up on the portal or app with your mobile number or email, or call 1100.", "ta": "கைபேசி எண் அல்லது மின்னஞ்சல் மூலம் இணையதளம் அல்லது செயலியில் பதிவு செய்யவும், அல்லது 1100 ஐ அழைக்கவும்.", "hi": "मोबाइल नंबर या ईमेल से पोर्टल या ऐप पर पंजीकरण करें, या 1100 पर कॉल करें।" },
+      "channel": "online"
+    },
+    {
+      "order": 2,
+      "title": { "en": "Describe the grievance", "ta": "குறையை விவரிக்கவும்", "hi": "शिकायत लिखें" },
+      "detail": { "en": "Pick the department and write what went wrong. Attach proof if you have it.", "ta": "துறையைத் தேர்வு செய்து என்ன தவறு நடந்தது என எழுதவும். ஆதாரம் இருந்தால் இணைக்கவும்.", "hi": "विभाग चुनें और क्या गलत हुआ वह लिखें। सबूत हो तो जोड़ें।" }
+    },
+    {
+      "order": 3,
+      "title": { "en": "Keep the grievance ID", "ta": "மனு எண்ணை வைத்துக்கொள்ளவும்", "hi": "शिकायत संख्या संभालें" },
+      "detail": { "en": "You get an acknowledgement and an SMS on submission and again on closure.", "ta": "சமர்ப்பிக்கும்போதும் முடிக்கும்போதும் ஒப்புகை மற்றும் குறுஞ்செய்தி வரும்.", "hi": "जमा करने पर और बंद होने पर पावती और एसएमएस मिलता है।" }
+    }
+  ],
+  "expectedTimeline": {
+    "text": { "en": "Each department works to its own service-level timeline; the FAQ gives no single number.", "ta": "ஒவ்வொரு துறைக்கும் தனி கால வரம்பு உள்ளது; பொதுவான நாட்கள் குறிப்பிடப்படவில்லை.", "hi": "हर विभाग की अपनी समय-सीमा है; एक तय संख्या नहीं दी गई है।" }
+  },
+  "escalation": [
+    {
+      "level": 1,
+      "title": { "en": "Reopen once", "ta": "ஒருமுறை மீண்டும் திறக்கலாம்", "hi": "एक बार दोबारा खोलें" },
+      "detail": { "en": "If not satisfied, reopen the grievance once with the appeal option or by calling 1100 with the grievance ID.", "ta": "திருப்தி இல்லை என்றால், மேல்முறையீடு வசதி மூலம் அல்லது மனு எண்ணுடன் 1100 ஐ அழைத்து ஒருமுறை மீண்டும் திறக்கலாம்.", "hi": "संतुष्ट न हों तो अपील विकल्प से या शिकायत संख्या के साथ 1100 पर कॉल करके एक बार दोबारा खोलें।" }
+    }
+  ],
+  "statusTracking": {
+    "url": "https://cmhelpline.tnega.org/portal/en/home",
+    "how": { "en": "Log in and open \"My Dashboard\"; for grievances filed another way, call 1100.", "ta": "உள்நுழைந்து \"My Dashboard\" பார்க்கவும்; வேறு வழியில் கொடுத்த மனுக்களுக்கு 1100 ஐ அழைக்கவும்.", "hi": "लॉग इन करके \"My Dashboard\" देखें; दूसरे तरीके से दी गई शिकायत के लिए 1100 पर कॉल करें।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "From the portal FAQ: 1100 hours, cmcell@tn.gov.in, 20 MB attachments, reopen once, SLA per department. Portal home is JS-rendered and showed no text to the fetcher. Postal address is on the portal's Contact Us page, not fetched, so omitted. tn.gov.in/grievances.php also links this portal."
+  }
+}

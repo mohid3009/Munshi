@@ -7,6 +7,9 @@ import { Chip } from '@/app/components/ui/Chip'
 import { Banner } from '@/app/components/ui/Banner'
 import { Sheet } from '@/app/components/ui/Sheet'
 import { cn } from '@/app/components/ui/cn'
+import { Logo } from '@/app/components/shell/Logo'
+import { PageTitle } from '@/app/components/shell/PageTitle'
+import { Check, ClockCounterClockwise } from '@phosphor-icons/react'
 
 type Theme = 'light' | 'dark'
 type TextSize = '100' | '125' | '150'
@@ -36,8 +39,11 @@ const STATUS = [
 ]
 
 const BRAND = [
+  { token: 'brand', className: 'bg-brand' },
+  { token: 'brand-hover', className: 'bg-brand-hover' },
+  { token: 'on-brand', className: 'bg-on-brand' },
+  { token: 'saffron', className: 'bg-saffron' },
   { token: 'accent', className: 'bg-accent' },
-  { token: 'accent-strong', className: 'bg-accent-strong' },
   { token: 'focus', className: 'bg-focus' },
 ]
 
@@ -105,6 +111,7 @@ export default function GalleryPage() {
   const [theme, setTheme] = useState<Theme>('light')
   const [textSize, setTextSize] = useState<TextSize>('100')
   const [sheetOpen, setSheetOpen] = useState(false)
+  const [replay, setReplay] = useState(0)
 
   useEffect(() => {
     const root = document.documentElement
@@ -129,7 +136,7 @@ export default function GalleryPage() {
             <p className="text-label font-medium text-accent-strong">Munshi</p>
             <h1 className="text-h1 font-semibold">Design gallery</h1>
             <p className="text-body text-charcoal-600">
-              Check at 360, 768 and 1280 px, in light and dark, LTR and RTL.
+              Check at 360, 768 and 1280 px, in light and dark, LTR.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -165,55 +172,24 @@ export default function GalleryPage() {
       <div className="space-y-12">
         <Section
           title="Brand"
-          note="Nib and stroke. Charcoal-900 with accent 5D917D, flat, two colours."
+          note="Teal nib, saffron vent and stroke. Flat, two colours, follows the theme."
         >
           <div className="flex flex-wrap items-center gap-6 rounded-2xl border border-sand-300 bg-sand-100 p-6">
-            {/* Inlined copies of brand/munshi-mark.svg and brand/munshi-logo.svg
-                (the files themselves live outside public/, so they are not URL-served). */}
-            <svg
-              viewBox="0 0 32 32"
-              width={48}
-              height={48}
-              role="img"
-              aria-label="Munshi mark"
-            >
-              <path d="M16 3 27 14.5 16 26 5 14.5Z" fill="#1F1F1F" />
-              <circle cx="16" cy="14.5" r="2.75" fill="#5D917D" />
-              <path d="M16 19v5" stroke="#5D917D" strokeWidth={2.5} strokeLinecap="round" />
-              <path d="M6 30.5h20" stroke="#5D917D" strokeWidth={2.5} strokeLinecap="round" />
-            </svg>
-            <svg
-              viewBox="0 0 168 40"
-              width={168}
-              height={40}
-              role="img"
-              aria-label="Munshi"
-            >
-              <path d="M20 6.5 30 17 20 27.5 10 17Z" fill="#1F1F1F" />
-              <circle cx="20" cy="17" r="2.4" fill="#5D917D" />
-              <path d="M20 21v4.5" stroke="#5D917D" strokeWidth={2.2} strokeLinecap="round" />
-              <path d="M11 33h18" stroke="#5D917D" strokeWidth={2.2} strokeLinecap="round" />
-              <text
-                x="42"
-                y="27"
-                fontFamily="Manrope, ui-sans-serif, system-ui, sans-serif"
-                fontSize={21}
-                fontWeight={600}
-                letterSpacing={-0.2}
-                fill="#1F1F1F"
-              >
-                Munshi
-              </text>
-            </svg>
+            <Logo size={48} />
+            <span className="flex items-center gap-3">
+              <Logo size={36} />
+              <span className="text-h3 font-semibold">Munshi</span>
+            </span>
+            <PageTitle title="Page title with saffron rule" intro="One line of context under the heading." />
           </div>
         </Section>
 
-        <Section title="Colour tokens" note="Surfaces invert in dark mode. No gradients.">
+        <Section title="Colour tokens" note="Paper and ink. A separate dark palette, not an inversion. No gradients.">
           <div className="space-y-4">
             <Swatches label="Surfaces" items={SURFACES} />
             <Swatches label="Text and action" items={TEXT} />
             <Swatches label="Status" items={STATUS} />
-            <Swatches label="Brand" items={BRAND} />
+            <Swatches label="Brand, saffron and focus" items={BRAND} />
           </div>
         </Section>
 
@@ -230,7 +206,7 @@ export default function GalleryPage() {
 
         <Section
           title="Scripts"
-          note="Devanagari, Nastaliq Urdu (RTL) and Tamil. Latin digits stay in Manrope."
+          note="Devanagari and Tamil. Latin digits stay in Manrope."
         >
           <div className="grid gap-4 md:grid-cols-2">
             <div
@@ -241,16 +217,6 @@ export default function GalleryPage() {
                 नमस्ते। मैं आपका मुंशी हूँ। अपनी बात अपने शब्दों में बोलिए, मैं फ़ॉर्म भर दूँगा।
               </p>
               <p className="text-label text-charcoal-600">Devanagari · Noto Sans Devanagari</p>
-            </div>
-            <div
-              lang="ur"
-              dir="rtl"
-              className="rounded-2xl border border-sand-300 bg-sand-100 p-6 text-end font-script-urdu"
-            >
-              <p className="text-body-lg">
-                اسلام علیکم۔ میں آپ کا منشی ہوں۔ اپنی بات اپنے الفاظ میں بولیں، میں فارم بھر دوں گا۔
-              </p>
-              <p className="text-label text-charcoal-600">Urdu · Noto Nastaliq Urdu</p>
             </div>
             <div
               lang="ta"
@@ -364,6 +330,61 @@ export default function GalleryPage() {
               <Input label="Correct value" placeholder="Enter the value" />
             </div>
           </Sheet>
+        </Section>
+
+        <Section title="Chat" note="Munshi on the start side, the writer on the end side. Bubbles enter with fade and 8 px rise.">
+          <div className="flex flex-col gap-3 rounded-2xl border border-sand-300 bg-sand-100 p-6">
+            <div className="flex items-start gap-3">
+              <span aria-hidden="true" className="mt-1 inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-sand-300 bg-sand-100">
+                <Logo size={22} />
+              </span>
+              <p className="min-w-0 break-words rounded-2xl rounded-ss-sm border border-sand-300 bg-sand-100 px-4 py-3 text-body-lg">
+                Type or paste what the villager told you. I will pick the form and fill it in.
+              </p>
+            </div>
+            <div className="flex justify-end ps-12">
+              <p className="min-w-0 break-words rounded-2xl rounded-se-sm border border-brand bg-brand px-4 py-3 text-body-lg text-on-brand">
+                Ram Devi, husband Shyam Lal, village Sarai. Her pension stopped four months ago.
+              </p>
+            </div>
+          </div>
+        </Section>
+
+        <Section title="Empty and loading" note="A composed sentence plus the next step. Skeleton pulses by opacity only, and only while busy.">
+          <div className="grid gap-8 md:grid-cols-2">
+            <div className="flex flex-col items-start gap-3 rounded-2xl border border-sand-300 bg-sand-100 p-6">
+              <span aria-hidden="true" className="inline-flex size-12 items-center justify-center rounded-lg border border-sand-300 bg-sand-100 text-brand">
+                <ClockCounterClockwise size={24} weight="regular" />
+              </span>
+              <p className="text-h3 font-semibold">No sessions yet</p>
+              <p className="text-body text-charcoal-600">Sessions you start today appear here. They are removed after 24 hours.</p>
+            </div>
+            <div aria-hidden="true" className="flex flex-col gap-4 rounded-2xl border border-sand-300 bg-sand-100 p-6">
+              {['w-1/3', 'w-2/3', 'w-1/2'].map((w) => (
+                <div key={w} className="flex flex-col gap-2">
+                  <span className="skeleton block h-3 w-1/4" data-busy="true" />
+                  <span className={`skeleton block h-5 ${w}`} data-busy="true" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        <Section title="Motion" note="Replay to see each entrance. Under prefers-reduced-motion every one becomes a 200 ms fade.">
+          <div className="flex flex-col gap-4 rounded-2xl border border-sand-300 bg-sand-100 p-6">
+            <Button variant="secondary" className="w-fit" onClick={() => setReplay((n) => n + 1)}>
+              Replay
+            </Button>
+            <div key={replay} className="flex flex-wrap items-center gap-4">
+              <span className="animate-screen-in rounded-lg border border-sand-300 px-3 py-2 text-label">screen-in 400</span>
+              <span className="animate-msg-in rounded-lg border border-sand-300 px-3 py-2 text-label">msg-in 400</span>
+              <span className="animate-tick inline-flex items-center gap-1 text-label text-ok">
+                <Check size={16} weight="regular" aria-hidden="true" /> tick 300
+              </span>
+              <span className="animate-settle rounded-lg border border-brand bg-paper px-2 py-0.5 text-label font-semibold text-brand">settle 500</span>
+              <span className="animate-rule-in h-1 w-12 rounded-lg bg-saffron" />
+            </div>
+          </div>
         </Section>
 
         <Section

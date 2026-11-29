@@ -16,7 +16,7 @@ import {
   type FillPayload,
 } from '../../../lib/ai/schemas'
 import { checkDescription } from '../../../lib/ai/describe'
-import { heardInInput, normaliseText } from '../../../lib/checks/heard'
+import { heardInInput } from '../../../lib/checks/heard'
 import { mergeValue, type FieldValue } from '../../../lib/checks/merge'
 import { toDigits } from '../../../lib/checks/numbers'
 import { check as lengthCheck } from '../../../lib/checks/lengths'
@@ -30,23 +30,11 @@ import {
 import { getStrings } from '../../../lib/i18n'
 import { jsonError, llmErrorResponse } from '../../../lib/http/api'
 import { clientIp, rateLimit } from '../../../lib/http/rateLimit'
-import fixture from '../../../fixtures/sample-ram-dei.json'
+import { findFixture } from '../../../lib/ai/fixtures'
 import { z } from 'zod'
-
-const FIXTURE = fixture as {
-  entries: Array<{ kind: 'suggest' | 'fill'; match: string; response: unknown }>
-}
 
 function makeRequestId(): string {
   return `r_${crypto.randomUUID().slice(0, 8)}`
-}
-
-function findFixture(kind: 'suggest' | 'fill', text: string): unknown | undefined {
-  const wanted = normaliseText(text)
-  const entry = FIXTURE.entries.find(
-    (candidate) => candidate.kind === kind && wanted.includes(normaliseText(candidate.match)),
-  )
-  return entry?.response
 }
 
 async function completeValidated(

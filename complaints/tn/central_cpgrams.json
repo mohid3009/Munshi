@@ -1,0 +1,82 @@
+{
+  "id": "central_cpgrams",
+  "state": "in",
+  "category": "general-grievance",
+  "titles": {
+    "en": "CPGRAMS: central government grievance portal",
+    "ta": "CPGRAMS: மத்திய அரசு குறைதீர் இணையதளம்",
+    "hi": "CPGRAMS: केंद्र सरकार शिकायत पोर्टल"
+  },
+  "summary": {
+    "en": "For problems with a central government ministry or department (for example post office, railways, banks, central pensions). Not for court cases, RTI or family disputes.",
+    "ta": "மத்திய அரசு அமைச்சகம் அல்லது துறை தொடர்பான பிரச்சினைகளுக்கு (எ.கா. அஞ்சல், ரயில்வே, வங்கி, மத்திய ஓய்வூதியம்). நீதிமன்ற வழக்கு, தகவல் அறியும் உரிமை, குடும்பத் தகராறுகளுக்கு அல்ல.",
+    "hi": "केंद्र सरकार के मंत्रालय या विभाग से जुड़ी समस्याओं के लिए (जैसे डाकघर, रेलवे, बैंक, केंद्रीय पेंशन)। अदालती मामले, आरटीआई या पारिवारिक विवाद के लिए नहीं।"
+  },
+  "keywords": [
+    "cpgrams", "pgportal", "central government", "ministry", "railway", "post office", "bank", "central pension", "pg portal",
+    "மத்திய அரசு", "அமைச்சகம்", "ரயில்வே", "அஞ்சல்", "வங்கி", "madhiya arasu"
+  ],
+  "authority": {
+    "name": {
+      "en": "Department of Administrative Reforms and Public Grievances, Government of India",
+      "ta": "நிர்வாக சீர்திருத்தம் மற்றும் பொது குறைதீர் துறை, இந்திய அரசு",
+      "hi": "प्रशासनिक सुधार और लोक शिकायत विभाग, भारत सरकार"
+    },
+    "level": "central"
+  },
+  "channels": [
+    {
+      "type": "online",
+      "label": { "en": "Lodge on pgportal.gov.in", "ta": "pgportal.gov.in இல் பதிவு செய்யவும்", "hi": "pgportal.gov.in पर दर्ज करें" },
+      "url": "https://pgportal.gov.in/Home/LodgeGrievance"
+    },
+    {
+      "type": "office",
+      "label": { "en": "Any Common Service Centre (CSC)", "ta": "ஏதேனும் பொது சேவை மையம் (CSC)", "hi": "कोई भी कॉमन सर्विस सेंटर (CSC)" }
+    }
+  ],
+  "requiredDetails": [],
+  "documents": [],
+  "steps": [
+    {
+      "order": 1,
+      "title": { "en": "Register on the portal", "ta": "இணையதளத்தில் பதிவு செய்யவும்", "hi": "पोर्टल पर पंजीकरण करें" },
+      "detail": { "en": "Create an account and choose \"Lodge Public Grievance\".", "ta": "கணக்கை உருவாக்கி \"Lodge Public Grievance\" தேர்வு செய்யவும்.", "hi": "खाता बनाएँ और \"Lodge Public Grievance\" चुनें।" },
+      "channel": "online"
+    },
+    {
+      "order": 2,
+      "title": { "en": "Note the registration number", "ta": "பதிவு எண்ணைக் குறித்துக்கொள்ளவும்", "hi": "पंजीकरण संख्या लिख लें" },
+      "detail": { "en": "Each grievance gets a unique registration number; you need it to track and to appeal.", "ta": "ஒவ்வொரு மனுவுக்கும் தனி பதிவு எண் கிடைக்கும்; நிலை அறியவும் மேல்முறையீடு செய்யவும் அது தேவை.", "hi": "हर शिकायत को एक अलग पंजीकरण संख्या मिलती है; स्थिति देखने और अपील के लिए यह ज़रूरी है।" }
+    },
+    {
+      "order": 3,
+      "title": { "en": "Rate the reply", "ta": "பதிலை மதிப்பிடவும்", "hi": "जवाब को रेटिंग दें" },
+      "detail": { "en": "When the grievance is closed, give feedback. A \"Poor\" rating opens the appeal option.", "ta": "மனு முடிந்ததும் கருத்து தெரிவிக்கவும். \"Poor\" மதிப்பீடு மேல்முறையீட்டு வசதியைத் திறக்கும்.", "hi": "शिकायत बंद होने पर फ़ीडबैक दें। \"Poor\" रेटिंग देने पर अपील का विकल्प खुलता है।" }
+    }
+  ],
+  "expectedTimeline": {
+    "text": { "en": "21 days; if it takes longer, an interim reply with reasons should be given.", "ta": "21 நாட்கள்; தாமதமானால் காரணத்துடன் இடைக்கால பதில் தர வேண்டும்.", "hi": "21 दिन; देर हो तो कारण सहित अंतरिम जवाब दिया जाना चाहिए।" },
+    "days": 21
+  },
+  "escalation": [
+    {
+      "level": 1,
+      "title": { "en": "Appeal within 30 days", "ta": "30 நாட்களுக்குள் மேல்முறையீடு", "hi": "30 दिन के भीतर अपील" },
+      "detail": { "en": "If unhappy with the outcome, file an appeal through the portal within 30 days of closure.", "ta": "முடிவில் திருப்தி இல்லையெனில், முடிந்த 30 நாட்களுக்குள் இணையதளம் மூலம் மேல்முறையீடு செய்யவும்.", "hi": "नतीजे से संतुष्ट न हों तो बंद होने के 30 दिन के भीतर पोर्टल से अपील करें।" },
+      "url": "https://pgportal.gov.in/Appeal/Status"
+    }
+  ],
+  "statusTracking": {
+    "url": "https://pgportal.gov.in/Status",
+    "how": { "en": "Use \"View Status\" with the registration number.", "ta": "பதிவு எண்ணுடன் \"View Status\" பயன்படுத்தவும்.", "hi": "पंजीकरण संख्या के साथ \"View Status\" का उपयोग करें।" }
+  },
+  "formIds": [],
+  "translationReviewed": false,
+  "source": {
+    "url": "https://pgportal.gov.in/Home/Faq",
+    "retrievedAt": "2026-11-30",
+    "verified": false,
+    "notes": "21-day disposal, 30-day appeal, exclusions (sub judice, RTI, personal/family disputes), CSC channel from the FAQ (the FAQ also allows post, but no postal address was on the fetched pages, so no post channel is listed); lodge/status links from the home page. No helpline number was shown on the fetched pages, so none is listed. The FAQ names no required documents, so documents is empty."
+  }
+}

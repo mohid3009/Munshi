@@ -1,13 +1,12 @@
 // UI locale plumbing (PRD FR-1 to FR-3, FR-6; ADR-004 for form data).
 // Pure TypeScript: no React, no Node APIs, no locale data of its own.
-// Strings live in locales/{hi,en,ur,ta}.json and share one key tree.
+// Strings live in locales/{hi,en,ta}.json and share one key tree.
 
 import en from '../locales/en.json'
 import hi from '../locales/hi.json'
 import ta from '../locales/ta.json'
-import ur from '../locales/ur.json'
 
-export type Locales = 'hi' | 'en' | 'ur' | 'ta'
+export type Locales = 'hi' | 'en' | 'ta'
 
 export type Direction = 'ltr' | 'rtl'
 
@@ -18,11 +17,10 @@ export interface UILang {
   dir: Direction
 }
 
-/** Picker order: Hindi first, English, then Urdu and Tamil (FR-1). */
+/** Picker order: Hindi first, English, then Tamil (FR-1). */
 export const UI_LANGS: readonly UILang[] = [
   { code: 'hi', native: 'हिन्दी', dir: 'ltr' },
   { code: 'en', native: 'English', dir: 'ltr' },
-  { code: 'ur', native: 'اردو', dir: 'rtl' },
   { code: 'ta', native: 'தமிழ்', dir: 'ltr' },
 ] as const
 
@@ -38,7 +36,7 @@ type LeafPaths<T, Prefix extends string = ''> = T extends string
 
 export type StringKey = LeafPaths<UIStrings>
 
-const STRINGS: Record<Locales, UIStrings> = { hi, en, ur, ta }
+const STRINGS: Record<Locales, UIStrings> = { hi, en, ta }
 
 /** Strings for a UI language; unknown codes fall back to English. */
 export function getStrings(lang: Locales): UIStrings {

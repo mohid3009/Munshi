@@ -46,8 +46,6 @@ export function localeFor(lang: string): string {
   switch (lang) {
     case 'hi':
       return 'hi-IN'
-    case 'ur':
-      return 'ur-IN'
     case 'ta':
       return 'ta-IN'
     default:

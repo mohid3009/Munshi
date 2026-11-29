@@ -50,6 +50,8 @@ export function Sheet({
   className,
 }: SheetProps) {
   const [mounted, setMounted] = useState(false)
+  // Stays true for the exit animation after `open` turns false.
+  const [lingering, setLingering] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
   const titleId = useId()
@@ -60,6 +62,15 @@ export function Sheet({
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  useEffect(() => {
+    if (open) {
+      setLingering(true)
+      return
+    }
+    const timer = window.setTimeout(() => setLingering(false), 300)
+    return () => window.clearTimeout(timer)
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -116,14 +127,15 @@ export function Sheet({
     }
   }, [open, mounted])
 
-  if (!mounted || !open) return null
+  if (!mounted || (!open && !lingering)) return null
+  const leaving = !open
 
   return createPortal(
-    <div className="fixed inset-0 z-50">
+    <div className={cn('fixed inset-0 z-50', leaving && 'pointer-events-none')} inert={leaving}>
       <div
         aria-hidden="true"
         onClick={() => onCloseRef.current()}
-        className="animate-fade-in absolute inset-0 bg-scrim"
+        className={cn('absolute inset-0 bg-scrim', leaving ? 'animate-fade-out' : 'animate-fade-in')}
       />
       <div
         ref={panelRef}
@@ -133,13 +145,15 @@ export function Sheet({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'animate-sheet-in absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-2xl border border-sand-300 bg-sand-50 text-charcoal-900 focus:outline-none',
+          'absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-2xl border border-sand-300 bg-sand-50 text-charcoal-900 focus:outline-none',
+          leaving ? 'animate-sheet-out' : 'animate-sheet-in',
           'md:inset-y-4 md:max-h-[calc(100dvh-2rem)] md:w-[30rem] md:rounded-2xl',
           side === 'start' ? 'md:start-4' : 'md:end-4',
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-4 px-6 pt-6">
+        <span aria-hidden="true" className="mx-auto mt-2 h-1 w-10 rounded-lg bg-sand-300 md:hidden" />
+        <div className="flex items-start justify-between gap-4 border-b border-sand-300 px-6 pb-4 pt-4 md:pt-6">
           <div className="min-w-0 space-y-1">
             <h2 id={titleId} className="text-h3 font-semibold">
               {title}
@@ -155,14 +169,14 @@ export function Sheet({
               type="button"
               onClick={() => onCloseRef.current()}
               aria-label={closeLabel}
-              className="focus-ring -me-2 -mt-1 inline-flex size-12 shrink-0 items-center justify-center rounded-lg text-charcoal-900 transition-colors duration-300 hover:bg-sand-200"
+              className="focus-ring -me-2 -mt-1 inline-flex size-[48px] shrink-0 items-center justify-center rounded-lg text-charcoal-900 transition-colors duration-200 hover:bg-sand-200"
             >
               <X size={20} weight="regular" aria-hidden="true" />
             </button>
           ) : null}
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">{children}</div>
-        {footer ? <div className="px-6 pb-6 pt-2">{footer}</div> : null}
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-6">{children}</div>
+        {footer ? <div className="border-t border-sand-300 px-6 py-4">{footer}</div> : null}
       </div>
     </div>,
     document.body,
