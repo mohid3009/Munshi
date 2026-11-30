@@ -6,6 +6,7 @@
 import { printConfirmText } from './workspaceLogic'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useApp } from './AppContext'
+import { screenToPath } from './routes'
 import { parseCommand, type CommandIntent } from '../commands/parser'
 import { fieldLabel, formFields, getForm, type FormField } from '../ai/forms'
 import { SAMPLE_STORY_TN } from '../ai/fixtures'
@@ -567,6 +568,19 @@ export function useWorkspace() {
     },
     [abortCurrent],
   )
+
+  // A new URL (Back/Forward to another page while this stays mounted): drop the running
+  // request, so a late answer never lands on a different screen.
+  const page = screenToPath(state.screen, session, state.errorFrom)
+  const lastPage = useRef(page)
+  useEffect(() => {
+    if (lastPage.current === page) return
+    lastPage.current = page
+    if (reqRef.current) {
+      abortCurrent()
+      setBusy(false)
+    }
+  }, [page, abortCurrent])
 
   const retry = useCallback(() => dispatch({ type: 'RETRY' }), [dispatch])
   const retryWithSample = useCallback(() => {

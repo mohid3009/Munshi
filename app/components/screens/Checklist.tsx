@@ -60,13 +60,13 @@ function Group({
                     type="checkbox"
                     checked={ticks[row.key] === true}
                     onChange={(e) => dispatch({ type: 'TOGGLE_CHECKLIST', group, key: row.key, done: e.target.checked })}
-                    className="focus-ring peer size-6 cursor-pointer appearance-none rounded-md border border-stone-500 bg-paper transition-colors duration-200 ease-munshi checked:border-brand checked:bg-brand hover:border-charcoal-600"
+                    className="focus-ring peer size-6 cursor-pointer appearance-none rounded-md border border-stone-500 bg-paper transition-colors duration-200 ease-munshi checked:border-tertiary checked:bg-tertiary hover:border-charcoal-600"
                   />
                   <Check
                     size={18}
                     weight="regular"
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 m-auto scale-50 text-on-brand opacity-0 transition-[opacity,transform] duration-300 ease-munshi peer-checked:scale-100 peer-checked:opacity-100"
+                    className="pointer-events-none absolute inset-0 m-auto scale-50 text-on-tertiary opacity-0 transition-[opacity,transform] duration-300 ease-munshi peer-checked:scale-100 peer-checked:opacity-100"
                   />
                 </span>
                 <span className="min-w-0 flex-1 break-words" lang={lang}>
@@ -106,9 +106,10 @@ export function Checklist() {
 
   return (
     <main id="main-content" data-screen={state.screen} className="flex flex-1 flex-col">
-      <div className="container-page flex max-w-3xl flex-1 flex-col gap-6 py-6">
+      <div className="container-page flex max-w-3xl flex-1 flex-col py-6 md:py-10">
+       <div className="panel flex flex-col gap-6">
         <header className="flex flex-col gap-2">
-          <p className="text-label font-semibold text-charcoal-600">{t('checklist.eyebrow')}</p>
+          <p className="eyebrow">{t('checklist.eyebrow')}</p>
           <h1 ref={heading} tabIndex={-1} lang={lang} className="text-h1 font-semibold outline-none">
             {route.titles[lang]}
           </h1>
@@ -126,7 +127,7 @@ export function Checklist() {
           </p>
           <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-lg bg-sand-300">
             <div
-              className="h-full origin-left rounded-lg bg-brand transition-transform duration-300 ease-munshi rtl:origin-right"
+              className="h-full origin-left rounded-lg bg-tertiary transition-transform duration-300 ease-munshi rtl:origin-right"
               style={{ transform: `scaleX(${total === 0 ? 0 : done / total})` }}
             />
           </div>
@@ -134,6 +135,7 @@ export function Checklist() {
 
         <Group group="details" title={t('checklist.detailsTitle')} rows={detailRows} general={list.details.generalGuidance} sourceUrl={route.source.url} baseDelay={0} />
         <Group group="documents" title={t('checklist.documentsTitle')} rows={docRows} general={list.documents.generalGuidance} sourceUrl={route.source.url} baseDelay={detailRows.length * 60} />
+       </div>
       </div>
 
       <div className="sticky bottom-0 z-10 border-t border-sand-300 bg-sand-100 pb-[env(safe-area-inset-bottom)] print:hidden">

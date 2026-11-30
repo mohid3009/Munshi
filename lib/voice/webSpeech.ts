@@ -55,7 +55,8 @@ export function localeFor(lang: string): string {
 
 function mapError(code: string): VoiceError {
   if (code === 'not-allowed' || code === 'service-not-allowed') return { code: 'denied' }
-  if (code === 'audio-capture') return { code: 'unsupported', message: code }
+  if (code === 'audio-capture') return { code: 'nomic' }
+  if (code === 'no-speech' || code === 'aborted') return { code: 'empty' }
   return { code: 'network', message: code }
 }
 
@@ -116,6 +117,13 @@ export class WebSpeechInput implements VoiceInput {
   }
 
   stop(): void {
+    this.listening = false
+    this.recognition?.stop() // lets the last words arrive as a final result
+    this.recognition = null
+  }
+
+  /** Drop the session and any pending words (unmount, cancel). */
+  abort(): void {
     this.listening = false
     this.recognition?.abort()
     this.recognition = null

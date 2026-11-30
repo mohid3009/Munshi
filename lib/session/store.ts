@@ -7,7 +7,7 @@ import type { AppMode, CitizenProfile, SessionRecord, WriterProfile } from '../s
 import { lastActivity, normaliseSession } from '../complaints/model'
 import type { Locales } from '../i18n'
 
-const settingsStore: UseStore = createStore('munshi', 'settings')
+const settingsStore: UseStore = createStore('munshi-settings', 'settings') // own database: two stores in one idb-keyval database never both get created
 const sessionsStore: UseStore = createStore('munshi', 'sessions')
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -24,6 +24,8 @@ export interface AppSettings {
   /** Only used in writer mode. */
   writer: WriterProfile | null
   voiceOn: boolean
+  /** The user agreed to send voice to Wispr Flow (Flow engine only). */
+  voiceConsent: boolean
   textSize: TextSize
   /** null = keep complaints until deleted. */
   retentionDays: RetentionDays
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   citizenProfile: {},
   writer: null,
   voiceOn: true,
+  voiceConsent: false,
   textSize: '100',
   retentionDays: null,
 }

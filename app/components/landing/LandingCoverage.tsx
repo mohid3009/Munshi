@@ -28,7 +28,7 @@ export function LandingCoverage() {
               style={{ '--i': i % 4 } as React.CSSProperties}
               className="lp-row flex items-start gap-4 py-4"
             >
-              <span aria-hidden="true" className="eyebrow pt-0.5 text-charcoal-900">
+              <span aria-hidden="true" className="eyebrow pt-0.5 text-tertiary">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-1">

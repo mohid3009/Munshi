@@ -5,7 +5,7 @@
 export type VoiceSource = 'browser' | 'flowApp' | 'flowApi'
 
 export interface VoiceError {
-  code: 'denied' | 'unsupported' | 'network' | 'api'
+  code: 'denied' | 'unsupported' | 'network' | 'api' | 'nomic' | 'timeout' | 'empty'
   message?: string
 }
 

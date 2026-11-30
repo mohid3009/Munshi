@@ -104,7 +104,8 @@ export function NextSteps() {
 
   return (
     <main id="main-content" data-screen={state.screen} className="flex flex-1 flex-col">
-      <div className="container-page flex max-w-3xl flex-1 flex-col gap-6 py-6">
+      <div className="container-page flex max-w-3xl flex-1 flex-col py-6 md:py-10">
+       <div className="panel flex flex-col gap-6">
         <header className="flex flex-col gap-2">
           <h1 ref={heading} tabIndex={-1} className="text-h1 font-semibold outline-none">
             {t('nextSteps.title')}
@@ -124,7 +125,7 @@ export function NextSteps() {
               const ChannelIcon = CHANNEL_ICON[c.type]
               return (
                 <li key={i} className="ws-reveal flex items-start gap-3" style={reveal(i)}>
-                  <ChannelIcon size={24} weight="regular" aria-hidden="true" className="mt-1 shrink-0 text-brand" />
+                  <ChannelIcon size={24} weight="regular" aria-hidden="true" className="mt-1 shrink-0 text-tertiary" />
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
                     <p lang={lang} className="break-words text-body-lg">
                       <span className="sr-only">{t(CHANNEL_NAME[c.type])}: </span>
@@ -155,7 +156,7 @@ export function NextSteps() {
                       </div>
                     ) : null}
                     {c.email ? (
-                      <a href={`mailto:${c.email}`} className="focus-ring inline-flex min-h-12 items-center break-all rounded-lg font-semibold text-brand underline underline-offset-4">
+                      <a href={`mailto:${c.email}`} className="focus-ring inline-flex min-h-12 items-center break-all rounded-lg font-semibold text-tertiary underline underline-offset-4 hover:text-tertiary-strong">
                         {c.email}
                       </a>
                     ) : null}
@@ -172,7 +173,7 @@ export function NextSteps() {
               const StepIcon = s.channel ? CHANNEL_ICON[s.channel] : null
               return (
                 <li key={s.order} className="ws-reveal flex items-start gap-3" style={reveal(i)}>
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-brand text-label font-semibold text-brand">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-tertiary text-label font-semibold text-tertiary">
                     {s.order}
                   </span>
                   <div lang={lang} className="min-w-0 flex-1">
@@ -252,7 +253,7 @@ export function NextSteps() {
         <footer className="flex flex-col gap-3 border-t border-sand-300 pt-6">
           <p className="break-words text-label text-charcoal-600">
             {t('nextSteps.source')}:{' '}
-            <a href={route.source.url} target="_blank" rel="noopener noreferrer" className="focus-ring break-all underline underline-offset-4">
+            <a href={route.source.url} target="_blank" rel="noopener noreferrer" className="focus-ring break-all text-tertiary underline underline-offset-4 hover:text-tertiary-strong">
               {route.source.url}
             </a>
             {' · '}
@@ -261,7 +262,7 @@ export function NextSteps() {
           <RouteNotices route={route} />
         </footer>
 
-        <section aria-labelledby="ns-filed" className="card flex flex-col gap-4">
+        <section aria-labelledby="ns-filed" className="flex flex-col gap-4 border-t border-charcoal-900 pt-6">
           <h2 id="ns-filed" className="text-h2 font-semibold">
             {t('nextSteps.filedTitle')}
           </h2>
@@ -284,6 +285,7 @@ export function NextSteps() {
             </Button>
           </div>
         </section>
+       </div>
       </div>
 
       {form ? (

@@ -1,0 +1,60 @@
+/* App backdrop: a static 1-bit ordered dither (Bayer 4x4, 2 px dots, 8 px tile) in the
+ * sand-200 token on the sand-50 page. Density changes in STEPPED zones only (0, 6.25,
+ * 12.5, 25 percent coverage), each zone a crisp-edged polygon; never a smooth gradient.
+ * The dots are a mask over a flat token colour, so the dark theme follows the tokens.
+ * Zones nest and the Bayer sets nest, so overlapping layers never add up past the top level.
+ * No motion at all. Absent in print. It rides in the root view-transition snapshot (a named
+ * layer would paint over the new screen). */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  contain: strict;
+  overflow: hidden;
+}
+.bd-z {
+  position: absolute;
+  inset: 0;
+  background: var(--color-sand-200);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: 8px 8px;
+  mask-size: 8px 8px;
+}
+.bd-z1 { clip-path: var(--p1); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3C/svg%3E"); }
+.bd-z2 { clip-path: var(--p2); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3Crect x='4' y='4' width='2' height='2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3Crect x='4' y='4' width='2' height='2'/%3E%3C/svg%3E"); }
+.bd-z3 { clip-path: var(--p3); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3Crect x='4' y='0' width='2' height='2'/%3E%3Crect x='0' y='4' width='2' height='2'/%3E%3Crect x='4' y='4' width='2' height='2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3Crect x='4' y='0' width='2' height='2'/%3E%3Crect x='0' y='4' width='2' height='2'/%3E%3Crect x='4' y='4' width='2' height='2'/%3E%3C/svg%3E"); }
+
+/* The two denser zones use the next sand step so the dither reads at a glance; the outer
+ * zone stays at sand-200. Worst case for text outside the panels is charcoal-600 on sand-300. */
+.bd-z2,
+.bd-z3 {
+  background: var(--color-sand-300);
+}
+
+/* Zone outlines per screen family (outer zone first; each inside the one before). */
+.app-backdrop[data-variant='welcome'] {
+  --p1: polygon(38% 0, 100% 0, 100% 100%, 52% 100%, 44% 70%, 30% 40%);
+  --p2: polygon(58% 8%, 100% 8%, 100% 92%, 66% 92%, 60% 60%, 50% 30%);
+  --p3: polygon(76% 20%, 100% 20%, 100% 80%, 82% 80%, 78% 55%);
+}
+.app-backdrop[data-variant='home'] {
+  --p1: polygon(0 38%, 40% 22%, 70% 30%, 100% 14%, 100% 100%, 0 100%);
+  --p2: polygon(0 62%, 30% 52%, 62% 60%, 100% 46%, 100% 100%, 0 100%);
+  --p3: polygon(0 84%, 22% 78%, 50% 86%, 80% 74%, 100% 80%, 100% 100%, 0 100%);
+}
+.app-backdrop[data-variant='work'] {
+  --p1: polygon(30% 0, 100% 0, 100% 70%, 78% 58%, 60% 30%);
+  --p2: polygon(52% 0, 100% 0, 100% 44%, 84% 34%, 70% 14%);
+  --p3: polygon(78% 0, 100% 0, 100% 22%, 90% 18%);
+}
+.app-backdrop[data-variant='read'] {
+  --p1: polygon(0 0, 22% 0, 14% 40%, 22% 78%, 78% 84%, 86% 40%, 78% 0, 100% 0, 100% 100%, 0 100%);
+  --p2: polygon(0 20%, 12% 20%, 8% 52%, 16% 88%, 84% 92%, 92% 52%, 88% 20%, 100% 20%, 100% 100%, 0 100%);
+  --p3: polygon(0 62%, 6% 62%, 4% 84%, 10% 100%, 90% 100%, 96% 84%, 94% 62%, 100% 62%, 100% 100%, 0 100%);
+}
+
+@media print {
+  .app-backdrop { display: none !important; }
+}

@@ -102,7 +102,7 @@ function Row({
         </p>
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
           {newOrder >= 0 ? (
-            <span className="animate-settle rounded-lg border border-brand bg-paper px-2 py-0.5 text-label font-semibold text-brand">{t('workspace.newMarker')}</span>
+            <span className="animate-settle rounded-lg border border-tertiary bg-tertiary-soft px-2 py-0.5 text-label font-semibold text-tertiary-strong">{t('workspace.newMarker')}</span>
           ) : null}
           <Chip status={status}>{statusText}</Chip>
         </div>
@@ -230,7 +230,7 @@ export function FormPanel({ form, values, nextAsk, newKeys, editable, onSave, on
   const lang = settings.formLang
   const sections: FormSection[] = form.sections ?? [{ title: form.name, fields: form.blocks ?? [] }]
   return (
-    <section id="workspace-form" aria-labelledby="form-title" className="card scroll-mt-4">
+    <section id="workspace-form" aria-labelledby="form-title" className="panel scroll-mt-4">
       <span aria-hidden="true" className="animate-rule-in mb-3 block h-1 w-12 rounded-lg bg-charcoal-900" />
       <h2 id="form-title" className="text-h3 font-semibold">
         {letter ? (

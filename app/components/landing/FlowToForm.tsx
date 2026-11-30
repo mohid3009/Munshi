@@ -40,7 +40,7 @@ export function FlowToForm({ examples, labels }: { examples: FlowExample[]; labe
                       ))}
                     </span>
                     <span className="caption-1 flow-caption">{labels.caption}</span>
-                    <span className="caption-3 flow-chip">{labels.orType}</span>
+                    <span className="caption-3 flow-chip flow-chip-quiet">{labels.orType}</span>
                   </div>
                   <p className="body-6 flow-box">
                     {words.map((word, i) => (
@@ -55,7 +55,7 @@ export function FlowToForm({ examples, labels }: { examples: FlowExample[]; labe
                   <div className="flow-result">
                     <p className="title-4 flow-clamp">{example.title}</p>
                     <p className="caption-2 flow-clamp flow-muted">{example.authority}</p>
-                    <p className="caption-1">
+                    <p className="caption-1 flow-matched">
                       {labels.matched}: {example.matched.join(', ')}
                     </p>
                     <span className="caption-3 flow-done">

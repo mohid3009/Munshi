@@ -5,6 +5,7 @@
 // The single "Start" is the same action as the hero button.
 import { useEffect, useState } from 'react'
 import { useApp } from '@/lib/app/AppContext'
+import { StartLink } from './StartLink'
 import { UI_LANGS } from '@/lib/i18n'
 import { Logo } from '../shell/Logo'
 
@@ -68,11 +69,6 @@ export function LandingNav() {
     { id: 'questions', label: t('landing.nav.faq') },
   ]
 
-  const start = () => {
-    setOpen(false)
-    dispatch({ type: 'START' })
-  }
-
   // Menu entrance: items step 60 ms apart, compressed so the whole sequence (240 ms per item) ends by 400 ms.
   const menuItems = links.length + 2
   const step = Math.min(60, Math.floor(160 / (menuItems - 1)))
@@ -113,9 +109,9 @@ export function LandingNav() {
                 ))}
               </select>
             </label>
-            <button type="button" onClick={start} className="lp-btn-sand button-md focus-ring">
+            <StartLink onStart={() => setOpen(false)} className="lp-btn-sand button-md focus-ring">
               {t('landing.nav.start')}
-            </button>
+            </StartLink>
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
@@ -161,9 +157,9 @@ export function LandingNav() {
                 ))}
               </select>
             </label>
-            <button type="button" onClick={start} className="lp-menu-link lp-btn-sand button-md focus-ring mt-4" style={delay(links.length + 1)}>
+            <StartLink onStart={() => setOpen(false)} className="lp-menu-link lp-btn-sand button-md focus-ring mt-4" style={delay(links.length + 1)}>
               {t('landing.hero.ctaLong')}
-            </button>
+            </StartLink>
           </div>
         </div>
       ) : null}

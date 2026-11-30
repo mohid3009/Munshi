@@ -1,6 +1,6 @@
-// Flow dictionary words (FR-5, FR-9 of the demo plan): scheme names, officer
-// titles and demo places so Flow types them correctly. Shown as a copyable
-// list on the setup card and sent as dictionary_context to the Flow API.
+// Flow dictionary words: scheme names, officer and office titles, Tamil Nadu
+// terms and Tanglish complaint words, sent as dictionary_context to the Flow API
+// (spelling hints only, never facts). The first block is older Hindi demo data.
 export const FLOW_DICTIONARY_WORDS: readonly string[] = [
   // Demo people and places (PRD script)
   'Ram Dei',
@@ -49,4 +49,39 @@ export const FLOW_DICTIONARY_WORDS: readonly string[] = [
   'मुंशी',
   'arzi',
   'अर्ज़ी',
+  // Tamil Nadu offices and services (names only, no numbers or facts)
+  'TANGEDCO',
+  'TNEB',
+  'Metrowater',
+  'e-Sevai',
+  'CM Helpline',
+  'Mudhalvarin Mugavari',
+  'Collectorate',
+  'Taluk office',
+  'Tahsildar',
+  'VAO',
+  'patta',
+  'chitta',
+  'adangal',
+  'smart card',
+  'ration shop',
+  'panchayat',
+  'corporation',
+  // Common Tanglish complaint words
+  'current illa',
+  'current cut',
+  'light illa',
+  'thanni illa',
+  'arisi',
+  'pension varala',
+  'kadai',
+  // Tamil script
+  'தாசில்தார்',
+  'ரேஷன் கடை',
+  'பட்டா',
+  'சிட்டா',
+  'மின்சாரம்',
+  'குடிநீர்',
+  'ஓய்வூதியம்',
+  'புகார்',
 ]

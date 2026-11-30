@@ -35,6 +35,31 @@ SET_LANG, SET_MODE, OFFLINE, ONLINE: legal everywhere. Illegal events return the
 ```
 `OPEN_COMPLAINT` resume order: tracked (not draft) → complaint; printed → preview; formId → filling; routeId → checklist; else listening.
 
+## Routes (ADR-018, `lib/app/routes.ts`, `lib/app/useRouteSync.ts`)
+| Path | Screens |
+|---|---|
+| `/` | landing |
+| `/language`, `/setup` | language, setup |
+| `/dashboard` | dashboard |
+| `/complaints/new` | listening, suggesting, choosingForm, error (from suggesting) |
+| `/complaints/[id]` | complaint |
+| `/complaints/[id]/checklist` | checklist |
+| `/complaints/[id]/form` | filling, describing, error (from filling/describing) |
+| `/complaints/[id]/preview` | preview, printed |
+| `/complaints/[id]/next-steps` | nextSteps |
+
+```
+NAVIGATE{target, session?}  (URL → reducer; only the app's route sync sends it)
+landing|language|setup  → landing | language | setup (setup needs uiLang); nothing else
+dashboard|in-app        → dashboard (as BACK_TO_DASHBOARD)
+                        → complaint | checklist | filling | preview | nextSteps | listening, with a stored session (id ≠ ''):
+                          checklist needs a catalogue routeId; filling/preview need formId;
+                          nextSteps needs routeId or formId and not filed; listening needs not filed.
+                          Session loads as-is; filling of a printed session sets status filling (as BACK_TO_FILLING).
+Same screen and same session, or anything else: no-op (same object).
+```
+`/complaints/new` on a load or a link starts a fresh draft (`NEW_COMPLAINT`); on Back/Forward it resumes the in-memory draft whose id the history entry carries.
+
 ## Suggestion contract (`POST /api/suggest`)
 Request `{text ≤ 4000, uiLang: hi|en|ta, demo?}`. Response:
 `{requestId, routes: RouteSuggestion[≤3], suggestions: Suggestion[] (legacy form view), source: 'llm'|'keywords'|'demo', understood}`,

@@ -7,7 +7,7 @@ If this file and another doc disagree, this file wins on visuals. Implementation
 
 ## 1. Principles
 
-0. Theme: **charcoal and sand**, on the 80-20 rule (about 80% sand surface, 20% charcoal). Warm sand, charcoal ink and action, no accent colour. Civic and warm, never a SaaS dashboard.
+0. Theme: **charcoal and sand**, on the 80-20 rule (about 80% sand surface, 20% charcoal). Warm sand, charcoal ink and action, plus one small tertiary accent (ink blue, section 3 "Tertiary accent"). Civic and warm, never a SaaS dashboard.
 1. Calm, paper-like, legible at arm's length in a crowded office.
 2. One primary action per screen; everything else recedes.
 3. Status is always icon **and** word; colour is a reinforcement, never the message.
@@ -37,8 +37,7 @@ Flat fills only. Tokens are the API: components use `bg-sand-100`, never `#EFE7D
 The user asked for a charcoal-and-sand palette on the 80-20 rule. Our reading: **sand is the
 ~80%** (page, panels, rows, form surfaces, chat bubbles, sheets) and **charcoal the ~20%**
 (navbar, footer, primary buttons, text, selected states, key icons). Everything else is minimal.
-There is **no teal, no saffron and no second accent**: links, focus rings, selected states and
-rules are charcoal. Only the status colours (ok, check this, missing) survive, always with an icon
+There is **no teal and no saffron**. One small **tertiary accent** (ink blue, up to about 5-8% of any screen) carries links and current state; focus rings and primary buttons stay charcoal. Only the status colours (ok, check this, missing) survive, always with an icon
 and a word, and only on small badges and banners. The sand theme is the **only** default: the OS `prefers-color-scheme` is ignored, so the page is never charcoal. A dark palette exists but applies only when `.dark` or `[data-theme='dark']` is set on `<html>` explicitly (nothing in the UI sets it). In that opt-in dark theme the same split holds with the roles
 renamed: the `sand-*` tokens become warm charcoal surfaces (still the 80%), sand becomes the ink
 and the action fill, and the navbar is a lighter charcoal step with a hairline border.
@@ -67,6 +66,8 @@ and the action fill, and the navbar is a lighter charcoal step with a hairline b
 | `unsure` / `unsure-soft` | `#855000` / `#FBEAC4` | Please check |
 | `missing` / `missing-soft` | `#A22F27` / `#F8DFD8` | Missing or invalid |
 | `accent` | `#55504A` | Secondary borders and icons (charcoal-600) |
+| `tertiary` / `tertiary-strong` | `#2F5D8A` / `#224A72` | Links, current state, eyebrows, bars (see Tertiary accent) |
+| `tertiary-soft` / `on-tertiary` | `#DCE6F0` / `#FAF6EC` | Chip fill (text `tertiary-strong`) / text on a solid tertiary fill |
 | `accent-strong` / `focus` | `#24221F` | Accent text and links, 2 px focus ring (sand `on-navbar` inside `.navbar`) |
 | `scrim` | `rgb(36 34 31 / 0.55)` | Sheet backdrop |
 
@@ -88,6 +89,8 @@ The same token names are redefined, so components need no `dark:` variants.
 | `unsure` / `unsure-soft` | `#EDB04A` / `#392C14` | Please check |
 | `missing` / `missing-soft` | `#EE9188` / `#3E2220` | Missing or invalid |
 | `accent` / `accent-strong` / `focus` | `#B5AC9B` / `#EDE4D3` / `#EDE4D3` | Secondary, text, focus |
+| `tertiary` / `tertiary-strong` | `#8FB4DC` / `#B3CFEE` | Same roles on dark surfaces (also inside `.navbar` via `tertiary-ondark`) |
+| `tertiary-soft` / `on-tertiary` | `#1E2C3B` / `#1A1816` | Chip fill / text on a solid fill |
 
 ### Contrast (WCAG ratios, computed; text needs 4.5, UI 3)
 
@@ -104,9 +107,22 @@ The same token names are redefined, so components need no `dark:` variants.
 | `ok` on its soft / on page | 5.8 / 6.0 | 6.6 / 8.6 |
 | `unsure` on its soft / on page | 5.6 / 5.7 | 7.1 / 9.2 |
 | `missing` on its soft / on page | 5.6 / 6.0 | 6.2 / 7.6 |
+| `tertiary` on page / card / sand-200 / paper | 5.9 / 6.4 / 5.2 / 6.6 | 8.2 / 7.4 / 6.5 / 7.8 |
+| `tertiary` on its soft fill / `tertiary-strong` on soft | 5.4 / 7.3 | 6.6 / 8.8 |
+| `on-tertiary` on `tertiary` (solid fill) | 6.4 | 8.2 |
+| `tertiary` on navbar (`#24221F` / `#2A2724` / hover `#3A3631`), dark variant | 7.4 / 6.9 / 5.6 | same |
 | navbar edge against page (shape) | 13.5 | 1.2 plus a 1.9 border |
 
 `sand-300` and `navbar-border` are decorative hairlines (1.5 to 1.9); controls use `stone-500`.
+
+### Tertiary accent
+
+A calm civic ink blue, a small third voice beside charcoal and sand. Hue kept at the proposed `#2F5D8A`. It is never a status colour (ok green, check amber, missing red keep icon and word), never purple, never a large background, never a gradient, and never replaces a charcoal primary button or the focus ring. Target: at most about 5-8% of visible area on any screen. Dark surfaces (the dark theme, the landing dark sections, `.navbar`) use the lighter variants above under the same token names.
+
+Roles: text links (underline, 4 px offset, hover `tertiary-strong`); current state (app nav underline, landing nav underline, selected summary filter, checked checkbox, checklist progress fill, chat step-trail ticks, `in_progress` badge, latest timeline event icon, the "New" field marker); small editorial details (landing eyebrow numbers and hairline, the hero "Matched" chip, "Sample" tag, waveform bars in the hero and the composer, listening ring and dots, info banner icon, next-steps channel icons and step numbers).
+
+### App backdrop: 1-bit dither
+Every screen except the landing page sits on a static, ordered (Bayer 4x4) dither in the `sand-200` token over the `sand-50` page (`app/components/shell/AppBackdrop.tsx`, `backdrop.css`). Dots are 2 px, tile 8 px, drawn as an SVG mask over a flat token colour, so the dark theme follows the tokens. Density changes only in **stepped zones**: 0, 6.25, 12.5 and 25 percent coverage, as nested crisp-edged polygons that differ per screen family (`data-variant`: welcome, home, work, read). Never a smooth gradient, never animated. Content sits on `.panel` (paper surface, one level, hairline rows inside) with the dither visible around it. Text outside panels is checked against `sand-200`, the darker dot colour: charcoal-900 11.9:1, charcoal-600 6.0:1. Hidden in print. It is not a named view-transition layer (that would paint over the new screen).
 
 ### Navbar spec
 

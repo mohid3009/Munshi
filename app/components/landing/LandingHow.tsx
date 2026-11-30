@@ -53,7 +53,7 @@ export function LandingHow() {
               className="lp-step flex flex-col gap-6 py-8 lg:min-h-56"
             >
               <div className="flex items-start gap-4" data-reveal>
-                <span aria-hidden="true" className="lp-step-num eyebrow text-charcoal-900">
+                <span aria-hidden="true" className="lp-step-num eyebrow text-tertiary">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="flex min-w-0 flex-col gap-2">

@@ -1,0 +1,68 @@
+/* Composer voice input: listening ring, level bars, transcribing dots.
+   Transform and opacity only. Ambient loops are slow. Reduced motion: the bars
+   and ring disappear and a steady dot plus the timer remain (globals.css also
+   switches every animation off). No gradients, no blur. */
+@keyframes vc-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes vc-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes vc-td {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.vc-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-tertiary);
+  opacity: 0;
+  pointer-events: none;
+  animation: vc-ring 2400ms var(--ease-munshi) infinite;
+}
+
+.vc-dot {
+  animation: vc-dot 2000ms ease-in-out infinite;
+}
+
+.vc-td {
+  animation: vc-td 1200ms ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 160ms);
+}
+
+/* The bar is as tall as its lane; its level scales it. The script writes --lvl each frame. */
+.vc-bar {
+  height: 100%;
+  transform: scaleY(var(--lvl, 0.14));
+  transform-origin: center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-bars,
+  .vc-ring {
+    display: none;
+  }
+}

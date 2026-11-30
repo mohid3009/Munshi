@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
 import { AppProvider } from '@/lib/app/AppContext'
+import { SITE_TITLE } from '@/lib/app/routes'
 
 /*
  * Self-hosted variable faces (app/fonts/*.woff2), committed so the Docker build
@@ -37,7 +38,7 @@ const tamil = localFont({
   adjustFontFallback: false,
 })
 
-const TITLE = 'Munshi: find the right office for your complaint in Tamil Nadu'
+const TITLE = SITE_TITLE
 const DESCRIPTION =
   'Describe a problem in English, Hindi or Tamil. Munshi shows the office that handles it and what to bring. Free, no account.'
 

@@ -60,7 +60,7 @@ export function ComplaintDetail() {
   if (!s) {
     return (
       <main id="main-content" data-screen="complaint" className="container-page flex-1 py-8 md:py-12">
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-6">
+        <div className="panel mx-auto flex w-full max-w-3xl flex-col items-start gap-6">
           <h1 className="text-h1 font-semibold">{t('complaint.missing')}</h1>
           <Button variant="secondary" onClick={() => dispatch({ type: 'BACK_TO_DASHBOARD' })}>
             <ArrowLeft size={20} weight="regular" aria-hidden="true" />
@@ -158,7 +158,7 @@ export function ComplaintDetail() {
 
   return (
     <main id="main-content" data-screen="complaint" className="container-page flex-1 py-8 md:py-12">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
+      <div className="panel mx-auto flex w-full max-w-3xl flex-col gap-8">
         <div>
           <Button variant="ghost" className="-ms-4" onClick={() => dispatch({ type: 'BACK_TO_DASHBOARD' })}>
             <ArrowLeft size={20} weight="regular" aria-hidden="true" className="rtl:rotate-180" />
@@ -198,7 +198,7 @@ export function ComplaintDetail() {
                   <p className="break-words text-body font-semibold">{pick(e.title, lang)}</p>
                   <p className="break-words text-body">{pick(e.detail, lang)}</p>
                   {e.url ? (
-                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex min-h-12 items-center gap-2 text-base font-semibold text-brand underline underline-offset-4">
+                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex min-h-12 items-center gap-2 text-base font-semibold text-tertiary underline underline-offset-4 hover:text-tertiary-strong">
                       {t('complaint.openLink')}
                       <ArrowSquareOut size={20} weight="regular" aria-hidden="true" />
                     </a>
@@ -330,11 +330,11 @@ export function ComplaintDetail() {
             <p className="text-body text-charcoal-600">{t('complaint.timelineEmpty')}</p>
           ) : (
             <ol className="divide-y divide-sand-300 border-y border-sand-300">
-              {timeline.map((e) => {
+              {timeline.map((e, idx) => {
                 const EventIcon = EVENT_ICON[e.kind]
                 return (
                   <li key={e.id} className="flex items-start gap-3 py-3">
-                    <EventIcon size={20} weight="regular" aria-hidden="true" className="mt-1 shrink-0 text-charcoal-600" />
+                    <EventIcon size={20} weight="regular" aria-hidden="true" className={`mt-1 shrink-0 ${idx === 0 ? 'text-tertiary' : 'text-charcoal-600'}`} />
                     <div className="min-w-0 space-y-0.5">
                       <p className="break-words text-body">{describe(e)}</p>
                       <p className="text-label text-charcoal-600">

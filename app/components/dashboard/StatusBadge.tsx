@@ -10,7 +10,7 @@ import { cn } from '../ui/cn'
 const STYLE: Record<ComplaintStatus, { icon: Icon; tone: string; key: StringKey }> = {
   draft: { icon: PencilSimple, tone: 'border-sand-300 bg-sand-200 text-charcoal-600', key: 'dashboard.statusDraft' },
   filed: { icon: PaperPlaneTilt, tone: 'border-brand text-brand', key: 'dashboard.statusFiled' },
-  in_progress: { icon: HourglassMedium, tone: 'border-unsure bg-unsure-soft text-unsure', key: 'dashboard.statusInProgress' },
+  in_progress: { icon: HourglassMedium, tone: 'border-tertiary bg-tertiary-soft text-tertiary-strong', key: 'dashboard.statusInProgress' },
   resolved: { icon: CheckCircle, tone: 'border-ok bg-ok-soft text-ok', key: 'dashboard.statusResolved' },
   escalated: { icon: ArrowLineUp, tone: 'border-unsure bg-unsure-soft text-unsure', key: 'dashboard.statusEscalated' },
   closed: { icon: Archive, tone: 'border-sand-300 bg-sand-200 text-charcoal-600', key: 'dashboard.statusClosed' },

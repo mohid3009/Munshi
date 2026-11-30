@@ -3,6 +3,17 @@
     "name": "Munshi",
     "skipToContent": "Skip to main content"
   },
+  "routes": {
+    "language": "Language",
+    "setup": "Setup",
+    "dashboard": "My complaints",
+    "new": "New complaint",
+    "complaint": "Complaint",
+    "checklist": "Checklist",
+    "form": "Fill the form",
+    "preview": "Print preview",
+    "nextSteps": "What to do next"
+  },
   "landing": {
     "title": "The right office for your complaint,\nwithout the runaround.",
     "subtitle": "Type or dictate what went wrong, in English, Hindi or Tamil. Munshi shows which office handles it and what to bring.",
@@ -104,7 +115,7 @@
       "q6": "Do I need to install anything?",
       "a6": "No. Munshi is a normal website: open it in your browser. There is nothing to install, and it needs an internet connection.",
       "q7": "Can I speak instead of typing?",
-      "a7": "Munshi does not record audio. Use Wispr Flow or any dictation tool that types into a text box, or just type.",
+      "a7": "Yes. Tap the microphone in the message box and speak. The words appear in the box for you to check before you send. Voice goes to Wispr Flow when the server has it set up, otherwise to your browser's speech service. Typing always works.",
       "q8": "Which complaints does it cover?",
       "a8": "Tamil Nadu first: {count} routes, including electricity, ration shops, water, police, land records, pensions and certificates, plus central routes you can use from Tamil Nadu.",
       "q9": "Is the information up to date?",
@@ -276,7 +287,8 @@
     "emptyHow3": "You then get a checklist and the next steps.",
     "emptyTryTitle": "Try one of these",
     "emptyAsksTitle": "What Munshi will ask for",
-    "emptyAsksText": "Whatever the chosen office needs, such as where and when it happened, a way to contact you, and a short description. Anything you leave out is asked, never guessed."
+    "emptyAsksText": "Whatever the chosen office needs, such as where and when it happened, a way to contact you, and a short description. Anything you leave out is asked, never guessed.",
+    "emptyMicHint": "Tap the microphone and describe the problem."
   },
   "checklist": {
     "eyebrow": "Before you start",
@@ -622,7 +634,9 @@
       "h3": "Cookies",
       "p3": "Munshi sets no cookies and has no tracking or advertising.",
       "h4": "Your control",
-      "p4": "You can delete complaints from your dashboard, or clear this site's data in your browser settings to remove everything."
+      "p4": "You can delete complaints from your dashboard, or clear this site's data in your browser settings to remove everything.",
+      "h5": "Voice",
+      "p5": "If you use the microphone, the sound is sent to be turned into text: through Munshi's server to Wispr Flow, or, when Flow is not set up, to your browser's own speech service. Munshi does not store or log the audio. The microphone is only used after you tap it, and you can always type instead."
     },
     "terms": {
       "title": "Terms",
@@ -640,5 +654,32 @@
     "title": "This page does not exist",
     "text": "The address may be wrong, or the page has moved.",
     "home": "Go to Munshi"
+  },
+  "voice": {
+    "start": "Start voice input",
+    "stop": "Stop and add the text",
+    "listening": "Listening…",
+    "starting": "Waiting for the microphone…",
+    "transcribing": "Transcribing…",
+    "stoppedAdded": "Stopped, text added",
+    "engineFlow": "Using Wispr Flow",
+    "engineBrowser": "Using your browser's speech recognition. The browser may send audio to its own speech service.",
+    "unavailable": "Voice needs a key or a supported browser; typing works as always",
+    "consentTitle": "Send your voice to Wispr Flow?",
+    "consentText": "Your voice is sent to Wispr Flow to be turned into text. Munshi does not store it. Don't say personal details you don't want shared.",
+    "allow": "Allow",
+    "notNow": "Not now",
+    "retry": "Try again",
+    "errDenied": "The microphone is blocked. Allow it with the lock icon in the address bar, then try again. You can keep typing.",
+    "errNoMic": "No microphone was found. Connect one and try again, or type instead.",
+    "errOffline": "Voice needs an internet connection. Your text is safe. You can keep typing.",
+    "errNetwork": "The connection failed. Your text is safe. Try again, or type instead.",
+    "errTimeout": "That took too long. Your text is safe. Try again, or type instead.",
+    "errTooLarge": "That recording was too long. Try a shorter one, or type instead.",
+    "errKeyNotSet": "Voice is not set up on this server. Typing works as always.",
+    "errUpstream": "The voice service could not turn that into text. Try again, or type instead.",
+    "errRateLimited": "Too many tries in a short time. Wait a moment, then try again.",
+    "errEmpty": "I did not catch anything. Try again, closer to the microphone.",
+    "errUnsupported": "Voice is not available here. Typing works as always."
   }
 }

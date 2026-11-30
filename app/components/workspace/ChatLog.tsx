@@ -26,6 +26,8 @@ const QUICK = {
 } as const
 
 interface Props {
+  /** Voice is usable: add the one-line microphone hint under the greeting. */
+  micHint?: boolean
   messages: ChatMessage[]
   /** The route choices stay tappable only while the reducer is choosing. */
   choosing: boolean
@@ -44,7 +46,7 @@ function Trail({ keys, done }: { keys: StepKey[]; done: number }) {
       {stepStates(keys, done).map(({ key, state }) => (
         <li key={key} className="flex items-center gap-2">
           {state === 'done' ? (
-            <CheckCircle size={16} weight="regular" aria-hidden="true" className="animate-tick text-ok" />
+            <CheckCircle size={16} weight="regular" aria-hidden="true" className="animate-tick text-tertiary" />
           ) : state === 'active' ? (
             <CircleNotch size={16} weight="regular" aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
           ) : (
@@ -59,7 +61,7 @@ function Trail({ keys, done }: { keys: StepKey[]; done: number }) {
 }
 
 /** The conversation: assistant and writer messages, step trails, form choices, quick replies. */
-export function ChatLog({ messages, choosing, onAccept, onNoneFit, quickList, onQuick, announce }: Props) {
+export function ChatLog({ micHint, messages, choosing, onAccept, onNoneFit, quickList, onQuick, announce }: Props) {
   const { t, lang, state } = useApp()
   const mode = state.mode
   const endRef = useRef<HTMLDivElement>(null)
@@ -70,10 +72,10 @@ export function ChatLog({ messages, choosing, onAccept, onNoneFit, quickList, on
   }, [messages])
 
   const bubble = 'min-w-0 max-w-full break-words border px-4 py-3 text-body-lg'
-  const munshiBubble = `${bubble} rounded-2xl rounded-ss-sm border-sand-300 bg-sand-100 text-charcoal-900`
+  const munshiBubble = `${bubble} rounded-2xl rounded-ss-sm border-sand-300 bg-sand-50 text-charcoal-900`
   const writerBubble = `${bubble} rounded-2xl rounded-se-sm border-brand bg-brand text-on-brand`
   const avatar = (
-    <span aria-hidden="true" className="mt-1 inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-sand-300 bg-sand-100">
+    <span aria-hidden="true" className="mt-1 inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-sand-300 bg-sand-50">
       <Logo size={22} />
     </span>
   )
@@ -90,7 +92,10 @@ export function ChatLog({ messages, choosing, onAccept, onNoneFit, quickList, on
       <ol className="flex flex-col gap-3">
         <li className="animate-msg-in flex items-start gap-3">
           {avatar}
-          <div className={munshiBubble}>{t(mode === 'writer' ? 'workspace.greeting' : 'workspace.greetingCitizen')}</div>
+          <div className={munshiBubble}>
+            {t(mode === 'writer' ? 'workspace.greeting' : 'workspace.greetingCitizen')}
+            {micHint && messages.length === 0 ? <p className="mt-2 text-label text-charcoal-600">{t('workspace.emptyMicHint')}</p> : null}
+          </div>
         </li>
         {messages.map((m) => (
           <li key={m.id} className={`animate-msg-in flex items-start gap-3 ${m.who === 'writer' ? 'justify-end ps-12' : ''}`}>

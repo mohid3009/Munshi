@@ -14,11 +14,13 @@ import { Button } from '../ui/Button'
 import { Chip } from '../ui/Chip'
 import { ChatLog } from '../workspace/ChatLog'
 import { Composer } from '../workspace/Composer'
+import { useVoiceComposer } from '@/lib/hooks/useVoiceComposer'
 import { FormPanel } from '../workspace/FormPanel'
 
 export function Workspace() {
   const { t, settings, state, lang } = useApp()
   const w = useWorkspace()
+  const voice = useVoiceComposer({ value: w.text, onChange: w.onTextChange, inputRef: w.inputRef })
   const [showOriginal, setShowOriginal] = useState(false)
 
   const { screen, form } = w
@@ -33,9 +35,10 @@ export function Workspace() {
         {isLetter ? t(w.mode === 'writer' ? 'workspace.letterTitleWriter' : 'workspace.letterTitleCitizen') : form ? form.name[settings.formLang] : t('app.name')}
       </h1>
       <div className="container-page grid flex-1 content-start gap-6 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-8">
-        <div className="flex min-w-0 flex-col gap-4">
-          {w.demo ? <Chip status="neutral" className="self-start">{t('errors.sampleBadge')}</Chip> : null}
+        <div className="panel flex min-w-0 flex-col gap-4">
+          {w.demo ? <Chip status="accent" className="self-start">{t('errors.sampleBadge')}</Chip> : null}
           <ChatLog
+            micHint={voice.ready && voice.available}
             messages={w.messages}
             choosing={screen === 'choosingForm' && !w.isError}
             onAccept={w.acceptRoute}
@@ -45,7 +48,7 @@ export function Workspace() {
             announce={w.announce}
           />
           {showForm ? (
-            <a href="#workspace-form" className="focus-ring inline-flex min-h-12 items-center self-start rounded-lg px-3 font-semibold underline md:hidden">
+            <a href="#workspace-form" className="focus-ring inline-flex min-h-12 items-center self-start rounded-lg px-3 font-semibold text-tertiary underline underline-offset-4 hover:text-tertiary-strong md:hidden">
               {t('workspace.formJump')}
             </a>
           ) : null}
@@ -91,7 +94,7 @@ export function Workspace() {
 
         <div className="flex min-w-0 flex-col gap-6 md:sticky md:top-4 md:max-h-[calc(100dvh-2rem)] md:self-start md:overflow-y-auto">
           {screen === 'describing' ? (
-            <section aria-labelledby="desc-title" className="card">
+            <section aria-labelledby="desc-title" className="panel">
               <h2 id="desc-title" className="text-h3 font-semibold">
                 {t('workspace.describeTitle')}
               </h2>
@@ -127,7 +130,7 @@ export function Workspace() {
               }
             />
           ) : (
-            <div className="card flex flex-col gap-6">
+            <div className="panel flex flex-col gap-6">
               <div className="flex items-start gap-3 text-charcoal-600">
                 <ListChecks size={24} weight="regular" aria-hidden="true" className="shrink-0" />
                 <p className="text-body-lg">{t('workspace.formEmpty')}</p>
@@ -148,7 +151,7 @@ export function Workspace() {
 
       <div className="sticky bottom-0 z-10 border-t border-sand-300 bg-sand-100 pb-[env(safe-area-inset-bottom)] print:hidden">
         <div className="container-page grid gap-6 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-8">
-          <Composer value={w.text} onChange={w.onTextChange} onSubmit={w.submit} inputRef={w.inputRef} busy={w.busy && !w.isError} />
+          <Composer value={w.text} onChange={w.onTextChange} onSubmit={w.submit} inputRef={w.inputRef} busy={w.busy && !w.isError} voice={voice} />
         </div>
       </div>
     </main>

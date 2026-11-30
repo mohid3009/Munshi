@@ -92,7 +92,7 @@ html.landing-scroll {
   inset-inline: 12px;
   inset-block-end: 8px;
   block-size: 2px;
-  background-color: currentColor;
+  background-color: var(--color-tertiary);
 }
 
 /* Full height mobile menu: a solid charcoal panel under the bar. Links rise 24 px while fading in,

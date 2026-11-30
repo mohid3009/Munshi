@@ -4,7 +4,7 @@ import { CheckCircle, Circle, Question, XCircle } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import { cn } from './cn'
 
-export type ChipStatus = 'ok' | 'unsure' | 'missing' | 'neutral'
+export type ChipStatus = 'ok' | 'unsure' | 'missing' | 'neutral' | 'accent'
 
 interface StatusStyle {
   icon: Icon
@@ -16,6 +16,8 @@ const STATUS: Record<ChipStatus, StatusStyle> = {
   unsure: { icon: Question, tone: 'border-unsure bg-unsure-soft text-unsure' },
   missing: { icon: XCircle, tone: 'border-missing bg-missing-soft text-missing' },
   neutral: { icon: Circle, tone: 'border-sand-300 bg-sand-200 text-charcoal-600' },
+  // Tertiary accent: informational tags (Sample), never a status.
+  accent: { icon: Circle, tone: 'border-tertiary bg-tertiary-soft text-tertiary-strong' },
 }
 
 export interface ChipProps {

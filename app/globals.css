@@ -16,7 +16,7 @@
   /* ---- Colour: light (default) -------------------------------------------
    * Theme "charcoal and sand", 80-20: SAND is ~80% of the screen (page, panels,
    * rows, form surfaces); CHARCOAL is ~20% (navbar, footer, primary buttons,
-   * text, selected states, key icons). No teal, no saffron, no second accent.
+   * text, selected states, key icons). No teal, no saffron. One small tertiary accent (ink blue, DESIGN.md) for links and current state.
    * sand-50   page                          sand-100  raised surface, cards
    * sand-200  hover and neutral fill        sand-300  hairlines and dividers
    * stone-500 input borders (3:1 on every surface that carries an input)
@@ -54,6 +54,12 @@
 
   --color-accent: #55504a;
   --color-accent-strong: #24221f;
+  --color-tertiary: #2f5d8a;
+  --color-tertiary-strong: #224a72;
+  --color-tertiary-soft: #dce6f0;
+  --color-on-tertiary: #faf6ec;
+  /* Dark-surface tertiary (constant): used inside .navbar and any dark band on a light page. */
+  --color-tertiary-ondark: #8fb4dc;
   --color-focus: #24221f;
   /* Scrim keeps its own values: charcoal-900 inverts, a scrim must not. */
   --color-scrim: rgb(36 34 31 / 0.55);
@@ -296,6 +302,10 @@
   --color-missing-soft: #3e2220;
   --color-accent: #b5ac9b;
   --color-accent-strong: #ede4d3;
+  --color-tertiary: #8fb4dc;
+  --color-tertiary-strong: #b3cfee;
+  --color-tertiary-soft: #1e2c3b;
+  --color-on-tertiary: #1a1816;
   --color-focus: #ede4d3;
   --color-scrim: rgb(8 7 6 / 0.72);
 }
@@ -328,6 +338,10 @@
   --color-missing-soft: #f8dfd8;
   --color-accent: #55504a;
   --color-accent-strong: #24221f;
+  --color-tertiary: #2f5d8a;
+  --color-tertiary-strong: #224a72;
+  --color-tertiary-soft: #dce6f0;
+  --color-on-tertiary: #faf6ec;
   --color-focus: #24221f;
   --color-scrim: rgb(36 34 31 / 0.55);
 }
@@ -479,6 +493,61 @@
     }
   }
 
+  /* Paper panel: the one surface content sits on over the app backdrop. One level only
+     (rows inside use hairlines, not cards). Same radius and border as .card, roomier. */
+  .panel {
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--color-sand-300);
+    background-color: var(--color-sand-100);
+    padding: 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .panel {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .panel {
+      padding: 2rem;
+    }
+  }
+
+  /* Eyebrow: small label with a hairline running after it, as on the landing. */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-label);
+    font-weight: 600;
+    color: var(--color-charcoal-600);
+  }
+
+  .eyebrow::after {
+    content: '';
+    flex: 1;
+    block-size: 1px;
+    background-color: var(--color-sand-300);
+  }
+
+  /* Interactive rows lift 1 px on hover (transform only). */
+  .row-lift {
+    transition: transform 200ms var(--ease-munshi);
+  }
+
+  .row-lift:hover {
+    transform: translateY(-1px);
+  }
+
+  @media print {
+    .panel {
+      border: 0;
+      padding: 0;
+      background: none;
+    }
+  }
+
   /* Page container: 72 rem content, gutters 16 / 24 / 32 px (DESIGN.md section 5). */
   .container-page {
     margin-inline: auto;
@@ -514,6 +583,36 @@
     color: var(--color-on-navbar);
     border-block-end: 1px solid var(--color-navbar-border);
     --color-focus: var(--color-on-navbar);
+    --color-tertiary: var(--color-tertiary-ondark);
+  }
+
+  /* App navbar: a floating charcoal pill, centred, 16 px off the top edge. The header itself is
+     only a transparent wrapper in the page flow (not sticky: Preview has its own sticky bar).
+     Outer radius is full; the controls inside are full too (4 px padding). */
+  .app-nav {
+    display: flex;
+    justify-content: center;
+    padding-block: 16px 8px;
+    padding-inline: 16px;
+  }
+
+  .app-nav-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    padding: 4px;
+    padding-inline-end: 4px;
+    border: 1px solid var(--color-navbar-border);
+    border-radius: 9999px;
+  }
+
+  @media (max-width: 47.99rem) {
+    .app-nav-pill {
+      inline-size: 100%;
+    }
   }
 
   /* Skeleton block: an opacity pulse while busy, static otherwise. Never a moving highlight. */
@@ -540,6 +639,11 @@
     background-color: currentColor;
     transform: scaleX(0);
     transition: transform 300ms var(--ease-munshi);
+  }
+
+  .nav-link[aria-current='page']::after {
+    background-color: var(--color-tertiary);
+    transform: scaleX(1);
   }
 
   .nav-link:hover::after,

@@ -9,7 +9,8 @@
 ## Changes in this revision
 | ADR | Change |
 |---|---|
-| 001 | Superseded by ADR-010 (no voice in the form-filling flow) |
+| 001 | Superseded by ADR-010; amended by ADR-017 (voice input returns for the composer, not the form flow) |
+| 017 | New: voice input is an optional composer feature (Wispr Flow API, else browser speech) |
 | 002 | Updated: provider fallback chain, model defaults, keyword fallback for suggest |
 | 003 | Superseded by ADR-010 (no spoken read-back) |
 | 004 | Updated: forms kept as data; complaint routes moved to ADR-011; portal entry sheet not built |
@@ -107,7 +108,7 @@ Next.js route handlers (same container, stateless)
   ├─ /api/health
   ├─ /api/suggest ─► LlmProvider ─► route checks │ keyword ranker
   ├─ /api/fill ────► LlmProvider ─► heard, numbers, lengths, choices, merge, description check
-  └─ /api/stt (dormant, key-gated)
+  └─ /api/stt (key-gated; voice input, ADR-017)
   Catalogue and forms: static JSON imports, Zod-parsed at module load
 ```
 
@@ -124,7 +125,7 @@ lib/complaints/         schema, model, rank, generalChecklist, index (catalogue)
 lib/state/              reducer
 lib/session/            store (IndexedDB)
 lib/app/                AppContext, useWorkspace, workspace and dashboard logic, hydrate
-lib/voice/, lib/hooks/  dormant voice modules (ADR-010)
+lib/voice/, lib/hooks/  voice input modules (ADR-017)
 complaints/tn/          12 route files; README.md for the review process
 forms/                  4 form files
 fixtures/               sample-tn-electricity.json, sample-ram-dei.json
@@ -163,7 +164,7 @@ docs/                   COMPLAINT-MODEL.md
 **Consequences.** Offline, the app shows a banner and refuses to send, keeping the typed text. The offline message string still promises to continue on reconnect; it must be corrected. Saved complaints in IndexedDB are still readable offline once the page is loaded.
 
 ## ADR-010: A text chat assistant beside a live form; no voice in the flow
-**Status.** Accepted, 30 Nov 2026. Supersedes ADR-001 and ADR-003.
+**Status.** Accepted, 30 Nov 2026. Supersedes ADR-001 and ADR-003. **Amended by ADR-017**: the composer now has an optional microphone for input. Spoken replies, auto-send and the form-flow voice commands stay removed.
 
 **Context.** Voice-first filling hid the evidence: values were spoken back but the user could not easily see where each came from. Citizens filing their own complaints are better served by reading and tapping.
 
@@ -232,6 +233,34 @@ docs/                   COMPLAINT-MODEL.md
 **Status.** Accepted, 30 Nov 2026. Supersedes the Urdu UI and RTL parts of PRD 1.0.
 
 **Decision.** UI strings in `locales/en.json`, `hi.json`, `ta.json`; `uiLang` is `en | hi | ta` in every API schema. Urdu is removed from the UI, so no screen is right-to-left. Letters and forms are written in Hindi or English (`formLang`). Hindi and Tamil strings and route labels are drafts until a native speaker reviews them.
+
+## ADR-017: Voice input returns as an optional composer feature
+**Status.** Accepted, 30 Nov 2026. Amends ADR-001 and ADR-010 (input only).
+
+**Context.** The user asked for voice input in the complaint chat, with the Wispr Flow Voice API reached through the existing server proxy. ADR-010 had removed voice so that every value is read on screen; that reasoning still holds, so the transcript goes into the text box for review and nothing is sent automatically.
+
+**Decision.**
+- A microphone button in the composer. Click starts, click again, Esc, 60 s, or 2.5 s of silence after speech stops it (silence is measured from the input level, so only in Flow mode). The transcript is appended to the composer text with a space; typed text is never cleared; the user presses Send.
+- Engine order: Wispr Flow API when `/api/health` reports `wisprApi` (record 16 kHz WAV in the browser, POST `/api/stt`, key stays in server env `WISPR_API_KEY`); else the free browser Web Speech engine if supported; else the mic is hidden with a one-line note. The active engine is always shown in a caption.
+- The UI language is passed as the language hint, plus English for Hindi and Tamil. Munshi does not claim Wispr Flow supports Tamil: an upstream error shows a calm message and typing remains. The detected language is read but never switches the UI language.
+- Consent: audio leaves the device in Flow mode (browser, our proxy, Wispr), so the first use shows an inline Allow / Not now step; the answer is stored as the `voiceConsent` setting (default false). Web Speech shows a one-line caption that the browser may send audio to its speech service. The privacy page says so.
+- `/api/stt` gained a per-IP rate limit shared with the other routes, a 15 s upstream timeout (was 8 s; a 60 s clip needs more), and a 100-word dictionary limit (it was cut to 10). Audio and bodies are never logged.
+- The listening animation (pulse ring, 24-bar level wave, timer, transcribing dots) uses transform and opacity only; reduced motion shows a steady dot and the timer.
+
+**Consequences.** The Flow API path has not been run against the real service (no key here); the request shape matches the public Wispr REST documentation (endpoint, bearer key, `audio`, `language`, `context.dictionary_context`, `context.textbox_contents`; response `text`, `detected_language`). Tamil support in Wispr is not documented. Spoken replies (text to speech) remain out of scope.
+
+## ADR-018: URL routes mirror the state machine
+**Status.** Accepted, 30 Nov 2026.
+
+**Context.** The app was one URL (`/`): Back left the site, refresh restarted the flow, links could not be shared, and the landing was rendered only in the browser.
+
+**Decision.**
+- Paths: `/` landing (server-rendered), `/language`, `/setup`, `/dashboard`, `/complaints/new` (listening, suggesting, choosingForm, error), `/complaints/[id]` (detail), `/complaints/[id]/checklist`, `/complaints/[id]/form` (filling, describing), `/complaints/[id]/preview` (preview, printed), `/complaints/[id]/next-steps`. Pure mapping in `lib/app/routes.ts`.
+- The reducer stays the single source of truth. Outbound, a screen change pushes its path (`history.pushState`, which Next integrates with `usePathname`); setup completion and corrections replace; an in-app Back whose target is the previous entry calls `history.back()`. Transient screens share their parent's path, so they make no entries.
+- Inbound (load, refresh, deep link, Back/Forward), `lib/app/useRouteSync.ts` resolves the path and dispatches `NAVIGATE {target, session?}` (or the existing `START`/`NEW_COMPLAINT`). `NAVIGATE` is legal only where the target is reachable: landing/language/setup before setup is done; after it the dashboard always, and a complaint screen only for a stored session that supports it (checklist needs a catalogue route, form and preview a form, next steps a route or form and not yet filed, the chat a not-yet-filed complaint). Ids are read from IndexedDB in the browser; a missing id goes to `/dashboard`. An illegal move is a no-op and the URL is replaced, never pushed, so URL and state cannot loop. Back/Forward pass over entries the app can no longer show.
+- `app/[...slug]/page.tsx` checks only the shape of the path (unknown shapes get the branded 404) and serves the same client shell with a per-route English title and `noindex`. No cookies; the server stores and logs no ids.
+
+**Consequences.** Back, Forward, refresh and links work. A Back across a page reload may make Next reload that entry; it then resolves like a deep link. A returning user opening `/` sees the server-rendered landing for a moment before the dashboard replaces it.
 
 ---
 

@@ -48,6 +48,13 @@ const BRAND = [
   { token: 'focus', className: 'bg-focus' },
 ]
 
+const TERTIARY = [
+  { token: 'tertiary', className: 'bg-tertiary' },
+  { token: 'tertiary-strong', className: 'bg-tertiary-strong' },
+  { token: 'tertiary-soft', className: 'bg-tertiary-soft' },
+  { token: 'on-tertiary', className: 'bg-on-tertiary' },
+]
+
 const TYPE = [
   { token: 'text-display', sample: 'Form filling, by voice', className: 'text-display font-semibold' },
   { token: 'text-h1', sample: 'Form filling, by voice', className: 'text-h1 font-semibold' },
@@ -191,6 +198,31 @@ export default function GalleryPage() {
             <Swatches label="Text and action" items={TEXT} />
             <Swatches label="Status" items={STATUS} />
             <Swatches label="Brand, navbar and focus" items={BRAND} />
+            <Swatches label="Tertiary accent (follows the theme toggle)" items={TERTIARY} />
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-3 rounded-2xl border border-sand-300 bg-sand-100 p-6">
+                <p className="text-label font-semibold text-charcoal-600">Roles, current theme</p>
+                <a href="#top" className="focus-ring inline-flex min-h-12 items-center text-body font-semibold text-tertiary underline underline-offset-4 hover:text-tertiary-strong">
+                  Official source link
+                </a>
+                <Chip status="accent">In progress or Sample</Chip>
+                <div aria-hidden="true" className="h-2 overflow-hidden rounded-lg bg-sand-300">
+                  <div className="h-full w-2/3 rounded-lg bg-tertiary" />
+                </div>
+                <p className="eyebrow text-tertiary">01 The problem</p>
+              </div>
+              <div data-theme="dark" className="space-y-3 rounded-2xl border border-sand-300 bg-sand-50 p-6 text-charcoal-900">
+                <p className="text-label font-semibold text-charcoal-600">Roles, dark surface</p>
+                <a href="#top" className="focus-ring inline-flex min-h-12 items-center text-body font-semibold text-tertiary underline underline-offset-4 hover:text-tertiary-strong">
+                  Official source link
+                </a>
+                <Chip status="accent">In progress or Sample</Chip>
+                <div aria-hidden="true" className="h-2 overflow-hidden rounded-lg bg-sand-300">
+                  <div className="h-full w-2/3 rounded-lg bg-tertiary" />
+                </div>
+                <p className="eyebrow text-tertiary">01 The problem</p>
+              </div>
+            </div>
           </div>
         </Section>
 

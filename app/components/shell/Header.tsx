@@ -7,7 +7,7 @@ import { Logo } from './Logo'
 
 // 48 px square on phones (px, not rem, so 150% text does not balloon the target).
 const NAV_BTN =
-  'nav-link focus-ring inline-flex h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-2 rounded-lg px-3 text-base font-semibold text-on-navbar transition-[transform,background-color] duration-200 ease-munshi hover:bg-navbar-hover aria-[current=page]:bg-navbar-hover active:scale-[0.98] sm:px-4'
+  'nav-link focus-ring inline-flex h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-2 rounded-full px-3 text-base font-semibold text-on-navbar transition-[transform,background-color] duration-200 ease-munshi hover:bg-navbar-hover aria-[current=page]:bg-navbar-hover active:scale-[0.98] sm:px-4'
 
 interface Props {
   /** When given, My complaints and Settings appear as compact buttons (icon only on phones). */
@@ -21,9 +21,9 @@ interface Props {
 export function Header({ onDashboard, onSettings, current }: Props) {
   const { lang, t, dispatch } = useApp()
   return (
-    <header className="navbar print:hidden">
-      <div className="container-page flex min-h-[72px] items-center justify-between gap-2 py-2">
-        <div className="flex min-w-0 items-center gap-3">
+    <header className="app-nav print:hidden">
+      <div className="navbar app-nav-pill">
+        <div className="flex min-w-0 items-center gap-3 ps-3">
           <Logo size={36} onDark />
           <span className={`text-h3 font-semibold tracking-tight ${onDashboard ? 'max-[25rem]:sr-only' : ''}`}>{t('app.name')}</span>
         </div>
@@ -44,14 +44,14 @@ export function Header({ onDashboard, onSettings, current }: Props) {
               ) : null}
             </nav>
           ) : null}
-          <label className="relative flex h-[48px] items-center rounded-lg border border-navbar-border bg-navbar transition-colors duration-200 ease-munshi hover:border-on-navbar-muted hover:bg-navbar-hover">
+          <label className="relative flex h-[48px] items-center rounded-full border border-navbar-border bg-navbar transition-colors duration-200 ease-munshi hover:border-on-navbar-muted hover:bg-navbar-hover">
             <Translate size={20} weight="regular" aria-hidden="true" className="pointer-events-none absolute start-3" />
             <CaretDown size={16} weight="regular" aria-hidden="true" className="pointer-events-none absolute end-3 text-on-navbar-muted" />
             <span className="sr-only">{t('header.language')}</span>
             <select
               value={lang}
               onChange={(e) => dispatch({ type: 'SET_LANG', uiLang: e.target.value })}
-              className="focus-ring -my-px h-[48px] min-w-0 cursor-pointer appearance-none rounded-lg bg-transparent ps-[40px] pe-[36px] text-base font-medium text-on-navbar [&>option]:bg-sand-100 [&>option]:text-charcoal-900"
+              className="focus-ring -my-px h-[48px] min-w-0 cursor-pointer appearance-none rounded-full bg-transparent ps-[40px] pe-[36px] text-base font-medium text-on-navbar [&>option]:bg-sand-100 [&>option]:text-charcoal-900"
             >
               {UI_LANGS.map((l) => (
                 <option key={l.code} value={l.code} lang={l.code}>

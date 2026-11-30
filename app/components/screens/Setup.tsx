@@ -30,7 +30,7 @@ function ModeStep({ onPick }: { onPick: (s: 'citizen' | 'writer') => void }) {
     { step: 'writer', icon: UsersThree, label: 'setup.modeWriter', hint: 'setup.modeWriterHint' },
   ]
   return (
-    <main id="main-content" data-screen="setup" className="container-page flex-1 py-8 md:py-12">
+    <main id="main-content" data-screen="setup" className="container-page flex flex-1 flex-col justify-center py-8 md:py-12">
       <div className="mx-auto flex w-full max-w-xl flex-col gap-8">
         <PageTitle title={t('setup.modeTitle')} intro={t('setup.modeIntro')} />
         <ul className="flex flex-col gap-3">
@@ -105,7 +105,7 @@ function DetailsStep({ step, onBack }: { step: 'citizen' | 'writer'; onBack: () 
           <PageTitle title={t('setup.title')} intro={t('setup.intro')} />
         )}
 
-        <form onSubmit={step === 'citizen' ? submitCitizen : submitWriter} noValidate className="card flex flex-col gap-6">
+        <form onSubmit={step === 'citizen' ? submitCitizen : submitWriter} noValidate className="panel flex flex-col gap-6">
           <div className="flex flex-col gap-4">
             {step === 'citizen' ? (
               <>

@@ -181,3 +181,92 @@ describe('illegal complaint events return the same state', () => {
     })
   }
 })
+
+describe('NAVIGATE (URL routes)', () => {
+  const stored = (over: Partial<SessionRecord>): SessionRecord => ({
+    id: 'k9', createdAt: at, formId: null, values: {}, story: 'x', status: 'filling', trackStatus: 'draft', ...over,
+  })
+  const withRoute = stored({ routeId: 'tn_electricity_minnagam' })
+  const withForm = stored({ routeId: 'tn_electricity_minnagam', formId: 'fallback_letter' })
+  const printedS = stored({ formId: 'fallback_letter', status: 'printed' })
+  const filed = stored({ routeId: 'tn_electricity_minnagam', formId: 'fallback_letter', trackStatus: 'filed' })
+  const nav = (target: Extract<StateEvent, { type: 'NAVIGATE' }>['target'], session?: SessionRecord): StateEvent => ({ type: 'NAVIGATE', target, session })
+  const landing = initialState()
+  const language = run(landing, { type: 'START' })
+
+  const legal: Array<{ label: string; state: AppState; event: StateEvent; screen: string; sessionId?: string }> = [
+    { label: 'landing → language', state: landing, event: nav('language'), screen: 'language' },
+    { label: 'language → landing', state: language, event: nav('landing'), screen: 'landing' },
+    { label: 'setup → language', state: setup, event: nav('language'), screen: 'language' },
+    { label: 'setup → landing', state: setup, event: nav('landing'), screen: 'landing' },
+    { label: 'language → setup once a language is chosen', state: { ...language, uiLang: 'ta' }, event: nav('setup'), screen: 'setup' },
+    { label: 'complaint → dashboard', state: complaint, event: nav('dashboard'), screen: 'dashboard' },
+    { label: 'error → dashboard', state: run(suggesting, { type: 'API_ERROR' }), event: nav('dashboard'), screen: 'dashboard' },
+    { label: 'dashboard → detail', state: dashboard, event: nav('complaint', stored({})), screen: 'complaint', sessionId: 'k9' },
+    { label: 'dashboard → chat for a draft', state: dashboard, event: nav('listening', stored({})), screen: 'listening', sessionId: 'k9' },
+    { label: 'dashboard → checklist with a route', state: dashboard, event: nav('checklist', withRoute), screen: 'checklist' },
+    { label: 'dashboard → form with a form', state: dashboard, event: nav('filling', withForm), screen: 'filling' },
+    { label: 'dashboard → preview with a form', state: dashboard, event: nav('preview', withForm), screen: 'preview' },
+    { label: 'dashboard → next steps with a route', state: dashboard, event: nav('nextSteps', withRoute), screen: 'nextSteps' },
+    { label: 'checklist → chat (back)', state: checklist, event: nav('listening', checklist.session!), screen: 'listening', sessionId: 'c1' },
+    { label: 'complaint → detail of another', state: complaint, event: nav('complaint', stored({})), screen: 'complaint', sessionId: 'k9' },
+    { label: 'filled complaint → form', state: complaint, event: nav('filling', complaint.session!), screen: 'filling' },
+  ]
+  for (const { label, state, event, screen, sessionId } of legal) {
+    it(label, () => {
+      const next = reducer(state, event)
+      expect(next.screen).toBe(screen)
+      if (sessionId) expect(next.session?.id).toBe(sessionId)
+    })
+  }
+
+  it('loads the stored session as-is (nothing invented)', () => {
+    const next = reducer(dashboard, nav('preview', withForm))
+    expect(next.session).toBe(withForm)
+    expect(next.suggestions).toBeNull()
+    expect(next.description).toBeNull()
+  })
+  it('the same complaint keeps its description (like BACK_TO_FILLING)', () => {
+    const describing = { ...filling, screen: 'preview' as const, description: 'desc' }
+    const next = reducer(describing, nav('filling', describing.session!))
+    expect(next.screen).toBe('filling')
+    expect(next.description).toBe('desc')
+  })
+  it('/form of a printed session marks it filling, as BACK_TO_FILLING does', () => {
+    expect(reducer(dashboard, nav('filling', printedS)).session?.status).toBe('filling')
+    expect(reducer(dashboard, nav('preview', printedS)).session?.status).toBe('printed')
+  })
+  it('keeps the error state out of the way when leaving', () => {
+    const err = run(suggesting, { type: 'API_ERROR', message: 'upstream' })
+    const next = reducer(err, nav('complaint', stored({})))
+    expect(next.errorFrom).toBeNull()
+    expect(next.errorMessage).toBeNull()
+  })
+
+  const illegal: Array<{ label: string; state: AppState; event: StateEvent }> = [
+    { label: 'landing → setup without a language', state: landing, event: nav('setup') },
+    { label: 'landing → dashboard (setup not done)', state: landing, event: nav('dashboard') },
+    { label: 'setup → dashboard (setup not done)', state: setup, event: nav('dashboard') },
+    { label: 'language → detail', state: language, event: nav('complaint', stored({})) },
+    { label: 'landing → landing', state: landing, event: nav('landing') },
+    { label: 'dashboard → landing (configured)', state: dashboard, event: nav('landing') },
+    { label: 'dashboard → language (configured)', state: dashboard, event: nav('language') },
+    { label: 'complaint → setup (configured)', state: complaint, event: nav('setup') },
+    { label: 'dashboard → dashboard', state: dashboard, event: nav('dashboard') },
+    { label: 'detail without a session', state: dashboard, event: nav('complaint') },
+    { label: 'detail with an empty id', state: dashboard, event: nav('complaint', stored({ id: '' })) },
+    { label: 'checklist without a route', state: dashboard, event: nav('checklist', stored({})) },
+    { label: 'checklist with an unknown route', state: dashboard, event: nav('checklist', stored({ routeId: 'made_up_route' })) },
+    { label: 'form without a form', state: dashboard, event: nav('filling', withRoute) },
+    { label: 'preview without a form', state: dashboard, event: nav('preview', withRoute) },
+    { label: 'next steps with neither route nor form', state: dashboard, event: nav('nextSteps', stored({})) },
+    { label: 'next steps of a filed complaint', state: dashboard, event: nav('nextSteps', filed) },
+    { label: 'chat of a filed complaint', state: dashboard, event: nav('listening', filed) },
+    { label: 'same screen, same complaint', state: complaint, event: nav('complaint', complaint.session!) },
+  ]
+  for (const { label, state, event } of illegal) {
+    it(`no-op: ${label}`, () => {
+      expect(reducer(state, event)).toBe(state)
+    })
+  }
+})

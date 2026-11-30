@@ -35,7 +35,7 @@ export function ComplaintRow({ session: s, now, index, stagger, onOpen, onDelete
 
   return (
     <li
-      className="animate-msg-in flex flex-wrap items-center gap-x-4 gap-y-3 py-4"
+      className="animate-msg-in row-lift flex flex-wrap items-center gap-x-4 gap-y-3 py-4"
       style={stagger ? { animationDelay: `${Math.min(index, 8) * 60}ms` } : undefined}
     >
       <div className="min-w-0 flex-1 basis-56 space-y-1">

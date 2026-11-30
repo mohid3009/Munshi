@@ -3,10 +3,11 @@
 import Link from 'next/link'
 import { ArrowRight } from '@phosphor-icons/react'
 import { useApp } from '@/lib/app/AppContext'
+import { StartLink } from './StartLink'
 import { Logo } from '../shell/Logo'
 
 export function LandingFooter() {
-  const { t, dispatch } = useApp()
+  const { t } = useApp()
   const links = [
     { href: '#how', label: t('landing.nav.how') },
     { href: '#coverage', label: t('landing.nav.coverage') },
@@ -25,10 +26,10 @@ export function LandingFooter() {
           <p className="body-7 text-on-navbar-muted">{t('landing.cta.text')}</p>
         </div>
         <div className="lg:col-span-4 lg:justify-self-end">
-          <button type="button" onClick={() => dispatch({ type: 'START' })} className="lp-btn-sand button-lg group focus-ring max-sm:w-full">
+          <StartLink className="lp-btn-sand button-lg group focus-ring max-sm:w-full">
             {t('landing.hero.ctaLong')}
             <ArrowRight size={20} weight="regular" aria-hidden="true" className="lp-arrow rtl:rotate-180" />
-          </button>
+          </StartLink>
         </div>
       </section>
       <footer className="border-t border-navbar-border">
@@ -42,12 +43,12 @@ export function LandingFooter() {
           </div>
           <nav aria-label={t('app.name')} className="flex flex-col md:col-span-3">
             {links.map((l) => (
-              <a key={l.href} href={l.href} className="focus-ring inline-flex min-h-12 items-center rounded-lg body-1 text-on-navbar-muted transition-colors duration-300 ease-munshi hover:text-on-navbar">
+              <a key={l.href} href={l.href} className="focus-ring inline-flex min-h-12 items-center rounded-lg body-1 text-on-navbar-muted transition-colors duration-300 ease-munshi hover:text-tertiary">
                 {l.label}
               </a>
             ))}
             {legal.map((l) => (
-              <Link key={l.href} href={l.href} className="focus-ring inline-flex min-h-12 items-center rounded-lg body-1 text-on-navbar-muted transition-colors duration-300 ease-munshi hover:text-on-navbar">
+              <Link key={l.href} href={l.href} className="focus-ring inline-flex min-h-12 items-center rounded-lg body-1 text-on-navbar-muted transition-colors duration-300 ease-munshi hover:text-tertiary">
                 {l.label}
               </Link>
             ))}

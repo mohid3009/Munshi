@@ -18,6 +18,7 @@ Status key used in every requirement table: **Built** (in the code and covered b
 | "Pick a form" became "pick a complaint route" (office, channels, documents, steps, escalation) | Most TN complaints are filed on portals or helplines, not on a paper form |
 | Most routes now end in an editable complaint letter (`fallback_letter`) instead of a form replica | Few TN routes publish a fillable form; we do not invent field lists |
 | Voice-first flow removed; the assistant is a text chat beside the live form | Decided with the user; voice code is kept but dormant (section 18) |
+| Voice input returns for the composer only (ADR-017): microphone button, Wispr Flow API or browser speech, transcript goes into the box for review | Asked for by the user. Still no spoken replies and no auto-send |
 | Spoken read-back, debounce auto-send and voice commands removed from requirements | They belonged to the voice flow |
 | Urdu removed from the UI; Tamil added. UI is English, Hindi, Tamil | Decided with the user; RTL no longer needed in the UI |
 | Urdu kept in the number normaliser and command parser | Spoken Hindi and Urdu share vocabulary, so the verification core still accepts it |
@@ -130,6 +131,7 @@ Priority: **P0** must work in the demo, **P1** should work, **P2** later.
 | ID | Requirement | Pri | Status |
 |---|---|---|---|
 | FR-15 | Text composer; input capped at 4,000 characters server-side | P0 | Built |
+| FR-15a | Voice input in the composer: transcript appended for review, never auto-sent; engine Wispr Flow API when a key is set, else browser speech, else hidden; first-use consent for Flow; listening animation; calm errors with typing as fallback | P1 | Partial. Built and tested with fakes; the Flow API path is untested against the real service (no key), and Tamil support in Wispr is not documented |
 | FR-16 | `/api/suggest` returns up to 3 routes `{routeId, reason ≤ 160 chars, confidence 0..1}`, best first, plus `source: llm | keywords | demo` | P0 | Built |
 | FR-17 | Every returned `routeId` exists in the catalogue; unknown and duplicate ids are dropped; confidence clamped; the client filters again | P0 | Built |
 | FR-18 | If top confidence < 0.6, or the model reports fewer than 2 facts, return no routes and ask for more detail | P0 | Built |
@@ -250,6 +252,8 @@ SET_LANG, SET_MODE, OFFLINE, ONLINE are legal everywhere. Illegal events return 
 ```
 Legacy events kept for older paths: `ACCEPT_FORM` (choosingForm → filling), `NEW_SESSION` (printed → listening), `OPEN_SESSION`, `RESET_SESSION`. Full detail: [docs/COMPLAINT-MODEL.md](docs/COMPLAINT-MODEL.md) and `lib/state/reducer.ts`.
 
+**Routes** (ADR-018). Each screen has a URL; Back, Forward, refresh and shared links work. `/` landing, `/language`, `/setup`, `/dashboard`, `/complaints/new` (the chat), `/complaints/[id]` (tracking), `/complaints/[id]/checklist`, `/complaints/[id]/form`, `/complaints/[id]/preview`, `/complaints/[id]/next-steps`. Ids are local: a link opens only on the device that stored the complaint; elsewhere it goes to My complaints. A first-time visitor on any app URL is taken through language and setup first. Back from My complaints after setup does not return into setup.
+
 ### 9.4 Command parser (local, runs before any AI call)
 Input is normalised and checked in Roman, Devanagari, Urdu and Tamil script. Whole-input matches act without an AI call: yes, no, print, change form, undo. "new" and "stop" are recognised but have no action in the chat. "No" followed by more words is sent to `/api/fill` as a correction. Quick-reply chips ("That's right", "Undo", "Preview", "Try the sample") call the same handlers.
 
@@ -300,7 +304,7 @@ Rules enforced by schema and tests: https URLs only; a non-office channel needs 
 Unchanged from version 1.0 (id, bilingual name, `useWhen`, `submitTo`, sections of typed fields, documents) plus a `source` block `{url, retrievedOn, version, verified}`. Labels are Hindi and English only.
 
 ### 10.3 IndexedDB (database `munshi`)
-- `settings`: `uiLang, formLang, mode, citizenProfile, writer, textSize, retentionDays` (and a stored `voiceOn` flag no screen reads).
+- `settings`: `uiLang, formLang, mode, citizenProfile, writer, textSize, retentionDays, voiceConsent` (and a stored `voiceOn` flag no screen reads).
 - `sessions`: one record per complaint: `id, createdAt, formId, values, story, status (filling | printed), routeId?, title?, referenceNo?, filedAt?, trackStatus?, timeline?, checklist?, followUpAt?, onBehalfOf?`. Records saved before the tracking fields still load.
 
 ## 11. UX and visual design
@@ -375,7 +379,7 @@ Forms retained in `/forms`: `jansunwai_complaint`, `ration_card_correction`, `el
 ### 14.3 Likely judge questions
 | Question | Answer |
 |---|---|
-| The challenge is about voice. Where is it? | Users can dictate into the text box with any dictation tool, including Wispr Flow. We removed in-app voice from the form flow so every value can be read and checked on screen. The voice modules are in the repo but switched off |
+| The challenge is about voice. Where is it? | The microphone in the message box turns speech into text with the Wispr Flow API (or the browser's speech engine without a key). The text lands in the box for the user to check; nothing is sent or filled by voice, and Munshi does not speak back. Any dictation tool that types into the box also works |
 | What if it fills something wrong? | Every value must trace to words in the text; unsure values say "check this"; the user confirms or edits |
 | Are these the real channels? | Taken from official pages with the URL and date shown; marked "not yet verified" until a person checks each one |
 | How does it scale? | Routes are data; a new state is a folder of JSON files plus a human review |
@@ -419,6 +423,6 @@ Forms retained in `/forms`: `jansunwai_complaint`, `ration_card_correction`, `el
 11. Finale rules and slot length.
 
 ## 18. Dormant modules and possible future
-**Dormant (in the repo, not used by any screen):** `lib/voice/*` (Web Speech adapter, Flow app typing, Flow Voice API recorder, WAV encoder, dictionary words), `lib/hooks/useVoiceInput.ts`, `lib/hooks/useSpeech.ts` (speech synthesis read-back), `/api/stt` (key-gated proxy to the Flow Voice API), the Flow setup strings, and the retired components `MunshiLine`, `StoryBox`, `ReplyHistory`, `SuggestionList`, `BottomBar`, `Today`. `/api/health` still reports `wisprApi`. They are kept so voice can return as an option without rework; they are not features.
+**In use since ADR-017:** `lib/voice/*` (Web Speech adapter, Flow Voice API recorder with level meter, WAV encoder, dictionary words, `voiceLogic.ts`), `lib/hooks/useVoiceInput.ts`, `useVoiceComposer.ts`, and `/api/stt`. **Dormant (in the repo, not used by any screen):** the Flow app typing helpers, `lib/hooks/useSpeech.ts` (speech synthesis read-back), the Flow setup strings, and the retired components `MunshiLine`, `StoryBox`, `ReplyHistory`, `SuggestionList`, `BottomBar`, `Today`. `/api/health` reports `wisprApi`, which chooses the voice engine. Dormant items are kept for later and are not features.
 
-**Possible later:** voice input as an optional layer over the text chat; more states; a verified catalogue for every TN district; portal entry sheets; Tamil letters; OCR of documents; reminders the user opts into.
+**Possible later:** spoken replies; more states; a verified catalogue for every TN district; portal entry sheets; Tamil letters; OCR of documents; reminders the user opts into.

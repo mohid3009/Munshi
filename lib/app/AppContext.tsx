@@ -13,6 +13,7 @@
  *   t               (key: StringKey, params?) => string in the current UI language
  *   lang            current UI Locales ('en' until one is chosen)
  *   hydrated        true once stored settings were read (avoid flashing the picker)
+ *   getState        () => AppState including events still queued behind a view transition
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { runTransition, transitionDirection } from './transition'
@@ -31,6 +32,7 @@ export interface AppContextValue {
   t: (key: StringKey, params?: Record<string, string | number>) => string
   lang: Locales
   hydrated: boolean
+  getState: () => AppState
 }
 
 const AppContext = createContext<AppContextValue | null>(null)
@@ -87,6 +89,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     },
     [updateSettings],
   )
+
+  const getState = useCallback(() => latest.current, [])
 
   // Restore a returning user once.
   useEffect(() => {
@@ -146,9 +150,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       health,
       lang,
       hydrated,
+      getState,
       t: (key, params) => translate(strings, key, params),
     }
-  }, [state, dispatch, settings, updateSettings, health, lang, hydrated])
+  }, [state, dispatch, settings, updateSettings, health, lang, hydrated, getState])
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }

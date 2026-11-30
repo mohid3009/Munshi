@@ -16,7 +16,7 @@ const TONES: Record<BannerTone, ToneStyle> = {
   info: {
     icon: Info,
     surface: 'border-sand-300 bg-sand-100',
-    iconTone: 'text-charcoal-600',
+    iconTone: 'text-tertiary',
   },
   success: {
     icon: CheckCircle,

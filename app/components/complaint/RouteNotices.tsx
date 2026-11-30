@@ -13,7 +13,7 @@ export function ExternalLink({ href, children, className }: { href: string; chil
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`focus-ring inline-flex min-h-12 items-center gap-1.5 rounded-lg font-semibold text-brand underline underline-offset-4 ${className ?? ''}`}
+      className={`focus-ring inline-flex min-h-12 items-center gap-1.5 rounded-lg font-semibold text-tertiary underline underline-offset-4 hover:text-tertiary-strong ${className ?? ''}`}
     >
       {children}
       <ArrowSquareOut size={16} weight="regular" aria-hidden="true" className="shrink-0" />

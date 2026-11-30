@@ -6,6 +6,7 @@ import '../landing/type.css'
 import Link from 'next/link'
 import { ArrowLeft } from '@phosphor-icons/react'
 import { useApp } from '@/lib/app/AppContext'
+import { AppBackdrop } from '../shell/AppBackdrop'
 import type { StringKey } from '@/lib/i18n'
 
 type Pair = readonly [heading: StringKey, text: StringKey]
@@ -18,6 +19,7 @@ const PAGES: Record<'privacy' | 'terms', { title: StringKey; sections: readonly 
       ['legal.privacy.h2', 'legal.privacy.p2'],
       ['legal.privacy.h3', 'legal.privacy.p3'],
       ['legal.privacy.h4', 'legal.privacy.p4'],
+      ['legal.privacy.h5', 'legal.privacy.p5'],
     ],
   },
   terms: {
@@ -39,7 +41,9 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
       <a href="#main-content" className="skip-link">
         {t('app.skipToContent')}
       </a>
-      <main id="main-content" className="container-page flex flex-1 flex-col gap-8 py-12 md:py-16">
+      <AppBackdrop variant="read" />
+      <main id="main-content" className="container-page flex flex-1 flex-col py-10 md:py-16">
+       <div className="panel mx-auto flex w-full max-w-3xl flex-col gap-8">
         <Link
           href="/"
           className="focus-ring body-1 -ms-3 inline-flex min-h-12 w-fit items-center gap-2 rounded-lg px-3 transition-colors duration-300 ease-munshi hover:bg-sand-200"
@@ -56,6 +60,7 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
             </section>
           ))}
         </div>
+       </div>
       </main>
     </>
   )

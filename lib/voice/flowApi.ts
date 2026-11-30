@@ -3,6 +3,7 @@
 // server). Off unless /api/health reports wisprApi: true.
 import { bufferToBase64, encodeWav, FLOW_SAMPLE_RATE } from './wav'
 import type { VoiceError } from './types'
+import { mapMediaError, normaliseLevel } from './voiceLogic'
 
 export interface FlowApiTranscription {
   text: string
@@ -59,10 +60,16 @@ export class FlowApiRecorder {
   private context: AudioContext | null = null
   private processor: ScriptProcessorNode | null = null
   private source: MediaStreamAudioSourceNode | null = null
+  private analyser: AnalyserNode | null = null
+  private levelBuffer: Float32Array<ArrayBuffer> | null = null
   private chunks: Float32Array[] = []
 
   async start(): Promise<void> {
-    this.stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    } catch (error) {
+      throw mapMediaError(error)
+    }
     const Context = window.AudioContext
     this.context = new Context({ sampleRate: FLOW_SAMPLE_RATE })
     this.chunks = []
@@ -74,15 +81,29 @@ export class FlowApiRecorder {
     // The processor only fires while connected to the graph.
     const silent = this.context.createGain()
     silent.gain.value = 0
+    this.analyser = this.context.createAnalyser()
+    this.analyser.fftSize = 1024
+    this.levelBuffer = new Float32Array(this.analyser.fftSize)
+    this.source.connect(this.analyser)
     this.source.connect(this.processor)
     this.processor.connect(silent)
     silent.connect(this.context.destination)
+  }
+
+  /** Current input level, 0..1 (RMS of the latest samples, lifted for display). 0 when not recording. */
+  getLevel(): number {
+    if (!this.analyser || !this.levelBuffer) return 0
+    this.analyser.getFloatTimeDomainData(this.levelBuffer)
+    let sum = 0
+    for (const sample of this.levelBuffer) sum += sample * sample
+    return normaliseLevel(Math.sqrt(sum / this.levelBuffer.length))
   }
 
   /** Stop and return the recording as base64 16 kHz WAV. */
   async stop(): Promise<string> {
     this.processor?.disconnect()
     this.source?.disconnect()
+    this.analyser = null
     await this.context?.close()
     this.stream?.getTracks().forEach((track) => track.stop())
     this.processor = null

@@ -9,6 +9,7 @@
 // follow-up SET_PROFILE / SET_MODE land on the dashboard. ACCEPT_FORM
 // (choosingForm → filling) still works for direct form picks.
 // error sits beside the networked states and RETRY returns to the previous state.
+// NAVIGATE is the URL's way in (ADR-018): legal only where canShow() says so.
 // Pure TypeScript: no React, no Node APIs, no randomness — ids and timestamps
 // arrive in event payloads.
 import { mergeValue, type FieldValue } from '../checks/merge'
@@ -44,6 +45,19 @@ export type ScreenState =
   | 'error'
 
 export type SessionStatus = 'filling' | 'printed'
+
+/** Screens a URL can ask for (NAVIGATE); transient screens are reached only by their own events. */
+export type NavTarget =
+  | 'landing'
+  | 'language'
+  | 'setup'
+  | 'dashboard'
+  | 'listening'
+  | 'complaint'
+  | 'checklist'
+  | 'filling'
+  | 'preview'
+  | 'nextSteps'
 
 /**
  * A session record as stored in IndexedDB (PRD 10.2). A complaint is a session
@@ -145,6 +159,8 @@ export type StateEvent =
   | { type: 'OFFLINE' }
   | { type: 'ONLINE' }
   | { type: 'API_ERROR'; message?: string }
+  /** URL routes (back/forward, refresh, deep link): move to a screen the session supports. */
+  | { type: 'NAVIGATE'; target: NavTarget; session?: SessionRecord }
 
 export function initialState(): AppState {
   return {
@@ -172,6 +188,9 @@ const IN_APP: ReadonlySet<ScreenState> = new Set([
   'listening', 'suggesting', 'choosingForm', 'checklist', 'filling', 'describing',
   'preview', 'printed', 'nextSteps', 'complaint', 'error',
 ])
+
+/** Before setup is finished: NAVIGATE moves only among these. */
+const PRE_APP: ReadonlySet<ScreenState> = new Set(['landing', 'language', 'setup'])
 
 /** FORM_DONE (on to next steps) is legal from these. */
 const FORM_SCREENS: ReadonlySet<ScreenState> = new Set(['filling', 'describing', 'preview', 'printed'])
@@ -237,6 +256,8 @@ export function reducer(state: AppState, event: StateEvent): AppState {
       screen: session.status === 'printed' ? 'preview' : session.formId ? 'filling' : 'listening',
     }
   }
+
+  if (event.type === 'NAVIGATE') return navigate(state, event.target, event.session)
 
   if (event.type === 'OPEN_COMPLAINT') {
     if (state.screen !== 'dashboard' && state.screen !== 'complaint') return state
@@ -477,4 +498,57 @@ export function reducer(state: AppState, event: StateEvent): AppState {
 function formDone(state: AppState, event: StateEvent): AppState {
   if (event.type !== 'FORM_DONE' || !FORM_SCREENS.has(state.screen) || !state.session) return state
   return { ...state, screen: 'nextSteps' }
+}
+
+/** Filed (or later) complaints are tracked; their chat and next steps are behind them. */
+function tracked(session: SessionRecord): boolean {
+  return !!session.trackStatus && session.trackStatus !== 'draft'
+}
+
+/** Whether a stored complaint has what a screen needs (nothing is filled in to make it fit). */
+export function canShow(target: NavTarget, session: SessionRecord): boolean {
+  switch (target) {
+    case 'complaint':
+      return true
+    case 'listening':
+      return !tracked(session)
+    case 'checklist':
+      return !!session.routeId && !!getRoute(session.routeId)
+    case 'filling':
+    case 'preview':
+      return !!session.formId
+    case 'nextSteps':
+      return (!!session.routeId || !!session.formId) && !tracked(session)
+    default:
+      return false
+  }
+}
+
+/**
+ * NAVIGATE: the URL asks for a screen. Before setup is done only landing, language and
+ * setup (with a language chosen) are reachable; after it, the dashboard always is and a
+ * complaint screen only with a stored session (non-empty id) that supports it. The
+ * session loads as-is, like OPEN_SESSION; only /form of a printed session marks it
+ * filling again, exactly as BACK_TO_FILLING does. Anything else is a no-op.
+ */
+function navigate(state: AppState, target: NavTarget, session?: SessionRecord): AppState {
+  if (PRE_APP.has(state.screen)) {
+    if (state.screen === target) return state
+    if (target === 'landing' || target === 'language') return { ...state, screen: target }
+    if (target === 'setup' && state.uiLang) return { ...state, screen: 'setup' }
+    return state
+  }
+  if (state.screen !== 'dashboard' && !IN_APP.has(state.screen)) return state
+  if (target === 'dashboard') return reducer(state, { type: 'BACK_TO_DASHBOARD' })
+  if (!session || !session.id || !canShow(target, session)) return state
+  const same = state.session?.id === session.id
+  if (same && state.screen === target) return state
+  const next: SessionRecord = target === 'filling' && session.status === 'printed' ? { ...session, status: 'filling' } : session
+  return {
+    ...state,
+    // The same complaint keeps its in-memory description and suggestions (like BACK_TO_FILLING).
+    ...(same ? { errorFrom: null, errorMessage: null } : CLEARED),
+    session: next,
+    screen: target,
+  }
 }

@@ -68,7 +68,7 @@ export function Dashboard() {
 
   return (
     <main id="main-content" data-screen="dashboard" className="container-page flex-1 py-8 md:py-12">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
+      <div className="panel mx-auto flex w-full max-w-5xl flex-col gap-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div ref={headingRef} className="min-w-0 flex-1 basis-64 space-y-3">
             <DashboardTitle title={t('dashboard.title')} />
@@ -109,17 +109,18 @@ export function Dashboard() {
         ) : null}
 
         {list !== null && total > 0 ? (
-          <>
-            <fieldset className="min-w-0">
+          <div className="grid gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
+            <fieldset className="min-w-0 lg:sticky lg:top-4 lg:self-start">
               <legend className="sr-only">{t('dashboard.summary')}</legend>
-              <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-sand-300 bg-sand-100 sm:grid-cols-5">
-                <SummaryButton label={t('dashboard.statusAll')} n={total} active={bucket === 'all'} onClick={() => setBucket('all')} className="col-span-2 sm:col-span-1" />
+              <div className="grid grid-cols-2 border-y border-sand-300 sm:grid-cols-5 lg:grid-cols-1">
+                <SummaryButton label={t('dashboard.statusAll')} n={total} active={bucket === 'all'} onClick={() => setBucket('all')} className="col-span-2 sm:col-span-1 lg:col-span-1" />
                 {BUCKETS.map((b) => (
                   <SummaryButton key={b} label={t(BUCKET_KEY[b])} n={counts[b]} active={bucket === b} onClick={() => setBucket(b)} />
                 ))}
               </div>
             </fieldset>
 
+            <div className="flex min-w-0 flex-col gap-8">
             <div className="flex flex-wrap items-end gap-4">
               <Input
                 className="min-w-0 flex-1 basis-56"
@@ -170,7 +171,8 @@ export function Dashboard() {
                 ))}
               </ul>
             )}
-          </>
+            </div>
+          </div>
         ) : null}
 
         <p className="text-label text-charcoal-600">{t('dashboard.savedNote')}</p>
@@ -209,8 +211,8 @@ function SummaryButton({ label, n, active, onClick, className }: { label: string
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'focus-ring flex min-h-[48px] flex-col items-start justify-center gap-0.5 border-sand-300 px-4 py-3 text-start transition-colors duration-200 ease-munshi hover:bg-sand-200 max-sm:border-b sm:border-s sm:first:border-s-0',
-        active ? 'bg-brand text-on-brand hover:bg-brand-hover' : 'text-charcoal-900',
+        'focus-ring flex min-h-[48px] flex-col items-start justify-center gap-0.5 border-sand-300 px-4 py-3 text-start transition-colors duration-200 ease-munshi hover:bg-sand-200 max-sm:border-b sm:border-s sm:first:border-s-0 lg:flex-row-reverse lg:items-center lg:justify-between lg:border-s-0 lg:border-b lg:last:border-b-0',
+        active ? 'bg-tertiary-soft text-tertiary-strong hover:bg-tertiary-soft' : 'text-charcoal-900',
         className,
       )}
     >

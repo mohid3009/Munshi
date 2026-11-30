@@ -1,7 +1,10 @@
 // POST /api/stt — key-gated proxy to the Wispr Flow Voice API (ADR-001).
 // The key lives only in the server env. Bodies and audio are never logged.
+import { clientIp, rateLimit } from '../../../lib/http/rateLimit'
+
 const FLOW_ENDPOINT = 'https://platform-api.wisprflow.ai/api/v1/dash/api'
-const TIMEOUT_MS = 8000
+// A 60 s clip can take longer than the 8 s used for text calls; the browser gives up at 20 s.
+const TIMEOUT_MS = 15000
 // base64 inflates by 4/3; the Flow limit is 25 MB of WAV.
 const MAX_AUDIO_BASE64 = 26 * 1024 * 1024
 
@@ -13,10 +16,10 @@ interface SttBody {
   afterText?: unknown
 }
 
-function stringList(value: unknown, fallback: string[]): string[] {
+function stringList(value: unknown, fallback: string[], max = 10): string[] {
   if (!Array.isArray(value)) return fallback
   const list = value.filter((item): item is string => typeof item === 'string' && item !== '')
-  return list.length > 0 ? list.slice(0, 10) : fallback
+  return list.length > 0 ? list.slice(0, max) : fallback
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -38,6 +41,10 @@ export async function POST(request: Request): Promise<Response> {
   if (body.audio.length > MAX_AUDIO_BASE64) {
     return Response.json({ error: 'too_large' }, { status: 413 })
   }
+  const limit = rateLimit(clientIp(request))
+  if (!limit.ok) {
+    return Response.json({ error: 'rate_limited', retryAfter: limit.retryAfter }, { status: 429 })
+  }
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
@@ -53,7 +60,7 @@ export async function POST(request: Request): Promise<Response> {
         language: stringList(body.language, ['hi', 'en']),
         context: {
           app: { type: 'other' },
-          dictionary_context: stringList(body.dictionaryContext, []),
+          dictionary_context: stringList(body.dictionaryContext, [], 100), // Flow's own list cap is not documented; 100 matches buildDictionaryWords
           textbox_contents: {
             before_text: typeof body.beforeText === 'string' ? body.beforeText : '',
             selected_text: '',

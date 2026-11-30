@@ -1,7 +1,7 @@
 /* Screen transitions (View Transitions API). Transform and opacity only; tokens from globals.css. */
 
 /* The header keeps still; everything else is the root snapshot that animates. */
-header.navbar {
+header.app-nav {
   view-transition-name: site-header;
 }
 
@@ -17,6 +17,9 @@ html[dir='rtl'] {
 html[data-vt] .animate-screen-in {
   animation: none;
 }
+
+/* The app backdrop is deliberately NOT a named transition layer: a named layer paints above
+   the root snapshot and would flash over the new screen. It rides in the root snapshot. */
 
 ::view-transition-group(site-header) {
   animation-duration: 0s;

@@ -67,12 +67,12 @@ export function LanguagePicker() {
           <FormSketch />
         </section>
 
-        <section className="flex flex-col gap-6">
+        <section className="panel flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h1 className="text-h1 font-semibold">{t('langPicker.title')}</h1>
             <p className="text-body text-charcoal-600">{t('langPicker.subtitle')}</p>
           </div>
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col divide-y divide-sand-300 border-y border-sand-300">
             {UI_LANGS.map((l, i) => (
               <li key={l.code} className="animate-msg-in" style={{ animationDelay: `${360 + i * 100}ms` }}>
                 <button
@@ -80,10 +80,10 @@ export function LanguagePicker() {
                   lang={l.code}
                   dir={l.dir}
                   onClick={() => dispatch({ type: 'SET_LANG', uiLang: l.code })}
-                  className="group focus-ring flex min-h-20 w-full items-center justify-between gap-4 rounded-2xl border border-stone-500 bg-sand-100 px-6 py-4 text-start text-h2 font-semibold transition-[transform,background-color,border-color] duration-200 ease-munshi hover:border-brand hover:bg-sand-200 active:scale-[0.98]"
+                  className="group focus-ring flex min-h-20 w-full items-center justify-between gap-4 px-2 py-4 text-start text-h2 font-semibold transition-[transform,background-color] duration-200 ease-munshi hover:bg-sand-200 active:scale-[0.99]"
                 >
                   {l.native}
-                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg border border-sand-300 bg-paper text-brand transition-transform duration-300 ease-munshi group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg border border-stone-500 bg-paper text-brand transition-transform duration-300 ease-munshi group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
                     <CaretRight size={24} weight="regular" aria-hidden="true" className="rtl:rotate-180" />
                   </span>
                 </button>
