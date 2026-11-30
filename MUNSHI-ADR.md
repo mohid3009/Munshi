@@ -140,7 +140,7 @@ docs/                   COMPLAINT-MODEL.md
 
 **Decision.**
 - `Dockerfile`: multi-stage on `node:22-alpine`, Next.js `output: "standalone"`, non-root user, port 3000. The route catalogue is bundled at build; `/forms` is also copied into the image.
-- `compose.yaml`: service `web` with `env_file: .env` marked `required: false` (needs Docker Compose 2.24 or later), a `wget` healthcheck on `http://127.0.0.1:3000/api/health`, `restart: unless-stopped`; optional `ollama` service under the `local-llm` profile with a named volume.
+- `docker-compose.yml`: service `web` (build arg `NEXT_PUBLIC_SITE_URL`, baked in at build time) with `env_file: .env` marked `required: false` (needs Docker Compose 2.24 or later), a `wget` healthcheck on `http://127.0.0.1:3000/api/health`, `restart: unless-stopped`; optional `ollama` service under the `local-llm` profile with a named volume.
 - `.env.example` lists `LLM_PROVIDER`, `LLM_MODEL`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `GROQ_MODEL`, `OLLAMA_MODEL`, `OLLAMA_URL`, `WISPR_API_KEY` (dormant) and `DEFAULT_UI_LANG`. Two corrections are pending in that file: `DEFAULT_UI_LANG` is not read by the code, and its comment still lists `ur`.
 
 **Not built.** The optional `caddy` HTTPS profile from the first version. It was needed for the microphone over the LAN; with no voice (ADR-010) it is not needed.

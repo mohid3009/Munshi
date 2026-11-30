@@ -45,7 +45,7 @@ const DESCRIPTION =
 // metadataBase turns the relative canonical and og:image URLs into absolute ones. Set
 // NEXT_PUBLIC_SITE_URL where the site is hosted; the default is the local dev address.
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: { default: TITLE, template: '%s | Munshi' },
   description: DESCRIPTION,
   alternates: { canonical: '/' },
