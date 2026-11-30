@@ -606,7 +606,8 @@ export function useWorkspace() {
     busy: isBusy || state.screen === 'error',
     hasPending: pending.length > 0,
     canUndo: undoDepth > 0,
-    firstTurn: !messages.some((m) => m.who === 'writer') && !keyMissing,
+    // Also with no AI key: the sample chip is the keyless entry point (AGENTS rule 2).
+    firstTurn: !messages.some((m) => m.who === 'writer'),
   })
 
   return {

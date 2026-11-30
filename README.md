@@ -181,8 +181,8 @@ Copy `.env.example` to `.env` and edit. Variables the code reads (`grep process.
 
 Notes:
 
-- `.env.example` also lists `DEFAULT_UI_LANG`, but nothing in `app/` or `lib/` reads it. It has no effect.
-- `.env.example` contains placeholders such as `your-gemini-key-here`. The health check only tests that the variable is non-empty, so leave the key lines out or empty until you have a real key.
+- No `.env` is needed: the app starts and shows its main screen with no keys. A feature that needs a key shows a "key not set" message (the chat banner, and `key_not_set` from the API).
+- `.env.example` holds placeholders such as `your-gemini-key-here`. Copying it to `.env` unedited is safe: a placeholder value (`your-…`, `<…>`, `changeme`) counts as "not set". The Ollama URL is commented out for the same reason; uncomment it only when an Ollama server is running.
 - Free keys: Gemini at https://aistudio.google.com/apikey, Groq at https://console.groq.com/keys (both pages responded when checked). Ollama: https://ollama.com/download. Confirm current free-tier limits and model ids yourself; this is an open action in the ADR.
 - Keys are read on the server only and are never sent to the browser or committed.
 - The microphone needs HTTPS. `localhost` is exempt.

@@ -2,12 +2,12 @@
 // REST only: POST /openai/v1/chat/completions.
 import { LlmError, type CompleteJsonParams, type LlmProvider } from './types'
 import { parseJsonContent, postJson, readJson, retryInvalidJson } from './http'
+import { envKey } from '../../env'
 
 const URL = 'https://api.groq.com/openai/v1/chat/completions'
 
 function apiKey(): string | undefined {
-  const key = process.env.GROQ_API_KEY?.trim()
-  return key === '' ? undefined : key
+  return envKey('GROQ_API_KEY')
 }
 
 function model(): string {

@@ -4,6 +4,7 @@ import { geminiProvider } from './gemini'
 import { groqProvider } from './groq'
 import { ollamaProvider } from './ollama'
 import { LlmError, type CompleteJsonParams, type LlmProvider } from './types'
+import { envKey } from '../../env'
 
 export { LlmError, TIMEOUT_MS } from './types'
 export type { CompleteJsonParams, LlmErrorCode, LlmProvider } from './types'
@@ -25,8 +26,8 @@ export function providerName(): ProviderName {
 
 /** True when the provider has the credentials it needs (ADR-005). */
 export function isProviderConfigured(name: ProviderName): boolean {
-  if (name === 'gemini') return Boolean(process.env.GEMINI_API_KEY?.trim())
-  if (name === 'groq') return Boolean(process.env.GROQ_API_KEY?.trim())
+  if (name === 'gemini') return Boolean(envKey('GEMINI_API_KEY'))
+  if (name === 'groq') return Boolean(envKey('GROQ_API_KEY'))
   return Boolean(process.env.OLLAMA_URL?.trim())
 }
 

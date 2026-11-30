@@ -1,0 +1,14 @@
+# Keep the build context small and keep secrets out of image layers.
+node_modules
+.next
+.git
+.claude
+*.tsbuildinfo
+
+# Secrets: only .env.example (placeholders) lives in the repo. Never copy a real .env into a build.
+.env
+.env.*
+
+# Local output that is not part of the app (a /brag render contains a Chrome profile).
+brag-output
+docs/screenshots

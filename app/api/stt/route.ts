@@ -2,6 +2,8 @@
 // The key lives only in the server env. Bodies and audio are never logged.
 import { clientIp, rateLimit } from '../../../lib/http/rateLimit'
 
+import { envKey } from '../../../lib/env'
+
 const FLOW_ENDPOINT = 'https://platform-api.wisprflow.ai/api/v1/dash/api'
 // A 60 s clip can take longer than the 8 s used for text calls; the browser gives up at 20 s.
 const TIMEOUT_MS = 15000
@@ -23,7 +25,7 @@ function stringList(value: unknown, fallback: string[], max = 10): string[] {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  const key = process.env.WISPR_API_KEY?.trim()
+  const key = envKey('WISPR_API_KEY')
   if (!key) {
     return Response.json({ error: 'key_not_set' }, { status: 503 })
   }

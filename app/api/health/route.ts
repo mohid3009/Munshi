@@ -5,6 +5,8 @@
  * `dynamic` so env vars are evaluated at request time, not baked in at
  * build time (the container may get its env from compose `env_file`).
  */
+
+import { envKey } from '../../../lib/env'
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
@@ -12,14 +14,14 @@ export async function GET() {
 
   const llm =
     provider === 'ollama'
-      ? Boolean(process.env.OLLAMA_URL)
+      ? Boolean(process.env.OLLAMA_URL?.trim())
       : provider === 'groq'
-        ? Boolean(process.env.GROQ_API_KEY)
-        : Boolean(process.env.GEMINI_API_KEY)
+        ? Boolean(envKey('GROQ_API_KEY'))
+        : Boolean(envKey('GEMINI_API_KEY'))
 
   return Response.json({
     llm,
     llmProvider: provider,
-    wisprApi: Boolean(process.env.WISPR_API_KEY),
+    wisprApi: Boolean(envKey('WISPR_API_KEY')),
   })
 }

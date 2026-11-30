@@ -2,12 +2,12 @@
 // REST only: POST /v1beta/models/{model}:generateContent.
 import { LlmError, type CompleteJsonParams, type LlmProvider } from './types'
 import { parseJsonContent, postJson, readJson, retryInvalidJson } from './http'
+import { envKey } from '../../env'
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models'
 
 function apiKey(): string | undefined {
-  const key = process.env.GEMINI_API_KEY?.trim()
-  return key === '' ? undefined : key
+  return envKey('GEMINI_API_KEY')
 }
 
 function model(): string {
