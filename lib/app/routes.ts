@@ -13,6 +13,7 @@ export type View =
   | 'new'
   | 'complaint'
   | 'checklist'
+  | 'questions'
   | 'form'
   | 'preview'
   | 'nextSteps'
@@ -26,8 +27,8 @@ export interface RouteTarget {
 /** Screens before the app proper: a configured user never stays on these. */
 export const PRE_APP_VIEWS: ReadonlySet<View> = new Set(['landing', 'language', 'setup'])
 
-const SUB: Record<string, View> = { checklist: 'checklist', form: 'form', preview: 'preview', 'next-steps': 'nextSteps' }
-const SUB_PATH: Partial<Record<View, string>> = { checklist: 'checklist', form: 'form', preview: 'preview', nextSteps: 'next-steps' }
+const SUB: Record<string, View> = { checklist: 'checklist', questions: 'questions', form: 'form', preview: 'preview', 'next-steps': 'nextSteps' }
+const SUB_PATH: Partial<Record<View, string>> = { checklist: 'checklist', questions: 'questions', form: 'form', preview: 'preview', nextSteps: 'next-steps' }
 
 const SCREEN_VIEW: Record<ScreenState, View> = {
   landing: 'landing',
@@ -39,6 +40,7 @@ const SCREEN_VIEW: Record<ScreenState, View> = {
   choosingForm: 'new',
   error: 'new', // replaced by errorFrom's view below
   checklist: 'checklist',
+  questions: 'questions',
   filling: 'form',
   describing: 'form',
   preview: 'preview',
@@ -56,6 +58,7 @@ export const VIEW_TARGET: Record<View, NavTarget> = {
   new: 'listening',
   complaint: 'complaint',
   checklist: 'checklist',
+  questions: 'questions',
   form: 'filling',
   preview: 'preview',
   nextSteps: 'nextSteps',

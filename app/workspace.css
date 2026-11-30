@@ -15,3 +15,34 @@
   animation: ws-reveal 400ms var(--ease-munshi) backwards;
   animation-delay: var(--d, 0ms);
 }
+
+/* Guided questions: each step slides in from the side it comes from (forward or back). */
+@keyframes q-step {
+  from {
+    opacity: 0;
+    transform: translateX(var(--q-x, 1.5rem));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.q-step {
+  animation: q-step 280ms var(--ease-munshi) backwards;
+}
+.q-step[data-dir='back'] {
+  --q-x: -1.5rem;
+}
+html[dir='rtl'] .q-step {
+  --q-x: -1.5rem;
+}
+html[dir='rtl'] .q-step[data-dir='back'] {
+  --q-x: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-step {
+    animation: fade-in 200ms ease-out backwards !important;
+  }
+}

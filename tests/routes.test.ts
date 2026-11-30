@@ -14,6 +14,7 @@ describe('screenToPath', () => {
     ['suggesting', '/complaints/new'],
     ['choosingForm', '/complaints/new'],
     ['checklist', '/complaints/s_abc_123/checklist'],
+    ['questions', '/complaints/s_abc_123/questions'],
     ['filling', '/complaints/s_abc_123/form'],
     ['describing', '/complaints/s_abc_123/form'],
     ['preview', '/complaints/s_abc_123/preview'],
@@ -51,6 +52,7 @@ describe('pathToTarget', () => {
     ['/complaints/new', { view: 'new' }],
     ['/complaints/x1', { view: 'complaint', id: 'x1' }],
     ['/complaints/x1/checklist', { view: 'checklist', id: 'x1' }],
+    ['/complaints/x1/questions', { view: 'questions', id: 'x1' }],
     ['/complaints/x1/form', { view: 'form', id: 'x1' }],
     ['/complaints/x1/preview', { view: 'preview', id: 'x1' }],
     ['/complaints/x1/next-steps', { view: 'nextSteps', id: 'x1' }],
@@ -62,6 +64,7 @@ describe('pathToTarget', () => {
     ['/complaints', null],
     ['/complaints/', null],
     ['/complaints/new/form', null],
+    ['/complaints/new/questions', null],
     ['/complaints/x1/nope', null],
     ['/complaints/x1/form/extra', null],
     ['/complaints//form', null],
@@ -86,7 +89,7 @@ describe('round trips', () => {
   const ids = ['s_m3x9k2_a1b2c3', 'a b', 'x/y', '100%', 'த', 'new-ish', '?#&=']
   it('target → path → target is the identity', () => {
     for (const id of ids) {
-      for (const view of ['complaint', 'checklist', 'form', 'preview', 'nextSteps'] as const) {
+      for (const view of ['complaint', 'checklist', 'questions', 'form', 'preview', 'nextSteps'] as const) {
         expect(pathToTarget(targetToPath({ view, id }))).toEqual({ view, id })
       }
     }
@@ -95,7 +98,7 @@ describe('round trips', () => {
     }
   })
   it('every screen path parses back to a view whose target is reachable', () => {
-    const screens: ScreenState[] = ['landing', 'language', 'setup', 'dashboard', 'listening', 'suggesting', 'choosingForm', 'checklist', 'filling', 'describing', 'preview', 'printed', 'nextSteps', 'complaint']
+    const screens: ScreenState[] = ['landing', 'language', 'setup', 'dashboard', 'listening', 'suggesting', 'choosingForm', 'checklist', 'questions', 'filling', 'describing', 'preview', 'printed', 'nextSteps', 'complaint']
     for (const screen of screens) {
       const t = pathToTarget(screenToPath(screen, s))
       expect(t, screen).not.toBeNull()

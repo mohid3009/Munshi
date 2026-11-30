@@ -12,7 +12,8 @@
     "checklist": "Checklist",
     "form": "Fill the form",
     "preview": "Print preview",
-    "nextSteps": "What to do next"
+    "nextSteps": "What to do next",
+    "questions": "A few questions"
   },
   "landing": {
     "title": "The right office for your complaint,\nwithout the runaround.",
@@ -488,7 +489,8 @@
   },
   "header": {
     "language": "Language",
-    "myComplaints": "My complaints"
+    "myComplaints": "My complaints",
+    "home": "Home"
   },
   "dashboard": {
     "title": "My complaints",
@@ -681,5 +683,33 @@
     "errRateLimited": "Too many tries in a short time. Wait a moment, then try again.",
     "errEmpty": "I did not catch anything. Try again, closer to the microphone.",
     "errUnsupported": "Voice is not available here. Typing works as always."
+  },
+  "questions": {
+    "eyebrow": "A few questions",
+    "title": "A few questions before the form",
+    "intro": "Answer what you know. You can skip a question and fill it in on the form later.",
+    "progress": "Question {n} of {total}",
+    "askText": "Type the answer.",
+    "askDigits": "Type the number, digits only.",
+    "askChoice": "Choose one.",
+    "askDate": "Pick the date.",
+    "digitCount": "{got} of {want} digits",
+    "errEmpty": "Type an answer, or choose Skip for now.",
+    "errChoose": "Choose one option, or choose Skip for now.",
+    "fromProfile": "From your profile. Check it, then press Next.",
+    "fromRoute": "From the office you chose. Check it, then press Next.",
+    "fromStory": "From your description: «{text}». Check it, then press Next.",
+    "fromStoryPlain": "From your description. Check it, then press Next.",
+    "reading": "Reading your description…",
+    "next": "Next",
+    "finish": "See the form",
+    "back": "Back",
+    "skip": "Skip for now",
+    "formEyebrow": "Your form",
+    "formIntro": "Check each line and change anything that is wrong.",
+    "backToQuestions": "Back to questions",
+    "backToChecklist": "Back to checklist",
+    "askAgain": "Answer the skipped questions",
+    "continuePreview": "Continue to preview"
   }
 }

@@ -1,8 +1,9 @@
 // The state machine of PRD 9.3, extended for the complaint assistant
 // (docs/COMPLAINT-MODEL.md), as a pure reducer.
 // landing --START--> language → setup → dashboard → listening → suggesting
-//   → choosingForm → (ACCEPT_ROUTE) checklist → filling (confirm loop)
-//   → describing → preview → printed; FORM_DONE → nextSteps → (MARK_FILED)
+//   → choosingForm → (ACCEPT_ROUTE) checklist → (CHECKLIST_CONTINUE) questions
+//   (one basic question at a time; QUESTIONS_DONE) → filling (the form-only screen)
+//   → describing → preview → printed; BACK_TO_QUESTIONS returns to the questions; FORM_DONE → nextSteps → (MARK_FILED)
 //   complaint.
 // Hydration (a returning user with a stored language) sends SET_LANG, which
 // moves landing → setup exactly as it used to move language → setup; the
@@ -10,6 +11,8 @@
 // (choosingForm → filling) still works for direct form picks.
 // error sits beside the networked states and RETRY returns to the previous state.
 // NAVIGATE is the URL's way in (ADR-018): legal only where canShow() says so.
+// GO_LANDING (the header's Home) shows the landing to a user who has finished setup;
+// from there START, Back and Forward return into the app, never through setup again.
 // Pure TypeScript: no React, no Node APIs, no randomness — ids and timestamps
 // arrive in event payloads.
 import { mergeValue, type FieldValue } from '../checks/merge'
@@ -36,6 +39,7 @@ export type ScreenState =
   | 'suggesting'
   | 'choosingForm'
   | 'checklist'
+  | 'questions'
   | 'filling'
   | 'describing'
   | 'preview'
@@ -55,6 +59,7 @@ export type NavTarget =
   | 'listening'
   | 'complaint'
   | 'checklist'
+  | 'questions'
   | 'filling'
   | 'preview'
   | 'nextSteps'
@@ -118,10 +123,14 @@ export interface AppState {
   routes: RouteSuggestion[] | null
   description: string | null
   session: SessionRecord | null
+  /** The landing was opened from inside the app (GO_LANDING): setup is done, the session kept. */
+  landingInApp: boolean
 }
 
 export type StateEvent =
   | { type: 'START' }
+  /** Home: the landing page, opened on demand by a user who has finished setup. */
+  | { type: 'GO_LANDING' }
   | { type: 'SET_LANG'; uiLang: string }
   | { type: 'SET_PROFILE'; profile: WriterProfile }
   | { type: 'SET_MODE'; mode: AppMode }
@@ -136,6 +145,10 @@ export type StateEvent =
   | { type: 'REJECT_FORM' }
   | { type: 'TOGGLE_CHECKLIST'; group: ChecklistGroup; key: string; done?: boolean }
   | { type: 'CHECKLIST_CONTINUE' }
+  /** The guided questions are finished (or skipped): on to the form-only screen. */
+  | { type: 'QUESTIONS_DONE' }
+  /** From the form, preview or printed screens back to the questions; values are kept. */
+  | { type: 'BACK_TO_QUESTIONS' }
   | { type: 'FILL_OK'; values: Record<string, FieldValue>; formId?: string }
   | { type: 'CONFIRM'; fieldKey?: string }
   | { type: 'CORRECTION'; fieldKey?: string; value?: string }
@@ -175,6 +188,7 @@ export function initialState(): AppState {
     routes: null,
     description: null,
     session: null,
+    landingInApp: false,
   }
 }
 
@@ -185,14 +199,14 @@ const REOPENABLE: ReadonlySet<ScreenState> = new Set([
 
 /** Screens after setup: BACK_TO_DASHBOARD is legal from all of them. */
 const IN_APP: ReadonlySet<ScreenState> = new Set([
-  'listening', 'suggesting', 'choosingForm', 'checklist', 'filling', 'describing',
+  'listening', 'suggesting', 'choosingForm', 'checklist', 'questions', 'filling', 'describing',
   'preview', 'printed', 'nextSteps', 'complaint', 'error',
 ])
 
 /** Before setup is finished: NAVIGATE moves only among these. */
 const PRE_APP: ReadonlySet<ScreenState> = new Set(['landing', 'language', 'setup'])
 
-/** FORM_DONE (on to next steps) is legal from these. */
+/** FORM_DONE (on to next steps) and BACK_TO_QUESTIONS are legal from these. */
 const FORM_SCREENS: ReadonlySet<ScreenState> = new Set(['filling', 'describing', 'preview', 'printed'])
 
 function newSession(id: string, createdAt: string, story: string): SessionRecord {
@@ -219,12 +233,20 @@ const CLEARED = { suggestions: null, routes: null, description: null, errorFrom:
 export function reducer(state: AppState, event: StateEvent): AppState {
   switch (event.type) {
     case 'START':
-      // The landing page's only way forward (a new user picks a language next).
-      return state.screen === 'landing' ? { ...state, screen: 'language' } : state
+      // The landing page's only way forward (a new user picks a language next; a user who
+      // came from the app goes back to the dashboard).
+      if (state.screen !== 'landing') return state
+      return state.landingInApp ? { ...state, screen: 'dashboard', landingInApp: false } : { ...state, screen: 'language' }
+    case 'GO_LANDING':
+      // Home: legal from every screen after setup. The session stays in memory and stored.
+      return state.screen === 'dashboard' || IN_APP.has(state.screen)
+        ? { ...state, screen: 'landing', landingInApp: true, errorFrom: null, errorMessage: null }
+        : state
     case 'SET_LANG':
       // From the picker, or from hydration on the landing screen (a returning
-      // user with a stored language); both continue into setup.
-      return state.screen === 'language' || state.screen === 'landing'
+      // user with a stored language); both continue into setup. On a landing opened
+      // from the app it only switches the language.
+      return state.screen === 'language' || (state.screen === 'landing' && !state.landingInApp)
         ? { ...state, uiLang: event.uiLang, screen: 'setup' }
         : { ...state, uiLang: event.uiLang }
     case 'SET_MODE':
@@ -350,10 +372,19 @@ export function reducer(state: AppState, event: StateEvent): AppState {
         const route = state.session?.routeId ? getRoute(state.session.routeId) : undefined
         if (!state.session || !route) return state
         // The route's own form, else the editable complaint letter (fallback_letter).
-        return { ...state, screen: 'filling', session: { ...state.session, formId: formForRoute(route) } }
+        // The basic questions come first; the form-only screen follows them.
+        return { ...state, screen: 'questions', session: { ...state.session, formId: formForRoute(route) } }
       }
       return state
 
+    case 'questions':
+      if (event.type === 'QUESTIONS_DONE') {
+        return state.session?.formId ? { ...state, screen: 'filling' } : state
+      }
+      // Answers use the form's own value events (FILL_OK, CORRECTION, CONFIRM): same merge
+      // rules, and a value becomes ok only by an explicit CONFIRM.
+      if (event.type !== 'FILL_OK' && event.type !== 'CONFIRM' && event.type !== 'CORRECTION') return state
+    // falls through
     case 'filling':
       if (event.type === 'FILL_OK') {
         return {
@@ -494,10 +525,19 @@ export function reducer(state: AppState, event: StateEvent): AppState {
   }
 }
 
-/** FORM_DONE from a form screen → next steps (where to go, how, escalation). */
+/**
+ * From a form screen: FORM_DONE → next steps (where to go, how, escalation);
+ * BACK_TO_QUESTIONS → the questions, keeping values and description (a printed form is
+ * no longer the printed one, as with BACK_TO_FILLING).
+ */
 function formDone(state: AppState, event: StateEvent): AppState {
-  if (event.type !== 'FORM_DONE' || !FORM_SCREENS.has(state.screen) || !state.session) return state
-  return { ...state, screen: 'nextSteps' }
+  if (!FORM_SCREENS.has(state.screen) || !state.session) return state
+  if (event.type === 'FORM_DONE') return { ...state, screen: 'nextSteps' }
+  if (event.type === 'BACK_TO_QUESTIONS' && state.session.formId) {
+    const session = state.session.status === 'printed' ? { ...state.session, status: 'filling' as const } : state.session
+    return { ...state, screen: 'questions', session }
+  }
+  return state
 }
 
 /** Filed (or later) complaints are tracked; their chat and next steps are behind them. */
@@ -514,6 +554,8 @@ export function canShow(target: NavTarget, session: SessionRecord): boolean {
       return !tracked(session)
     case 'checklist':
       return !!session.routeId && !!getRoute(session.routeId)
+    case 'questions':
+      return !tracked(session) && (!!session.formId || (!!session.routeId && !!getRoute(session.routeId)))
     case 'filling':
     case 'preview':
       return !!session.formId
@@ -528,10 +570,18 @@ export function canShow(target: NavTarget, session: SessionRecord): boolean {
  * NAVIGATE: the URL asks for a screen. Before setup is done only landing, language and
  * setup (with a language chosen) are reachable; after it, the dashboard always is and a
  * complaint screen only with a stored session (non-empty id) that supports it. The
- * session loads as-is, like OPEN_SESSION; only /form of a printed session marks it
- * filling again, exactly as BACK_TO_FILLING does. Anything else is a no-op.
+ * session loads as-is, like OPEN_SESSION; only /form or /questions of a printed session
+ * marks it filling again, exactly as BACK_TO_FILLING does, and /questions of a session with
+ * a route but no form yet takes the route's form, as CHECKLIST_CONTINUE does. Anything else is a no-op.
  */
 function navigate(state: AppState, target: NavTarget, session?: SessionRecord): AppState {
+  if (state.screen === 'landing' && state.landingInApp) {
+    // Back/Forward from a landing opened in the app: into the app, as if from the dashboard.
+    if (target === 'dashboard') return { ...state, screen: 'dashboard', landingInApp: false }
+    if (target === 'landing' || target === 'language' || target === 'setup') return state
+    const next = navigate({ ...state, screen: 'dashboard' }, target, session)
+    return next.screen === 'dashboard' ? state : { ...next, landingInApp: false }
+  }
   if (PRE_APP.has(state.screen)) {
     if (state.screen === target) return state
     if (target === 'landing' || target === 'language') return { ...state, screen: target }
@@ -543,7 +593,13 @@ function navigate(state: AppState, target: NavTarget, session?: SessionRecord): 
   if (!session || !session.id || !canShow(target, session)) return state
   const same = state.session?.id === session.id
   if (same && state.screen === target) return state
-  const next: SessionRecord = target === 'filling' && session.status === 'printed' ? { ...session, status: 'filling' } : session
+  let next: SessionRecord =
+    (target === 'filling' || target === 'questions') && session.status === 'printed' ? { ...session, status: 'filling' } : session
+  // The questions need a form: the route's own, exactly as CHECKLIST_CONTINUE picks it.
+  if (target === 'questions' && !next.formId) {
+    const route = getRoute(next.routeId ?? '')
+    if (route) next = { ...next, formId: formForRoute(route) }
+  }
   return {
     ...state,
     // The same complaint keeps its in-memory description and suggestions (like BACK_TO_FILLING).

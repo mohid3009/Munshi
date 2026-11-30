@@ -15,7 +15,9 @@ const choosing = run(suggesting, {
   routes: [{ routeId: 'tn_electricity_minnagam', reason: 'r', confidence: 0.9 }],
 })
 const checklist = run(choosing, { type: 'ACCEPT_ROUTE', routeId: 'tn_electricity_minnagam' })
-const filling = run(checklist, { type: 'CHECKLIST_CONTINUE' })
+// ADR-019: the checklist continues to the basic questions, then the form-only screen.
+const questions = run(checklist, { type: 'CHECKLIST_CONTINUE' })
+const filling = run(questions, { type: 'QUESTIONS_DONE' })
 const nextSteps = run(filling, { type: 'FORM_DONE' })
 const complaint = run(nextSteps, { type: 'MARK_FILED', at: '2026-11-30T10:00:00Z', referenceNo: ' MN-123 ' })
 
@@ -49,9 +51,36 @@ describe('complaint journey', () => {
     expect(unticked.session?.checklist?.details.name_contact).toBe(false)
     expect(run(checklist, { type: 'TOGGLE_CHECKLIST', group: 'documents', key: 'doc_0', done: true }).session?.checklist?.documents.doc_0).toBe(true)
   })
-  it('CHECKLIST_CONTINUE → filling with the fallback letter for a route without forms', () => {
+  it('CHECKLIST_CONTINUE → questions with the fallback letter for a route without forms', () => {
+    expect(questions.screen).toBe('questions')
+    expect(questions.session?.formId).toBe('fallback_letter')
+  })
+  it('QUESTIONS_DONE questions → filling (the form-only screen), keeping the form', () => {
     expect(filling.screen).toBe('filling')
     expect(filling.session?.formId).toBe('fallback_letter')
+  })
+  it('answers on the questions use FILL_OK, CORRECTION and CONFIRM and stay on questions', () => {
+    const filled = run(questions, { type: 'FILL_OK', values: { subject: { value: 'Power cut', status: 'unsure', heard: 'current illa' } } })
+    expect(filled.screen).toBe('questions')
+    expect(filled.session?.values.subject.status).toBe('unsure')
+    const corrected = run(filled, { type: 'CORRECTION', fieldKey: 'subject', value: 'No power' })
+    expect(corrected.session?.values.subject).toMatchObject({ value: 'No power', status: 'unsure', previous: 'Power cut' })
+    const confirmed = run(corrected, { type: 'CONFIRM', fieldKey: 'subject' })
+    expect(confirmed.session?.values.subject.status).toBe('ok')
+    expect(confirmed.screen).toBe('questions')
+  })
+  it('BACK_TO_QUESTIONS from filling, describing, preview and printed keeps values and description', () => {
+    const answered = run(questions, { type: 'CORRECTION', fieldKey: 'subject', value: 'S' }, { type: 'CONFIRM', fieldKey: 'subject' }, { type: 'QUESTIONS_DONE' })
+    const describing = run(answered, { type: 'DESCRIBE_OK', description: 'd' })
+    const preview = run(describing, { type: 'OPEN_PREVIEW' })
+    const printed = run(preview, { type: 'PRINTED' })
+    for (const s of [answered, describing, preview, printed]) {
+      const back = run(s, { type: 'BACK_TO_QUESTIONS' })
+      expect(back.screen).toBe('questions')
+      expect(back.session?.values.subject).toEqual({ value: 'S', status: 'ok' })
+      expect(back.description).toBe(s.description)
+      expect(back.session?.status).toBe('filling') // a printed form is no longer the printed one
+    }
   })
   it('FORM_DONE from filling, describing, preview and printed → nextSteps', () => {
     expect(nextSteps.screen).toBe('nextSteps')
@@ -101,7 +130,7 @@ describe('UPDATE_COMPLAINT (complaint screen)', () => {
 describe('BACK_TO_DASHBOARD and OPEN_COMPLAINT', () => {
   const inApp: Array<[string, AppState]> = [
     ['listening', listening], ['suggesting', suggesting], ['choosingForm', choosing], ['checklist', checklist],
-    ['filling', filling], ['nextSteps', nextSteps], ['complaint', complaint],
+    ['questions', questions], ['filling', filling], ['nextSteps', nextSteps], ['complaint', complaint],
     ['error', run(suggesting, { type: 'API_ERROR', message: 'x' })],
   ]
   for (const [name, s] of inApp) {
@@ -164,6 +193,21 @@ describe('illegal complaint events return the same state', () => {
     { label: 'CHECKLIST_CONTINUE in choosingForm', state: choosing, event: { type: 'CHECKLIST_CONTINUE' } },
     { label: 'CHECKLIST_CONTINUE without a session', state: noSession, event: { type: 'CHECKLIST_CONTINUE' } },
     { label: 'FORM_DONE in checklist', state: checklist, event: { type: 'FORM_DONE' } },
+    { label: 'FORM_DONE in questions', state: questions, event: { type: 'FORM_DONE' } },
+    { label: 'QUESTIONS_DONE in checklist', state: checklist, event: { type: 'QUESTIONS_DONE' } },
+    { label: 'QUESTIONS_DONE in filling', state: filling, event: { type: 'QUESTIONS_DONE' } },
+    { label: 'QUESTIONS_DONE without a form', state: { ...questions, session: { ...questions.session!, formId: null } }, event: { type: 'QUESTIONS_DONE' } },
+    { label: 'BACK_TO_QUESTIONS in questions', state: questions, event: { type: 'BACK_TO_QUESTIONS' } },
+    { label: 'BACK_TO_QUESTIONS in checklist', state: checklist, event: { type: 'BACK_TO_QUESTIONS' } },
+    { label: 'BACK_TO_QUESTIONS in listening', state: listening, event: { type: 'BACK_TO_QUESTIONS' } },
+    { label: 'BACK_TO_QUESTIONS in nextSteps', state: nextSteps, event: { type: 'BACK_TO_QUESTIONS' } },
+    { label: 'BACK_TO_QUESTIONS without a session', state: { ...filling, session: null }, event: { type: 'BACK_TO_QUESTIONS' } },
+    { label: 'BACK_TO_QUESTIONS without a form', state: { ...filling, session: { ...filling.session!, formId: null } }, event: { type: 'BACK_TO_QUESTIONS' } },
+    { label: 'DESCRIBE_OK in questions', state: questions, event: { type: 'DESCRIBE_OK', description: 'd' } },
+    { label: 'OPEN_PREVIEW in questions', state: questions, event: { type: 'OPEN_PREVIEW' } },
+    { label: 'API_ERROR in questions', state: questions, event: { type: 'API_ERROR' } },
+    { label: 'CHECKLIST_CONTINUE in questions', state: questions, event: { type: 'CHECKLIST_CONTINUE' } },
+    { label: 'CONFIRM of a field with no value in questions', state: questions, event: { type: 'CONFIRM', fieldKey: 'subject' } },
     { label: 'FORM_DONE in listening', state: listening, event: { type: 'FORM_DONE' } },
     { label: 'FORM_DONE without a session', state: { ...filling, session: null }, event: { type: 'FORM_DONE' } },
     { label: 'MARK_FILED in filling', state: filling, event: { type: 'MARK_FILED', at } },
@@ -211,6 +255,11 @@ describe('NAVIGATE (URL routes)', () => {
     { label: 'checklist → chat (back)', state: checklist, event: nav('listening', checklist.session!), screen: 'listening', sessionId: 'c1' },
     { label: 'complaint → detail of another', state: complaint, event: nav('complaint', stored({})), screen: 'complaint', sessionId: 'k9' },
     { label: 'filled complaint → form', state: complaint, event: nav('filling', complaint.session!), screen: 'filling' },
+    { label: 'dashboard → questions with a form', state: dashboard, event: nav('questions', withForm), screen: 'questions' },
+    { label: 'dashboard → questions with only a route', state: dashboard, event: nav('questions', withRoute), screen: 'questions' },
+    { label: 'form → questions (back)', state: filling, event: nav('questions', filling.session!), screen: 'questions', sessionId: 'c1' },
+    { label: 'questions → checklist (back)', state: questions, event: nav('checklist', questions.session!), screen: 'checklist', sessionId: 'c1' },
+    { label: 'questions → form (forward)', state: questions, event: nav('filling', questions.session!), screen: 'filling', sessionId: 'c1' },
   ]
   for (const { label, state, event, screen, sessionId } of legal) {
     it(label, () => {
@@ -231,6 +280,13 @@ describe('NAVIGATE (URL routes)', () => {
     const next = reducer(describing, nav('filling', describing.session!))
     expect(next.screen).toBe('filling')
     expect(next.description).toBe('desc')
+  })
+  it('/questions of a route without a form takes the route form, as CHECKLIST_CONTINUE does', () => {
+    expect(reducer(dashboard, nav('questions', withRoute)).session?.formId).toBe('fallback_letter')
+    expect(reducer(dashboard, nav('questions', withForm)).session).toBe(withForm)
+  })
+  it('/questions of a printed session marks it filling', () => {
+    expect(reducer(dashboard, nav('questions', printedS)).session?.status).toBe('filling')
   })
   it('/form of a printed session marks it filling, as BACK_TO_FILLING does', () => {
     expect(reducer(dashboard, nav('filling', printedS)).session?.status).toBe('filling')
@@ -261,8 +317,67 @@ describe('NAVIGATE (URL routes)', () => {
     { label: 'preview without a form', state: dashboard, event: nav('preview', withRoute) },
     { label: 'next steps with neither route nor form', state: dashboard, event: nav('nextSteps', stored({})) },
     { label: 'next steps of a filed complaint', state: dashboard, event: nav('nextSteps', filed) },
+    { label: 'questions with neither route nor form', state: dashboard, event: nav('questions', stored({})) },
+    { label: 'questions with an unknown route and no form', state: dashboard, event: nav('questions', stored({ routeId: 'made_up_route' })) },
+    { label: 'questions of a filed complaint', state: dashboard, event: nav('questions', filed) },
+    { label: 'same screen, same complaint (questions)', state: questions, event: nav('questions', questions.session!) },
     { label: 'chat of a filed complaint', state: dashboard, event: nav('listening', filed) },
     { label: 'same screen, same complaint', state: complaint, event: nav('complaint', complaint.session!) },
+  ]
+  for (const { label, state, event } of illegal) {
+    it(`no-op: ${label}`, () => {
+      expect(reducer(state, event)).toBe(state)
+    })
+  }
+})
+
+describe('GO_LANDING (Home, after setup)', () => {
+  const errored = run(suggesting, { type: 'API_ERROR', message: 'x' })
+  const from: Array<[string, AppState]> = [
+    ['dashboard', dashboard], ['listening', listening], ['checklist', checklist], ['questions', questions],
+    ['filling', filling], ['nextSteps', nextSteps], ['complaint', complaint], ['error', errored],
+  ]
+  for (const [name, s] of from) {
+    it(`from ${name}: shows the landing and keeps the session`, () => {
+      const next = reducer(s, { type: 'GO_LANDING' })
+      expect(next.screen).toBe('landing')
+      expect(next.landingInApp).toBe(true)
+      expect(next.session).toBe(s.session)
+      expect(next.errorFrom).toBeNull()
+    })
+  }
+  const home = reducer(checklist, { type: 'GO_LANDING' })
+  it('START from that landing returns to the dashboard, not setup', () => {
+    const next = reducer(home, { type: 'START' })
+    expect(next.screen).toBe('dashboard')
+    expect(next.landingInApp).toBe(false)
+  })
+  it('SET_LANG on that landing switches language only', () => {
+    const next = reducer(home, { type: 'SET_LANG', uiLang: 'hi' })
+    expect(next.screen).toBe('landing')
+    expect(next.uiLang).toBe('hi')
+  })
+  it('Back (NAVIGATE) returns into the app with the session', () => {
+    const toChecklist = reducer(home, { type: 'NAVIGATE', target: 'checklist', session: home.session! })
+    expect(toChecklist.screen).toBe('checklist')
+    expect(toChecklist.landingInApp).toBe(false)
+    expect(toChecklist.session).toBe(home.session)
+    const toDash = reducer(home, { type: 'NAVIGATE', target: 'dashboard' })
+    expect(toDash.screen).toBe('dashboard')
+    expect(toDash.landingInApp).toBe(false)
+  })
+  it('a first-time landing still goes to language and setup', () => {
+    expect(reducer(initialState(), { type: 'START' }).screen).toBe('language')
+    expect(reducer(initialState(), { type: 'SET_LANG', uiLang: 'ta' }).screen).toBe('setup')
+  })
+  const illegal: Array<{ label: string; state: AppState; event: StateEvent }> = [
+    { label: 'GO_LANDING on a first-time landing', state: initialState(), event: { type: 'GO_LANDING' } },
+    { label: 'GO_LANDING in language', state: run(initialState(), { type: 'START' }), event: { type: 'GO_LANDING' } },
+    { label: 'GO_LANDING in setup', state: setup, event: { type: 'GO_LANDING' } },
+    { label: 'GO_LANDING on the landing opened from the app', state: home, event: { type: 'GO_LANDING' } },
+    { label: 'NAVIGATE to setup from that landing', state: home, event: { type: 'NAVIGATE', target: 'setup' } },
+    { label: 'NAVIGATE to language from that landing', state: home, event: { type: 'NAVIGATE', target: 'language' } },
+    { label: 'NAVIGATE to an unshowable screen from that landing', state: home, event: { type: 'NAVIGATE', target: 'preview', session: { ...home.session!, formId: null } } },
   ]
   for (const { label, state, event } of illegal) {
     it(`no-op: ${label}`, () => {

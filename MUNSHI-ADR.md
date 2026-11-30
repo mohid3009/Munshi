@@ -262,6 +262,23 @@ docs/                   COMPLAINT-MODEL.md
 
 **Consequences.** Back, Forward, refresh and links work. A Back across a page reload may make Next reload that entry; it then resolves like a deep link. A returning user opening `/` sees the server-rendered landing for a moment before the dashboard replaces it.
 
+**Note (30 Nov 2026).** The landing is reachable on demand after setup: the header's Home (a real link to `/`) dispatches `GO_LANDING`, which shows the landing and keeps the session; a Back/Forward onto `/` does the same. Start on that landing returns to the dashboard. The load rule is unchanged: loading or refreshing `/` as a configured user opens `/dashboard`.
+
+---
+
+## ADR-019: Guided questions and a form-only screen before preview
+**Status.** Accepted, 30 Nov 2026.
+
+**Context.** After the checklist the user landed in the chat beside a live form and had to type corrections. Users asked for a form-only page and a few direct questions to fill it.
+
+**Decision.**
+- New screen `questions` (`/complaints/[id]/questions`) between `checklist` and `filling`. `CHECKLIST_CONTINUE` now goes there; `QUESTIONS_DONE` goes on to `filling`; `BACK_TO_QUESTIONS` returns from the form, preview or printed screens with values and description kept. The questions use the form's existing value events (`FILL_OK`, `CORRECTION`, then `CONFIRM` when the user presses Next), so merge rules, length rules and "ok only by the user's confirmation" stay as they were. No new value event.
+- Which questions (`lib/app/questions.ts`): every required non-longtext field in form order, then up to 4 optional ones; never the description. Wording is one locale template per field type plus the form's own field label; no per-field copy.
+- Prefill: Settings profile (and the route's authority for the letter) as editable suggestions, stored only on Next; and one `/api/fill` call with the story when nothing is filled yet, so every server check applies; asked values come back held as unsure until confirmed. A failed call or a missing key falls back to plain questions silently.
+- `filling` and `describing` render a form-only page (no chat, composer or mic) from the same Workspace hook, which stays mounted (hidden) on the checklist, questions and preview screens, so the chat and form state survive Back. The chat is now only for describing the problem and choosing a route. Step changes inside the questions are page state and add no history entries.
+
+**Consequences.** One more screen before the form, but most answers arrive prefilled and only need confirming. The chat summary of each fill (FR-32) is no longer visible on the form screen. A choice with more than 8 options (e.g. districts) uses a select instead of radio buttons.
+
 ---
 
 ## Open actions

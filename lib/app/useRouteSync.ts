@@ -4,7 +4,8 @@
 //             screen, replace for setup completion and for corrections, history.back()
 //             when the previous entry already is that path (no dead entries);
 //   inbound   load, refresh, deep link and popstate ask the reducer to move with NAVIGATE
-//             (or START / NEW_COMPLAINT, unchanged); an illegal move is a no-op and the
+//             (or START / NEW_COMPLAINT, unchanged; GO_LANDING when Back/Forward reaches
+//             '/' after setup — a load of '/' still opens the dashboard); an illegal move is a no-op and the
 //             URL is corrected with replace, never pushed, so the two cannot loop.
 // Complaint ids are resolved here from IndexedDB; the server never sees them.
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -109,7 +110,7 @@ export function useRouteSync(): boolean {
       const canonical = targetToPath(target)
       if (canonical === here()) return replaceWith(canonical) // also drops a trailing slash
 
-      if (PRE_APP_SCREENS.has(st.screen)) {
+      if (PRE_APP_SCREENS.has(st.screen) && !st.landingInApp) {
         if (PRE_APP_VIEWS.has(target.view)) {
           // On load, '/' shows whatever hydration chose (a returning user skips the landing).
           if (how === 'load' && target.view === 'landing') return replaceWith(here())
@@ -121,7 +122,9 @@ export function useRouteSync(): boolean {
         return replaceWith(here())
       }
 
-      // Set up: landing, language and setup are behind the user.
+      // Set up: language and setup are behind the user. The landing is shown on Back/Forward
+      // (an entry Home pushed); a load or refresh of '/' still opens the dashboard.
+      if (target.view === 'landing' && how === 'pop' && move({ type: 'GO_LANDING' })) return replaceWith(canonical)
       if (PRE_APP_VIEWS.has(target.view)) return how === 'pop' && dir !== 0 ? skip(here()) : replaceWith(here())
       if (target.view === 'dashboard') {
         move({ type: 'NAVIGATE', target: 'dashboard' })
@@ -242,6 +245,8 @@ function pageTitle(view: View, t: ReturnType<typeof useApp>['t']): string {
         return t('routes.complaint')
       case 'checklist':
         return t('routes.checklist')
+      case 'questions':
+        return t('routes.questions')
       case 'form':
         return t('routes.form')
       case 'preview':

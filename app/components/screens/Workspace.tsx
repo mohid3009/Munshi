@@ -1,7 +1,9 @@
 'use client'
-// The Munshi workspace (PRD 6, 8): a chat-style form-filling assistant. Left, the
-// conversation and a text box; right, the live form. Orchestration lives in
-// lib/app/useWorkspace.ts; the reducer owns every transition.
+// The Munshi workspace (PRD 6, 8): a chat-style assistant. Left, the conversation and a
+// text box; right, the live form. Since ADR-019 the chat is only for describing the
+// problem and choosing the route; the form screens (filling, describing) render the
+// form-only FormScreen with the same hook. Orchestration lives in lib/app/useWorkspace.ts;
+// the reducer owns every transition.
 import '../../workspace.css'
 import { printConfirmText } from '@/lib/app/workspaceLogic'
 import { useState } from 'react'
@@ -16,6 +18,7 @@ import { ChatLog } from '../workspace/ChatLog'
 import { Composer } from '../workspace/Composer'
 import { useVoiceComposer } from '@/lib/hooks/useVoiceComposer'
 import { FormPanel } from '../workspace/FormPanel'
+import { FormScreen } from './FormScreen'
 
 export function Workspace() {
   const { t, settings, state, lang } = useApp()
@@ -28,6 +31,8 @@ export function Workspace() {
   const descriptionWarning = w.warnings.some((x) => x.startsWith('description_check:'))
   const isLetter = form?.id === FALLBACK_FORM_ID && !!w.route
   const showForm = form && (screen === 'filling' || screen === 'describing')
+
+  if (showForm) return <FormScreen w={w} />
 
   return (
     <main id="main-content" data-screen={state.screen} className="flex flex-1 flex-col">

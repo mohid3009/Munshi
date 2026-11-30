@@ -52,6 +52,11 @@ type CallResult<T> = { ok: true; data: T } | { ok: false; error: string } | null
 /** The sample is on for this browser tab; the Workspace remounts after the checklist and must not forget it. */
 let sampleSticky = false
 
+/** Whether the sample's recorded replies are on (Try the sample, or ?demo=1). */
+export function sampleOn(): boolean {
+  return sampleSticky || new URLSearchParams(window.location.search).get('demo') === '1'
+}
+
 const ACTIVE: ScreenState[] = ['listening', 'choosingForm', 'filling', 'describing']
 
 export function useWorkspace() {
@@ -341,6 +346,8 @@ export function useWorkspace() {
     const was = prevScreen.current
     prevScreen.current = state.screen
     if (state.screen !== 'filling') return
+    // From the questions: they already read the story once (ADR-019); never a second call.
+    if (was === 'questions') return
     const s = stateRef.current.session
     if (!s?.formId) return
     if (retryFill.current !== null && was === 'error') {

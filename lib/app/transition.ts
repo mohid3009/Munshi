@@ -5,7 +5,7 @@ import type { ScreenState, StateEvent } from '../state/reducer'
 export type Direction = 'forward' | 'back' | 'fade'
 
 const JOURNEY: readonly ScreenState[] = [
-  'dashboard', 'listening', 'suggesting', 'choosingForm', 'checklist', 'filling',
+  'landing', 'dashboard', 'listening', 'suggesting', 'choosingForm', 'checklist', 'questions', 'filling',
   'describing', 'preview', 'printed', 'nextSteps', 'complaint',
 ]
 

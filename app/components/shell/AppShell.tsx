@@ -23,6 +23,7 @@ import { Preview } from '../screens/Preview'
 import { Dashboard } from '../screens/Dashboard'
 import { ComplaintDetail } from '../screens/ComplaintDetail'
 import { Checklist } from '../screens/Checklist'
+import { Questions } from '../screens/Questions'
 import { NextSteps } from '../screens/NextSteps'
 
 const WORKSPACE_SCREENS: ReadonlySet<ScreenState> = new Set(['listening', 'suggesting', 'choosingForm', 'filling', 'describing', 'error'])
@@ -36,6 +37,7 @@ const BACKDROP: Partial<Record<ScreenState, BackdropVariant>> = {
   filling: 'work',
   describing: 'work',
   error: 'work',
+  questions: 'welcome',
   preview: 'work',
   printed: 'work',
   complaint: 'read',
@@ -43,6 +45,8 @@ const BACKDROP: Partial<Record<ScreenState, BackdropVariant>> = {
   nextSteps: 'read',
 }
 const PREVIEW_SCREENS: ReadonlySet<ScreenState> = new Set(['preview', 'printed'])
+/** The Workspace stays mounted (hidden) on these, so its chat and form state survive (ADR-019). */
+const KEEP_WORKSPACE: ReadonlySet<ScreenState> = new Set(['checklist', 'questions', 'preview', 'printed'])
 
 export function AppShell() {
   const { state, dispatch, hydrated, t } = useApp()
@@ -71,6 +75,7 @@ export function AppShell() {
     prevId.current = id
   }, [state.screen, state.session?.id])
   const inPreview = PREVIEW_SCREENS.has(state.screen)
+  const keepWorkspace = KEEP_WORKSPACE.has(state.screen)
   const inWorkspace = WORKSPACE_SCREENS.has(state.screen)
   const chromeless =
     state.screen === 'landing' || state.screen === 'language' || state.screen === 'setup'
@@ -85,6 +90,7 @@ export function AppShell() {
       {state.screen === 'landing' ? null : <AppBackdrop variant={BACKDROP[state.screen] ?? 'welcome'} />}
       {chromeless ? null : (
         <Header
+          onHome={inApp ? () => dispatch({ type: 'GO_LANDING' }) : undefined}
           onDashboard={inApp ? () => dispatch({ type: 'BACK_TO_DASHBOARD' }) : undefined}
           onSettings={inApp ? () => setPanel('settings') : undefined}
           current={state.screen === 'dashboard'}
@@ -121,13 +127,18 @@ export function AppShell() {
           <Checklist />
         </div>
       ) : null}
+      {ready && state.screen === 'questions' ? (
+        <div key="questions" className="animate-screen-in flex flex-1 flex-col">
+          <Questions />
+        </div>
+      ) : null}
       {ready && state.screen === 'nextSteps' ? (
         <div key="nextSteps" className="animate-screen-in flex flex-1 flex-col">
           <NextSteps />
         </div>
       ) : null}
-      {ready && (inWorkspace || inPreview) ? (
-        <div key={`workspace-${chatGen}`} className={inPreview ? 'hidden' : 'animate-screen-in flex flex-1 flex-col'}>
+      {ready && (inWorkspace || keepWorkspace) ? (
+        <div key={`workspace-${chatGen}`} className={keepWorkspace ? 'hidden' : 'animate-screen-in flex flex-1 flex-col'}>
           <Workspace />
         </div>
       ) : null}

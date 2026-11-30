@@ -84,7 +84,7 @@ Munshi is a website that helps a person raise a government complaint. They type 
 | Users still opening their tracked complaints in week 4 | ≥ 50% |
 
 ## 6. User journey
-Back to the dashboard is available from every screen after setup (`BACK_TO_DASHBOARD`); the open complaint is kept.
+Back to the dashboard is available from every screen after setup (`BACK_TO_DASHBOARD`); the open complaint is kept. Home (header) opens the landing page on demand (`GO_LANDING`); its Start returns to the dashboard. The chat is used only to describe the problem and choose the route; after the checklist come guided questions and a form-only screen (ADR-019).
 
 | Step | User does | Munshi shows |
 |---|---|---|
@@ -96,7 +96,8 @@ Back to the dashboard is available from every screen after setup (`BACK_TO_DASHB
 | 5. Routes | Taps a route, or "None of these" | Up to 3 routes: title, "Goes to" authority, reason, a plain confidence phrase. Keyword results say they were found by matching words, not by AI. "None of these" opens the general grievance letter route |
 | 5a. Too little detail | Adds more | "I need a little more detail…" with examples; nothing guessed |
 | 6. Checklist | Ticks what they have, then Continue | Details and documents. Official items where the route lists them; otherwise items labelled "General guidance, not an official list". Unverified and translation-unreviewed notices, link to the official page |
-| 7. Letter or form | Reads the assistant's summary, taps a field to correct it, or types a correction | The letter fills live. The chat says "I filled …" or "I changed … (was …)" and names the next missing field. Each value carries the words it came from; unsure ones say "Check this". Addressee and the user's saved details are pre-filled as "check this" |
+| 7. Questions | Answers a few basic questions one at a time (Next, Back, Skip for now) | "Question 3 of 7" with a progress bar. One question per form field that is required (then up to 4 optional ones); never the description. Answers read from the story show "From your description: «…»", saved details "From your profile", the letter's addressee "From the office you chose"; each becomes filled only when the user presses Next. A mobile number must have 10 digits ("7 of 10 digits") |
+| 7b. Letter or form | Checks the form, taps a field to correct it, or goes back to the questions | The form or letter alone, full width, no chat. Each value carries the words it came from; unsure ones say "Check this". "Answer the skipped questions", "Back to questions", "Back to checklist", "Continue to preview" |
 | 8. Description and preview | Edits the description, opens the preview, prints | If required fields are empty: "Print anyway?" Print preview in the form or letter language (Hindi or English) |
 | 9. Next steps | Reads, copies, calls | Where to go (channels with links, phone, email, hours), how (numbered steps), how to use the letter, expected time, escalation levels, how to track, source and retrieval date |
 | 10. Mark filed | Optionally types the reference number, taps "I have filed this" | Complaint moves to Filed with a timeline entry. "Save and finish later" returns to the dashboard |
@@ -156,8 +157,11 @@ Priority: **P0** must work in the demo, **P1** should work, **P2** later.
 | FR-29 | Server marks a value unsure if `heard` is not in the input text | P0 | Built |
 | FR-30 | Server converts English, Hindi, Urdu and Tamil number words and Devanagari and Tamil digits to ASCII; checks lengths (mobile 10, Aadhaar 12, others per form) | P0 | Built |
 | FR-31 | Merge rule: newest wins; replacing an ok value marks it unsure and keeps `previous` | P0 | Built |
-| FR-32 | The chat summary is built in code from stored values ("I filled …", "I changed … (was …)"), then asks for the next missing required field | P0 | Built |
+| FR-32 | The chat summary is built in code from stored values ("I filled …", "I changed … (was …)"), then asks for the next missing required field | P0 | Partial: built, but the form screen no longer shows the chat (ADR-019); the questions ask the missing fields instead |
 | FR-33 | Every field is editable by tap and keyboard; an edit with the right length becomes ok; a wrong-length value can never be confirmed | P0 | Built |
+| FR-33a | After the checklist, ask the form's basic fields one at a time (required short fields, then up to 4 optional; never the description), with the right control per type, Back, Skip for now and Next; steps add no browser history | P0 | Built (ADR-019) |
+| FR-33b | Question answers prefilled from the profile or the story (one `/api/fill` call, server checks intact) are labelled with their source and become ok only when the user presses Next; with no AI key the questions are asked plain | P0 | Built |
+| FR-33c | The form screen shows the form or letter alone (no chat), with Back to questions, Back to checklist and Continue to preview | P0 | Built |
 | FR-34 | Letter pre-fill: addressee from the route's authority, closing from the citizen profile or the "on behalf of" name; pre-filled values are always "check this" | P1 | Built |
 | FR-35 | Undo restores the previous values | P1 | Built |
 | FR-36 | The long description is built from stated facts only; a number not in the facts triggers one regeneration, then a visible warning | P0 | Built |
@@ -233,7 +237,7 @@ Next.js route handlers (same container, stateless)
 Next.js 16 (App Router) and TypeScript, Tailwind 4, Zod 4, idb-keyval, Phosphor icons, Vitest. LLM: Gemini free tier by default, Groq free tier and local Ollama as alternatives, chosen with `LLM_PROVIDER` (ADR-002). One Docker container (ADR-007). No service worker (ADR-009).
 
 ### 9.3 State machine
-Screens: `landing, language, setup, dashboard, listening, suggesting, choosingForm, checklist, filling, describing, preview, printed, nextSteps, complaint, error`. "listening" is the describe step; it no longer listens to a microphone.
+Screens: `landing, language, setup, dashboard, listening, suggesting, choosingForm, checklist, questions, filling, describing, preview, printed, nextSteps, complaint, error`. "listening" is the describe step; it no longer listens to a microphone.
 ```
 landing --START--> language --SET_LANG--> setup --SET_PROFILE | SET_MODE--> dashboard
 dashboard --NEW_COMPLAINT--> listening
@@ -241,18 +245,20 @@ dashboard | complaint --OPEN_COMPLAINT--> complaint | preview | filling | checkl
 listening --SUBMIT_STORY--> suggesting --SUGGESTIONS_OK--> choosingForm
                                        --SUGGESTIONS_FAIL--> listening
 choosingForm --ACCEPT_ROUTE--> checklist (unknown id: no-op) ; --REJECT_FORM--> listening
-checklist --TOGGLE_CHECKLIST--> checklist ; --CHECKLIST_CONTINUE--> filling
+checklist --TOGGLE_CHECKLIST--> checklist ; --CHECKLIST_CONTINUE--> questions
+questions ⇄ FILL_OK | CONFIRM | CORRECTION ; questions --QUESTIONS_DONE--> filling
+filling | describing | preview | printed --BACK_TO_QUESTIONS--> questions
 filling ⇄ FILL_OK | CONFIRM | CORRECTION ; filling --DESCRIBE_OK--> describing --OPEN_PREVIEW--> preview --PRINTED--> printed
 preview | printed --BACK_TO_FILLING--> filling
 filling | describing | preview | printed --FORM_DONE--> nextSteps --MARK_FILED--> complaint
 complaint --UPDATE_COMPLAINT--> complaint
 suggesting | filling | describing --API_ERROR--> error --RETRY--> previous screen
-any screen after setup --BACK_TO_DASHBOARD--> dashboard
+any screen after setup --BACK_TO_DASHBOARD--> dashboard ; --GO_LANDING--> landing (START there → dashboard)
 SET_LANG, SET_MODE, OFFLINE, ONLINE are legal everywhere. Illegal events return the same state object.
 ```
 Legacy events kept for older paths: `ACCEPT_FORM` (choosingForm → filling), `NEW_SESSION` (printed → listening), `OPEN_SESSION`, `RESET_SESSION`. Full detail: [docs/COMPLAINT-MODEL.md](docs/COMPLAINT-MODEL.md) and `lib/state/reducer.ts`.
 
-**Routes** (ADR-018). Each screen has a URL; Back, Forward, refresh and shared links work. `/` landing, `/language`, `/setup`, `/dashboard`, `/complaints/new` (the chat), `/complaints/[id]` (tracking), `/complaints/[id]/checklist`, `/complaints/[id]/form`, `/complaints/[id]/preview`, `/complaints/[id]/next-steps`. Ids are local: a link opens only on the device that stored the complaint; elsewhere it goes to My complaints. A first-time visitor on any app URL is taken through language and setup first. Back from My complaints after setup does not return into setup.
+**Routes** (ADR-018). Each screen has a URL; Back, Forward, refresh and shared links work. `/` landing, `/language`, `/setup`, `/dashboard`, `/complaints/new` (the chat), `/complaints/[id]` (tracking), `/complaints/[id]/checklist`, `/complaints/[id]/questions`, `/complaints/[id]/form`, `/complaints/[id]/preview`, `/complaints/[id]/next-steps`. Ids are local: a link opens only on the device that stored the complaint; elsewhere it goes to My complaints. A first-time visitor on any app URL is taken through language and setup first. Back from My complaints after setup does not return into setup.
 
 ### 9.4 Command parser (local, runs before any AI call)
 Input is normalised and checked in Roman, Devanagari, Urdu and Tamil script. Whole-input matches act without an AI call: yes, no, print, change form, undo. "new" and "stop" are recognised but have no action in the chat. "No" followed by more words is sent to `/api/fill` as a correction. Quick-reply chips ("That's right", "Undo", "Preview", "Try the sample") call the same handlers.
