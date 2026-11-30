@@ -152,6 +152,19 @@ describe('POST /api/suggest (complaint routes)', () => {
     expect(completeJsonMock).not.toHaveBeenCalled()
   })
 
+  it('demo mode falls back to the keyword ranker for a sentence with no recorded fixture', async () => {
+    const response = await suggestPost(
+      makeRequest('/api/suggest', { text: 'थोड़े दिन से मेरे गांव में पानी नहीं आ रहा है।', uiLang: 'hi', demo: true }),
+    )
+    expect(response.status).toBe(200)
+    const body = await readJson(response)
+    expect(body.source).toBe('keywords')
+    const ids = (body.routes as Array<{ routeId: string }>).map((r) => r.routeId)
+    expect(ids).toContain('chennai_metrowater_complaint')
+    expect(ids).toContain('tn_cm_helpline')
+    expect(completeJsonMock).not.toHaveBeenCalled()
+  })
+
   it('rate limits per IP after 20 requests a minute (PRD 13)', async () => {
     const ip = 'flood-1'
     let last: Response | null = null
@@ -320,6 +333,19 @@ describe('POST /api/fill', () => {
     expect(values.paragraph_what?.status).toBe('ok')
     expect(body.warnings).toBeUndefined() // the recorded letter invents no number or name
     expect(completeJsonMock).not.toHaveBeenCalled()
+  })
+
+  it('fills the fallback letter with Tamil as the form language', async () => {
+    const formId = formForRoute(getRoute('tn_electricity_minnagam')!)
+    const response = await fillPost(
+      makeRequest('/api/fill', { text: TN_STORY, formId, values: {}, uiLang: 'en', formLang: 'ta', demo: true }),
+    )
+    expect(response.status).toBe(200)
+    const body = await readJson(response)
+    const values = body.values as Record<string, { value: string; status: string }>
+    expect(values.paragraph_what?.status).toBe('ok')
+    expect(body.warnings).toBeUndefined()
+    expect(body.say).toContain('விண்ணப்பதாரர் (பெயர், உறவுமுறை, ஊர், தேதி)') // Tamil labels in the read-back
   })
 
   it('rejects an unknown form id', async () => {

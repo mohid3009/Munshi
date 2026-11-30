@@ -23,6 +23,13 @@
 .print-root[lang='en'] {
   font-family: var(--font-sans);
 }
+/* Tamil marks sit above and below the line: more leading so they never clip. */
+.print-root[lang='ta'] {
+  font-family: var(--font-latin), var(--font-tamil), sans-serif;
+}
+.print-root[lang='ta'] .print-page {
+  line-height: 1.75;
+}
 
 .print-page {
   box-sizing: border-box;

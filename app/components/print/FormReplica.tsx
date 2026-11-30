@@ -1,4 +1,4 @@
-import { fieldLabel, formFields, type FormDef, type FormField, type FormLang } from '@/lib/ai/forms'
+import { fieldLabel, formFields, textIn, type FormDef, type FormField, type FormLang } from '@/lib/ai/forms'
 import { fieldText, isUnconfirmed, selectedOption, type Values } from '@/lib/print/helpers'
 import { CharBoxes } from './CharBoxes'
 import { ChoiceBoxes } from './ChoiceBoxes'
@@ -50,10 +50,10 @@ export function FormReplica(p: ReplicaProps) {
   const sections = form.sections ?? [{ title: form.name, fields: formFields(form) }]
   return (
     <section className="print-page" data-page="1">
-      <h2 className="print-title">{form.name[lang]}</h2>
+      <h2 className="print-title">{textIn(form.name, lang)}</h2>
       {sections.map((s, i) => (
         <div key={i} className="print-section">
-          {form.sections ? <h3>{s.title[lang]}</h3> : null}
+          {form.sections ? <h3>{textIn(s.title, lang)}</h3> : null}
           {s.fields.map((f) => (
             <Row key={f.key} field={f} p={p} />
           ))}

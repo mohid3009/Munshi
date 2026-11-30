@@ -8,6 +8,7 @@ import '../../workspace.css'
 import { printConfirmText } from '@/lib/app/workspaceLogic'
 import { useState } from 'react'
 import { useApp } from '@/lib/app/AppContext'
+import { textIn } from '@/lib/ai/forms'
 import { FALLBACK_FORM_ID } from '@/lib/complaints'
 import { useWorkspace } from '@/lib/app/useWorkspace'
 import { ListChecks } from '@phosphor-icons/react'
@@ -37,7 +38,7 @@ export function Workspace() {
   return (
     <main id="main-content" data-screen={state.screen} className="flex flex-1 flex-col">
       <h1 className="sr-only" lang={form && !isLetter ? settings.formLang : undefined}>
-        {isLetter ? t(w.mode === 'writer' ? 'workspace.letterTitleWriter' : 'workspace.letterTitleCitizen') : form ? form.name[settings.formLang] : t('app.name')}
+        {isLetter ? t(w.mode === 'writer' ? 'workspace.letterTitleWriter' : 'workspace.letterTitleCitizen') : form ? textIn(form.name, settings.formLang) : t('app.name')}
       </h1>
       <div className="container-page grid flex-1 content-start gap-6 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-8">
         <div className="panel flex min-w-0 flex-col gap-4">

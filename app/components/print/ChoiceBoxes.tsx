@@ -1,4 +1,4 @@
-import type { FormField, FormLang } from '@/lib/ai/forms'
+import { textIn, type FormField, type FormLang } from '@/lib/ai/forms'
 
 /** All options with a box; the selected one carries a cross (FR-28). */
 export function ChoiceBoxes({ field, selected, lang }: { field: FormField; selected: string; lang: FormLang }) {
@@ -10,7 +10,7 @@ export function ChoiceBoxes({ field, selected, lang }: { field: FormField; selec
             {o.value === selected ? '✕' : ''}
           </span>
           <span aria-checked={o.value === selected} role="checkbox">
-            {o.label[lang] || o.label.hi}
+            {textIn(o.label, lang)}
           </span>
         </span>
       ))}

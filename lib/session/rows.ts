@@ -1,5 +1,5 @@
 // Pure mapping from a stored session to a Today-list row (PRD FR-34).
-import { getForm, type FormLang } from '../ai/forms'
+import { getForm, textIn, type FormLang } from '../ai/forms'
 import type { SessionRecord } from '../state/reducer'
 
 const NAME_KEYS = ['applicant_name', 'consumer_name', 'member_name'] as const
@@ -19,7 +19,7 @@ export function sessionToRow(s: SessionRecord, formLang: FormLang): SessionRow {
   return {
     id: s.id,
     name: key ? s.values[key].value.trim() : null,
-    formName: s.formId ? (getForm(s.formId)?.name[formLang] ?? null) : null,
+    formName: s.formId ? (() => { const f = getForm(s.formId); return f ? textIn(f.name, formLang) : null })() : null,
     status: s.status,
     createdAt: s.createdAt,
   }

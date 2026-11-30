@@ -132,6 +132,7 @@ export function SettingsSheet({ open, onClose, onSessionsCleared }: SettingsShee
           choices={[
             { value: 'hi', label: t('form.formLangHi') },
             { value: 'en', label: t('form.formLangEn') },
+            { value: 'ta', label: t('form.formLangTa') },
           ]}
           onChange={(formLang) => updateSettings({ formLang })}
         />

@@ -2,7 +2,7 @@
 
 import { Check } from '@phosphor-icons/react'
 import { useApp } from '@/lib/app/AppContext'
-import { getForm } from '@/lib/ai/forms'
+import { getForm, textIn } from '@/lib/ai/forms'
 import type { Suggestion } from '@/lib/ai/schemas'
 import { Button } from '../ui/Button'
 
@@ -30,7 +30,7 @@ export function SuggestionList({ suggestions, onAccept, onNoneFit }: Props) {
               <p className="text-label font-semibold text-accent-strong">
                 {i === 0 ? t('suggest.bestMatch') : t('suggest.alternatives')}
               </p>
-              <p lang={lang} className="text-h3 font-semibold">{form.name[lang]}</p>
+              <p lang={lang} className="text-h3 font-semibold">{textIn(form.name, lang)}</p>
               <p className="text-body">
                 <span className="font-medium">{t('suggest.reasonLabel')}: </span>
                 {s.reason}

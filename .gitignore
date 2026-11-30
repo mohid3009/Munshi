@@ -10,6 +10,9 @@ next-env.d.ts
 .env.local
 .env.*.local
 
+# Local /brag video render output (contains a Chrome profile: never commit)
+brag-output/
+
 # OS / editor
 .DS_Store
 Thumbs.db

@@ -49,6 +49,15 @@ describe('settings', () => {
     db.get('settings')!.set('settings', { uiLang: 'ta', formLang: 'en' }) // as an older build saved it
     expect(await loadSettings()).toMatchObject({ uiLang: 'ta', formLang: 'en', mode: null, retentionDays: null })
   })
+  it('persists Tamil as the form language', async () => {
+    await saveSettings({ formLang: 'ta' })
+    expect((await loadSettings()).formLang).toBe('ta')
+  })
+  it('falls back to the default form language for an unknown stored value', async () => {
+    await saveSettings({ uiLang: 'en' })
+    db.get('settings')!.set('settings', { uiLang: 'en', formLang: 'ur' })
+    expect((await loadSettings()).formLang).toBe('hi')
+  })
 })
 
 describe('listComplaints retention', () => {

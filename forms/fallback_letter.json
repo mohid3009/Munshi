@@ -1,52 +1,55 @@
 {
   "id": "fallback_letter",
-  "name": { "hi": "सादा आवेदन पत्र", "en": "Plain application letter" },
+  "name": { "hi": "सादा आवेदन पत्र", "en": "Plain application letter", "ta": "சாதாரண விண்ணப்பக் கடிதம்" },
   "useWhen": {
     "hi": "जब किसी तैयार फ़ॉर्म से समस्या न मिले, तो सीधे अधिकारी को आवेदन लिखें",
-    "en": "No prepared form fits, so write a plain application to the officer"
+    "en": "No prepared form fits, so write a plain application to the officer",
+    "ta": "பொருத்தமான படிவம் எதுவும் இல்லை; எனவே அலுவலருக்கு ஒரு சாதாரண விண்ணப்பம் எழுதவும்"
   },
   "submitTo": {
     "hi": "संबंधित विभाग का कार्यालय",
-    "en": "The office of the concerned department"
+    "en": "The office of the concerned department",
+    "ta": "சம்பந்தப்பட்ட துறையின் அலுவலகம்"
   },
   "blocks": [
     {
       "key": "addressee",
-      "label": { "hi": "सेवा में (अधिकारी और कार्यालय)", "en": "To (officer and office)" },
+      "label": { "hi": "सेवा में (अधिकारी और कार्यालय)", "en": "To (officer and office)", "ta": "பெறுநர் (அலுவலர் மற்றும் அலுவலகம்)" },
       "type": "text"
     },
     {
       "key": "subject",
-      "label": { "hi": "विषय", "en": "Subject" },
+      "label": { "hi": "विषय", "en": "Subject", "ta": "பொருள்" },
       "type": "text"
     },
     {
       "key": "salutation",
-      "label": { "hi": "महोदय", "en": "Sir or Madam" },
+      "label": { "hi": "महोदय", "en": "Sir or Madam", "ta": "ஐயா / அம்மா" },
       "type": "text"
     },
     {
       "key": "paragraph_who",
-      "label": { "hi": "आवेदक कौन है", "en": "Who is applying" },
+      "label": { "hi": "आवेदक कौन है", "en": "Who is applying", "ta": "விண்ணப்பதாரர் யார்" },
       "type": "longtext"
     },
     {
       "key": "paragraph_what",
-      "label": { "hi": "क्या गड़बड़ हुई और कब से", "en": "What went wrong and since when" },
+      "label": { "hi": "क्या गड़बड़ हुई और कब से", "en": "What went wrong and since when", "ta": "என்ன பிரச்சினை, எப்போதிலிருந்து" },
       "type": "longtext"
     },
     {
       "key": "paragraph_request",
-      "label": { "hi": "विनम्र निवेदन", "en": "The exact request" },
+      "label": { "hi": "विनम्र निवेदन", "en": "The exact request", "ta": "தெளிவான கோரிக்கை" },
       "type": "longtext"
     },
     {
       "key": "closing",
-      "label": { "hi": "प्रार्थी (नाम, संबंध, गाँव, दिनांक)", "en": "Applicant (name, relation, village, date)" },
+      "label": { "hi": "प्रार्थी (नाम, संबंध, गाँव, दिनांक)", "en": "Applicant (name, relation, village, date)", "ta": "விண்ணப்பதாரர் (பெயர், உறவுமுறை, ஊர், தேதி)" },
       "type": "text"
     }
   ],
   "documents": [],
+  "taReviewed": false,
   "source": {
     "url": "n/a (custom template)",
     "retrievedOn": "2026-11-28",

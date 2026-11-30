@@ -6,6 +6,7 @@ import { clear, createStore, del, get, keys, set, type UseStore } from 'idb-keyv
 import type { AppMode, CitizenProfile, SessionRecord, WriterProfile } from '../state/reducer'
 import { lastActivity, normaliseSession } from '../complaints/model'
 import type { Locales } from '../i18n'
+import { isFormLang, type FormLang } from '../ai/forms'
 
 const settingsStore: UseStore = createStore('munshi-settings', 'settings') // own database: two stores in one idb-keyval database never both get created
 const sessionsStore: UseStore = createStore('munshi', 'sessions')
@@ -17,7 +18,7 @@ export type RetentionDays = null | 30 | 90 | 365
 
 export interface AppSettings {
   uiLang: Locales | null
-  formLang: 'hi' | 'en'
+  formLang: FormLang
   /** null until setup picks one; the UI treats null as 'citizen'. */
   mode: AppMode | null
   citizenProfile: CitizenProfile
@@ -46,7 +47,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
 export async function loadSettings(): Promise<AppSettings> {
   try {
     const stored = (await get('settings', settingsStore)) as Partial<AppSettings> | undefined
-    return { ...DEFAULT_SETTINGS, ...stored }
+    const merged = { ...DEFAULT_SETTINGS, ...stored }
+    return isFormLang(merged.formLang) ? merged : { ...merged, formLang: DEFAULT_SETTINGS.formLang }
   } catch {
     return DEFAULT_SETTINGS
   }

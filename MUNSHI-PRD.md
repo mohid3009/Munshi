@@ -98,7 +98,7 @@ Back to the dashboard is available from every screen after setup (`BACK_TO_DASHB
 | 6. Checklist | Ticks what they have, then Continue | Details and documents. Official items where the route lists them; otherwise items labelled "General guidance, not an official list". Unverified and translation-unreviewed notices, link to the official page |
 | 7. Questions | Answers a few basic questions one at a time (Next, Back, Skip for now) | "Question 3 of 7" with a progress bar. One question per form field that is required (then up to 4 optional ones); never the description. Answers read from the story show "From your description: «…»", saved details "From your profile", the letter's addressee "From the office you chose"; each becomes filled only when the user presses Next. A mobile number must have 10 digits ("7 of 10 digits") |
 | 7b. Letter or form | Checks the form, taps a field to correct it, or goes back to the questions | The form or letter alone, full width, no chat. Each value carries the words it came from; unsure ones say "Check this". "Answer the skipped questions", "Back to questions", "Back to checklist", "Continue to preview" |
-| 8. Description and preview | Edits the description, opens the preview, prints | If required fields are empty: "Print anyway?" Print preview in the form or letter language (Hindi or English) |
+| 8. Description and preview | Edits the description, opens the preview, prints | If required fields are empty: "Print anyway?" Print preview in the form or letter language (Hindi, English or Tamil) |
 | 9. Next steps | Reads, copies, calls | Where to go (channels with links, phone, email, hours), how (numbered steps), how to use the letter, expected time, escalation levels, how to track, source and retrieval date |
 | 10. Mark filed | Optionally types the reference number, taps "I have filed this" | Complaint moves to Filed with a timeline entry. "Save and finish later" returns to the dashboard |
 | 11. Track | Changes status, adds notes, sets a follow-up date, opens the official status page | Timeline of every change. Follow-up due is flagged on the dashboard. Munshi sends no alerts and checks no portal |
@@ -116,7 +116,7 @@ Priority: **P0** must work in the demo, **P1** should work, **P2** later.
 | FR-5 | Citizen profile: name, mobile, district, address, all optional; mobile checked for 10 digits with a soft warning | P1 | Built |
 | FR-6 | Writer profile: name, licence number, district (printed on page two) | P1 | Built |
 | FR-7 | Writer mode records "on behalf of" per complaint and filters the dashboard by person | P1 | Built |
-| FR-8 | Form and letter language toggle (Hindi or English), separate from the UI language | P1 | Built. Tamil letters are not supported |
+| FR-8 | Form and letter language toggle (Hindi, English or Tamil), separate from the UI language | P1 | Built. Tamil letter text is a draft until a fluent reader reviews it; forms without Tamil fall back to English |
 | FR-9 | Text size 100%, 125%, 150% | P1 | Built |
 
 ### 7.2 Dashboard
@@ -136,7 +136,7 @@ Priority: **P0** must work in the demo, **P1** should work, **P2** later.
 | FR-16 | `/api/suggest` returns up to 3 routes `{routeId, reason ≤ 160 chars, confidence 0..1}`, best first, plus `source: llm | keywords | demo` | P0 | Built |
 | FR-17 | Every returned `routeId` exists in the catalogue; unknown and duplicate ids are dropped; confidence clamped; the client filters again | P0 | Built |
 | FR-18 | If top confidence < 0.6, or the model reports fewer than 2 facts, return no routes and ask for more detail | P0 | Built |
-| FR-19 | No key, provider error or invalid output twice → keyword ranker (English, Tanglish, Tamil script) | P0 | Built. Known gap: one matched keyword scores 0.6 and passes the floor (section 16) |
+| FR-19 | No key, provider error or invalid output twice → keyword ranker (English, Tanglish, Tamil script, Hindi Devanagari and Hinglish; whole-word matching for Latin and Devanagari) | P0 | Built. Known gap: one matched keyword scores 0.6 and passes the floor (section 16) |
 | FR-20 | Each request carries an id; an AbortController cancels the previous one; late answers are ignored; 8 s client timeout | P0 | Built |
 | FR-21 | "None of these" opens the general grievance letter route | P0 | Built |
 | FR-22 | Short replies (yes, no, print, change form, undo) are matched locally before any AI call; "no" plus more words is a correction | P1 | Built. "new" and "stop" parse but do nothing in the chat |
@@ -307,7 +307,7 @@ Schema in `lib/complaints/schema.ts`; every label is `{en, ta, hi}`.
 Rules enforced by schema and tests: https URLs only; a non-office channel needs a URL, phone or email; every route starts `verified: false` and `translationReviewed: false`. How routes are gathered and reviewed: [complaints/README.md](complaints/README.md).
 
 ### 10.2 Form definition (one JSON file per form in `/forms`)
-Unchanged from version 1.0 (id, bilingual name, `useWhen`, `submitTo`, sections of typed fields, documents) plus a `source` block `{url, retrievedOn, version, verified}`. Labels are Hindi and English only.
+Unchanged from version 1.0 (id, bilingual name, `useWhen`, `submitTo`, sections of typed fields, documents) plus a `source` block `{url, retrievedOn, version, verified}`. Labels are Hindi and English, plus Tamil: required on the fallback letter, optional on the UP demo forms (missing Tamil falls back to English, never Hindi). `taReviewed: false` marks the Tamil as an unreviewed draft.
 
 ### 10.3 IndexedDB (database `munshi`)
 - `settings`: `uiLang, formLang, mode, citizenProfile, writer, textSize, retentionDays, voiceConsent` (and a stored `voiceOn` flag no screen reads).
@@ -431,4 +431,4 @@ Forms retained in `/forms`: `jansunwai_complaint`, `ration_card_correction`, `el
 ## 18. Dormant modules and possible future
 **In use since ADR-017:** `lib/voice/*` (Web Speech adapter, Flow Voice API recorder with level meter, WAV encoder, dictionary words, `voiceLogic.ts`), `lib/hooks/useVoiceInput.ts`, `useVoiceComposer.ts`, and `/api/stt`. **Dormant (in the repo, not used by any screen):** the Flow app typing helpers, `lib/hooks/useSpeech.ts` (speech synthesis read-back), the Flow setup strings, and the retired components `MunshiLine`, `StoryBox`, `ReplyHistory`, `SuggestionList`, `BottomBar`, `Today`. `/api/health` reports `wisprApi`, which chooses the voice engine. Dormant items are kept for later and are not features.
 
-**Possible later:** spoken replies; more states; a verified catalogue for every TN district; portal entry sheets; Tamil letters; OCR of documents; reminders the user opts into.
+**Possible later:** spoken replies; more states; a verified catalogue for every TN district; portal entry sheets; a reviewed Tamil letter; OCR of documents; reminders the user opts into.

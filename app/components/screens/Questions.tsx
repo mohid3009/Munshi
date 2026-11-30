@@ -19,7 +19,7 @@ import {
   profileSuggestions,
   questionFields,
 } from '@/lib/app/questions'
-import { fieldLabel, getForm } from '@/lib/ai/forms'
+import { fieldLabel, getForm, textIn } from '@/lib/ai/forms'
 import type { FillResponse } from '@/lib/ai/schemas'
 import { getRoute } from '@/lib/complaints'
 import { Button } from '../ui/Button'
@@ -222,7 +222,7 @@ export function Questions() {
                             className="focus-ring size-6 shrink-0 accent-tertiary"
                           />
                           <span lang={formLang} className="text-body-lg">
-                            {o.label[formLang]}
+                            {textIn(o.label, formLang)}
                           </span>
                         </label>
                       ))}
@@ -249,7 +249,7 @@ export function Questions() {
                         <option value="" />
                         {field.options?.map((o) => (
                           <option key={o.value} value={o.value} lang={formLang}>
-                            {o.label[formLang]}
+                            {textIn(o.label, formLang)}
                           </option>
                         ))}
                       </select>

@@ -1,5 +1,5 @@
 // Pure helpers for the Workspace screen. No React, no Node APIs.
-import { fieldLabel, formFields, type FormDef, type FormField } from '../ai/forms'
+import { fieldLabel, formFields, type FormDef, type FormField, type FormLang } from '../ai/forms'
 import {
   documentKey,
   type Channel,
@@ -165,7 +165,7 @@ export function tickedDocuments(
  */
 export function letterPrefill(o: {
   route: Pick<ComplaintRoute, 'authority'>
-  formLang: 'hi' | 'en'
+  formLang: FormLang
   mode: 'citizen' | 'writer'
   profile: CitizenProfile
   onBehalfOf?: string
@@ -192,13 +192,21 @@ export function applyPrefill(values: Values, prefill: Values): { values: Values;
   return { values: { ...values, ...Object.fromEntries(keys.map((k) => [k, prefill[k]])) }, keys }
 }
 
+// Tamil headings are drafts awaiting a fluent reviewer (README).
+const LETTER_HEADINGS: Record<FormLang, { to: string; subject: string }> = {
+  hi: { to: 'सेवा में', subject: 'विषय' },
+  en: { to: 'To', subject: 'Subject' },
+  ta: { to: 'பெறுநர்', subject: 'பொருள்' },
+}
+
 /** Plain text of the finished letter (or form) for the clipboard. Empty values are left out. */
-export function letterText(form: FormDef, values: Values, lang: 'hi' | 'en'): string {
+export function letterText(form: FormDef, values: Values, lang: FormLang): string {
   const v = (key: string) => (values[key]?.value ?? '').trim()
   if (form.id === 'fallback_letter') {
     const blocks: string[] = []
-    if (v('addressee')) blocks.push(`${lang === 'hi' ? 'सेवा में' : 'To'},\n${v('addressee')}`)
-    if (v('subject')) blocks.push(`${lang === 'hi' ? 'विषय' : 'Subject'}: ${v('subject')}`)
+    const head = LETTER_HEADINGS[lang]
+    if (v('addressee')) blocks.push(`${head.to},\n${v('addressee')}`)
+    if (v('subject')) blocks.push(`${head.subject}: ${v('subject')}`)
     if (v('salutation')) blocks.push(`${v('salutation')},`)
     for (const key of ['paragraph_who', 'paragraph_what', 'paragraph_request']) if (v(key)) blocks.push(v(key))
     if (v('closing')) blocks.push(v('closing'))

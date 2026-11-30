@@ -74,7 +74,7 @@
 - One JSON file per form in `/forms`, each with `source: { url, retrievedOn, version, verified }`. A schema test fails the build if a form lacks `source`, required fields or field types.
 - The UI shows "Verified against official form" or "Modelled on official form" from that flag.
 - Current files: `jansunwai_complaint`, `ration_card_correction`, `electricity_bill_revision` (Uttar Pradesh drafts from the first PRD, all `verified: false`, not linked from any Tamil Nadu route) and `fallback_letter` (Munshi's own complaint letter template, used by every TN route today).
-- Form and letter labels exist in Hindi and English only, so `formLang` is `hi` or `en`.
+- Form and letter labels exist in Hindi, English and Tamil (`formLang` is `hi`, `en` or `ta`). The complaint letter has all three; the three UP demo forms have Tamil for labels and sections only, and fall back to English where Tamil is missing (never to Hindi).
 
 **Changed since 28 Nov.** The planned *portal entry sheet* for online-only forms was not built (its strings are in the locales, unused). The UP field-verification tasks are dropped from the open actions because the UP forms are no longer on the main path.
 
@@ -232,7 +232,7 @@ docs/                   COMPLAINT-MODEL.md
 ## ADR-016: UI languages are English, Hindi and Tamil
 **Status.** Accepted, 30 Nov 2026. Supersedes the Urdu UI and RTL parts of PRD 1.0.
 
-**Decision.** UI strings in `locales/en.json`, `hi.json`, `ta.json`; `uiLang` is `en | hi | ta` in every API schema. Urdu is removed from the UI, so no screen is right-to-left. Letters and forms are written in Hindi or English (`formLang`). Hindi and Tamil strings and route labels are drafts until a native speaker reviews them.
+**Decision.** UI strings in `locales/en.json`, `hi.json`, `ta.json`; `uiLang` is `en | hi | ta` in every API schema. Urdu is removed from the UI, so no screen is right-to-left. Letters and forms are written in Hindi, English or Tamil (`formLang`). Hindi and Tamil strings and route labels are drafts until a native speaker reviews them.
 
 ## ADR-017: Voice input returns as an optional composer feature
 **Status.** Accepted, 30 Nov 2026. Amends ADR-001 and ADR-010 (input only).

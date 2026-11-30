@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Printer, UserPlus } from '@phosphor-icons/react'
 import { useApp } from '@/lib/app/AppContext'
-import { formFields, getForm } from '@/lib/ai/forms'
+import { fieldLabel, formFields, getForm } from '@/lib/ai/forms'
 import { missingRequired } from '@/lib/print/helpers'
 import { makeSessionId } from '@/lib/session/store'
 import { Banner } from '../ui/Banner'
@@ -74,7 +74,7 @@ export function Preview() {
         {missing.length ? (
           <div className="no-print">
             <Banner tone="error">
-              {missingTitle}: <span lang={lang}>{missing.map((f) => f.label[lang]).join(', ')}</span>
+              {missingTitle}: <span lang={lang}>{missing.map((f) => fieldLabel(f, lang)).join(', ')}</span>
             </Banner>
           </div>
         ) : null}
@@ -88,7 +88,7 @@ export function Preview() {
         open={confirming}
         onClose={() => setConfirming(false)}
         title={missingTitle}
-        description={missing.map((f) => f.label[lang]).join(', ')}
+        description={missing.map((f) => fieldLabel(f, lang)).join(', ')}
         footer={
           <div className="flex flex-wrap gap-3">
             <Button onClick={doPrint}>{t('ask.printAnyway')}</Button>

@@ -1,65 +1,67 @@
 {
   "id": "electricity_bill_revision",
-  "name": { "hi": "बिजली बिल संशोधन", "en": "Electricity bill revision" },
+  "name": { "hi": "बिजली बिल संशोधन", "en": "Electricity bill revision", "ta": "மின் கட்டணத் திருத்தம்" },
   "useWhen": {
     "hi": "बिजली का बिल गलत आया हो या उसमें संशोधन चाहिए",
-    "en": "An electricity bill is wrong or needs a revision"
+    "en": "An electricity bill is wrong or needs a revision",
+    "ta": "மின் கட்டண ரசீது தவறாக உள்ளது அல்லது திருத்தம் தேவை"
   },
   "submitTo": {
     "hi": "संबंधित बिजली वितरण निगम (पीवीवीएनएल) या हेल्पलाइन 1912",
-    "en": "The concerned discom (PVVNL) or helpline 1912"
+    "en": "The concerned discom (PVVNL) or helpline 1912",
+    "ta": "சம்பந்தப்பட்ட மின் விநியோக நிறுவனம் (PVVNL) அல்லது உதவி எண் 1912"
   },
   "sections": [
     {
-      "title": { "hi": "उपभोक्ता का विवरण", "en": "Consumer" },
+      "title": { "hi": "उपभोक्ता का विवरण", "en": "Consumer", "ta": "நுகர்வோர்" },
       "fields": [
         {
           "key": "account_no",
-          "label": { "hi": "खाता संख्या", "en": "Account number" },
+          "label": { "hi": "खाता संख्या", "en": "Account number", "ta": "கணக்கு எண்" },
           "type": "digits",
           "length": 10,
           "required": true
         },
         {
           "key": "consumer_name",
-          "label": { "hi": "उपभोक्ता का नाम", "en": "Consumer's name" },
+          "label": { "hi": "उपभोक्ता का नाम", "en": "Consumer's name", "ta": "நுகர்வோரின் பெயர்" },
           "type": "text",
           "required": true
         },
         {
           "key": "address",
-          "label": { "hi": "पता", "en": "Address" },
+          "label": { "hi": "पता", "en": "Address", "ta": "முகவரி" },
           "type": "text",
           "required": true
         }
       ]
     },
     {
-      "title": { "hi": "बिल का विवरण", "en": "Bill details" },
+      "title": { "hi": "बिल का विवरण", "en": "Bill details", "ta": "கட்டண விவரங்கள்" },
       "fields": [
         {
           "key": "bill_month",
-          "label": { "hi": "बिल का महीना", "en": "Bill month" },
+          "label": { "hi": "बिल का महीना", "en": "Bill month", "ta": "கட்டண மாதம்" },
           "type": "date",
           "required": true
         },
         {
           "key": "billed_amount",
-          "label": { "hi": "बिल की राशि (रुपये)", "en": "Billed amount (rupees)" },
+          "label": { "hi": "बिल की राशि (रुपये)", "en": "Billed amount (rupees)", "ta": "கட்டணத் தொகை (ரூபாய்)" },
           "type": "digits",
           "maxLength": 7,
           "required": true
         },
         {
           "key": "meter_reading",
-          "label": { "hi": "मीटर रीडिंग", "en": "Meter reading" },
+          "label": { "hi": "मीटर रीडिंग", "en": "Meter reading", "ta": "மீட்டர் அளவீடு" },
           "type": "digits",
           "maxLength": 7,
           "required": false
         },
         {
           "key": "reason",
-          "label": { "hi": "संशोधन का कारण", "en": "Reason for the revision" },
+          "label": { "hi": "संशोधन का कारण", "en": "Reason for the revision", "ta": "திருத்தத்திற்கான காரணம்" },
           "type": "longtext",
           "maxLength": 500,
           "required": true
@@ -68,11 +70,12 @@
     }
   ],
   "documents": [
-    { "hi": "विवादित बिल", "en": "The disputed bill" },
-    { "hi": "पिछली भुगतान रसीदें", "en": "Last paid receipts" },
-    { "hi": "मीटर की फ़ोटो", "en": "Photo of the meter" },
-    { "hi": "आधार कार्ड", "en": "Aadhaar card" }
+    { "hi": "विवादित बिल", "en": "The disputed bill", "ta": "சர்ச்சைக்குரிய கட்டண ரசீது" },
+    { "hi": "पिछली भुगतान रसीदें", "en": "Last paid receipts", "ta": "கடைசியாகச் செலுத்திய ரசீதுகள்" },
+    { "hi": "मीटर की फ़ोटो", "en": "Photo of the meter", "ta": "மீட்டரின் புகைப்படம்" },
+    { "hi": "आधार कार्ड", "en": "Aadhaar card", "ta": "ஆதார் அட்டை" }
   ],
+  "taReviewed": false,
   "source": {
     "url": "https://pvvnl.org/uploads/How-to-register-Bill-Revision-Complaint.pdf",
     "retrievedOn": "2026-11-28",

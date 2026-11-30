@@ -6,6 +6,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, ChatCircleText, CircleNotch, PencilLine } from '@phosphor-icons/react'
 import { useApp } from '@/lib/app/AppContext'
+import { textIn } from '@/lib/ai/forms'
 import type { useWorkspace } from '@/lib/app/useWorkspace'
 import { printConfirmText } from '@/lib/app/workspaceLogic'
 import { openCount, questionFields } from '@/lib/app/questions'
@@ -44,7 +45,7 @@ export function FormScreen({ w }: { w: ReturnType<typeof useWorkspace> }) {
         <header className="panel flex flex-col gap-2">
           <p className="eyebrow">{t('questions.formEyebrow')}</p>
           <h1 tabIndex={-1} lang={isLetter || route ? lang : settings.formLang} className="text-h1 font-semibold outline-none">
-            {route ? route.titles[lang] : isLetter ? letterTitle : form.name[settings.formLang]}
+            {route ? route.titles[lang] : isLetter ? letterTitle : textIn(form.name, settings.formLang)}
           </h1>
           {route ? (
             <p lang={lang} className="text-body-lg text-charcoal-600">
@@ -94,6 +95,7 @@ export function FormScreen({ w }: { w: ReturnType<typeof useWorkspace> }) {
             </h2>
             <textarea
               id="desc-input"
+              lang={settings.formLang}
               rows={6}
               value={w.description}
               onChange={(e) => w.editDescription(e.target.value)}

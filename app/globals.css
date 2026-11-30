@@ -419,6 +419,12 @@
     line-height: 1.85;
   }
 
+  /* Tamil text (UI or form language): Manrope keeps Latin, the self-hosted
+     Noto Sans Tamil draws the Tamil glyphs instead of a system fallback. */
+  :lang(ta) {
+    font-family: var(--font-latin), var(--font-tamil), ui-sans-serif, system-ui, sans-serif;
+  }
+
   /* Never italics; the type system has no italic role. */
   em,
   i {

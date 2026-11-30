@@ -12,7 +12,9 @@ import ta from '../locales/ta.json'
 // never claims a match it has not checked).
 // ---------------------------------------------------------------------------
 
-const bilingual = z.object({ hi: z.string().min(1), en: z.string().min(1) })
+// Tamil is optional on the UP demo forms (falls back to English) and required on the letter.
+const bilingual = z.object({ hi: z.string().min(1), en: z.string().min(1), ta: z.string().min(1).optional() })
+const trilingual = bilingual.required({ ta: true })
 
 const optionSchema = z.object({
   value: z.string().regex(/^[a-z0-9_]+$/),
@@ -67,6 +69,8 @@ const common = {
   submitTo: bilingual,
   documents: z.array(bilingual),
   source: sourceSchema,
+  // Tamil text is a draft until a fluent reader has reviewed it.
+  taReviewed: z.literal(false),
   filedOnline: z.boolean().optional(),
   portalUrl: z.string().optional(),
   onlineGuide: z.array(guideStepSchema).optional(),
@@ -87,11 +91,18 @@ const formSchema = z
 
 const blockSchema = z.object({
   key: z.string().regex(/^[a-z][a-z0-9_]*$/),
-  label: bilingual,
+  label: trilingual,
   type: z.enum(['text', 'longtext']).optional(),
 })
 
-const letterSchema = z.object({ ...common, blocks: z.array(blockSchema).min(1) })
+const letterSchema = z.object({
+  ...common,
+  name: trilingual,
+  useWhen: trilingual,
+  submitTo: trilingual,
+  documents: z.array(trilingual),
+  blocks: z.array(blockSchema).min(1),
+})
 
 const formFileSchema = z.union([formSchema, letterSchema])
 
@@ -283,6 +294,13 @@ describe('form files', () => {
       for (const block of letter.blocks) {
         expect(block.label.hi.length).toBeGreaterThan(0)
         expect(block.label.en.length).toBeGreaterThan(0)
+      }
+    })
+
+    it('carries Tamil for every block, in Tamil script', () => {
+      if (!letter || !('blocks' in letter)) throw new Error('fallback letter missing')
+      for (const text of [letter.name, letter.useWhen, letter.submitTo, ...letter.blocks.map((b) => b.label)]) {
+        expect(text.ta, text.en).toMatch(/[\u0B80-\u0BFF]/)
       }
     })
 

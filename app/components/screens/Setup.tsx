@@ -13,6 +13,7 @@ import { PageTitle } from '../shell/PageTitle'
 const FORM_LANGS = [
   { code: 'hi', label: 'form.formLangHi' },
   { code: 'en', label: 'form.formLangEn' },
+  { code: 'ta', label: 'form.formLangTa' },
 ] as const
 
 type Step = 'mode' | 'citizen' | 'writer'
@@ -146,7 +147,7 @@ function DetailsStep({ step, onBack }: { step: 'citizen' | 'writer'; onBack: () 
 
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-2 text-label font-semibold">{t('form.formLanguage')}</legend>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-2">
               {FORM_LANGS.map((f) => (
                 <Button
                   key={f.code}

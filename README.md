@@ -61,7 +61,7 @@ Status is taken from the PRD requirement tables (version 2.0, 30 Nov 2026).
 | Up to three suggested routes with a reason and a plain confidence phrase (AI, or keyword matching without a key) | Built. Known gap: one matched keyword can pass the confidence floor |
 | Checklist of details and documents: official items where the route lists them, otherwise items labelled "General guidance, not an official list" | Built |
 | A few guided questions, one at a time, prefilled only from the user's own words or profile and confirmed by the user | Built |
-| Editable complaint letter (form), with the source words shown beside each value and "Check this" on unsure ones | Built. Letters are Hindi or English; Tamil letters are not supported |
+| Editable complaint letter (form), with the source words shown beside each value and "Check this" on unsure ones | Built. Letters are Hindi, English or Tamil; the Tamil letter text is a draft awaiting a fluent reviewer |
 | Print preview, A4 print stylesheet, save as PDF through the browser | Built |
 | Next steps: where to go, how, expected time, escalation, how to track, source and date; copy letter, copy or call numbers | Built |
 | Local dashboard: status counts, search, filters, status, reference number, timeline, notes, follow-up dates | Built |
@@ -152,7 +152,7 @@ npm run dev
 
 Open http://localhost:3000. No `.env` is needed.
 
-Without any key, the app starts, suggests routes by keyword matching (English, Tanglish and Tamil script), and "Try the sample" (or `?demo=1`) replays a recorded sample. Without a key, AI route suggestions and AI prefilling of the letter do not work; the guided questions are asked plain and letter fields can be typed by hand. Voice input uses the browser's speech engine where the browser has one.
+Without any key, the app starts, suggests routes by keyword matching (English, Tanglish, Tamil script, Hindi and Hinglish), and "Try the sample" (or `?demo=1`) replays a recorded sample. Without a key, AI route suggestions and AI prefilling of the letter do not work; the guided questions are asked plain and letter fields can be typed by hand. Voice input uses the browser's speech engine where the browser has one.
 
 | Script | What it does |
 |---|---|
@@ -238,7 +238,7 @@ docker build --build-arg NEXT_PUBLIC_SITE_URL=https://your-domain.example -t mun
 - **Translations.** Hindi and Tamil strings and route labels are drafts that need review by a fluent speaker.
 - **Not a government service.** Munshi is not run by or affiliated with any government body and gives no legal advice.
 
-Known limitations (PRD section 16): the ration route is thin because the portal blocked the scraper; TWAD Board and village panchayats are not covered, and the water and municipal routes are Chennai only; the keyword fallback is lenient; there is no offline queue, and the offline message still promises one; Tamil letters are not supported; the Tamil UI and the 768 px layout have not been visually verified; no automatic status. The route catalogue is not a substitute for checking the official page.
+Known limitations (PRD section 16): the ration route is thin because the portal blocked the scraper; TWAD Board and village panchayats are not covered, and the water and municipal routes are Chennai only; the keyword fallback is lenient; there is no offline queue, and the offline message still promises one; Tamil letter and form labels are unreviewed drafts (the UP demo forms fall back to English where they have no Tamil, including all district names); the Tamil UI and the 768 px layout have not been visually verified; no automatic status. The route catalogue is not a substitute for checking the official page.
 
 ## Project structure and tech stack
 
@@ -289,7 +289,7 @@ From the PRD open items and "possible later" list:
 - Build the 20-story evaluation set and script.
 - Fix the offline message and align the landing copy with the product.
 - Visual check of the Tamil UI at 360, 768 and 1280 px, light and dark.
-- Possibly: Tamil letters, portal entry sheets, more states, reminders the user opts into, OCR of documents.
+- Possibly: a reviewed Tamil letter, portal entry sheets, more states, reminders the user opts into, OCR of documents.
 
 ## Licence
 

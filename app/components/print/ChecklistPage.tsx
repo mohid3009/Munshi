@@ -1,4 +1,4 @@
-import type { FormDef, FormLang } from '@/lib/ai/forms'
+import { textIn, type FormDef, type FormLang } from '@/lib/ai/forms'
 import type { WriterProfile } from '@/lib/state/reducer'
 
 export interface ChecklistLabels {
@@ -27,14 +27,14 @@ export function ChecklistPage({
   const docs = form.documents ?? []
   return (
     <section className="print-page" data-page="2">
-      <h2 className="print-title">{form.name[lang]}</h2>
+      <h2 className="print-title">{textIn(form.name, lang)}</h2>
 
       <div className="print-section">
         <h3>{labels.documents}</h3>
         {docs.length ? (
           <ul className="print-list">
             {docs.map((d, i) => (
-              <li key={i}>{d[lang]}</li>
+              <li key={i}>{textIn(d, lang)}</li>
             ))}
           </ul>
         ) : (
@@ -45,7 +45,7 @@ export function ChecklistPage({
       {form.submitTo ? (
         <div className="print-section">
           <h3>{labels.submitTo}</h3>
-          <p>{form.submitTo[lang]}</p>
+          <p>{textIn(form.submitTo, lang)}</p>
         </div>
       ) : null}
 

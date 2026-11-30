@@ -4,6 +4,20 @@
 // Pure TypeScript: no React, no Node APIs.
 import { normaliseText } from './heard'
 
+/** Tamil number words, formal and spoken forms (Tamil form language). Exact words only. */
+export const TAMIL_DIGIT_WORDS: Record<string, string> = {
+  'பூஜ்ஜியம்': '0', 'பூஜ்யம்': '0', 'சுழியம்': '0', 'ஜீரோ': '0',
+  'ஒன்று': '1', 'ஒண்ணு': '1', 'இரண்டு': '2', 'ரெண்டு': '2', 'மூன்று': '3', 'மூணு': '3',
+  'நான்கு': '4', 'நாலு': '4', 'ஐந்து': '5', 'அஞ்சு': '5', 'ஆறு': '6', 'ஏழு': '7',
+  'எட்டு': '8', 'ஒன்பது': '9', 'ஒம்பது': '9',
+}
+
+export const TAMIL_MULTI_WORDS: Record<string, string> = {
+  'பத்து': '10', 'பதினொன்று': '11', 'பன்னிரண்டு': '12', 'பதின்மூன்று': '13', 'பதினான்கு': '14',
+  'பதினைந்து': '15', 'பதினாறு': '16', 'பதினேழு': '17', 'பதினெட்டு': '18', 'பத்தொன்பது': '19',
+  'இருபது': '20', 'ஐம்பது': '50', 'நூறு': '100',
+}
+
 /** Words that each contribute exactly one digit; runs of these are concatenated (ID read-out). */
 const DIGIT_WORDS: Record<string, string> = {
   // Roman transliteration
@@ -17,6 +31,7 @@ const DIGIT_WORDS: Record<string, string> = {
   // Urdu script (FR-18: Urdu number words)
   'صفر': '0', 'ایک': '1', 'دو': '2', 'تین': '3', 'چار': '4', 'پانچ': '5', 'چھ': '6',
   'سات': '7', 'آٹھ': '8', 'نو': '9',
+  ...TAMIL_DIGIT_WORDS,
 }
 
 /** Words that stand for a whole number (10, 11, …, 20, 50, 100). */
@@ -33,9 +48,10 @@ const MULTI_WORDS: Record<string, string> = {
   'دس': '10', 'گیارہ': '11', 'بارہ': '12', 'تیرہ': '13', 'چودہ': '14', 'پندرہ': '15',
   'سولہ': '16', 'سترہ': '17', 'اٹھارہ': '18', 'انیس': '19', 'بیس': '20', 'پچاس': '50',
   'سو': '100',
+  ...TAMIL_MULTI_WORDS,
 }
 
-const DIGIT_CHARS = '0-9\u0966-\u096F\u0660-\u0669\u06F0-\u06F9' // ASCII, Devanagari, Arabic-Indic, Urdu
+const DIGIT_CHARS = '0-9\u0966-\u096F\u0660-\u0669\u06F0-\u06F9\u0BE6-\u0BEF' // ASCII, Devanagari, Arabic-Indic, Urdu, Tamil
 const SEPARATOR_JOIN_RE = new RegExp(`([${DIGIT_CHARS}])[\\s,]+(?=[${DIGIT_CHARS}])`, 'gu')
 const NUM_TOKEN_RE = new RegExp(`^[${DIGIT_CHARS}]+$`, 'u')
 const TOKEN_RE = new RegExp(`[\\p{L}\\p{M}]+|[${DIGIT_CHARS}]+`, 'gu')
@@ -46,6 +62,7 @@ function digitValue(ch: string): string {
   if (cp >= 0x30 && cp <= 0x39) return String.fromCharCode(cp) // ASCII
   if (cp >= 0x966 && cp <= 0x96f) return String(cp - 0x966) // Devanagari ०–९
   if (cp >= 0x660 && cp <= 0x669) return String(cp - 0x660) // Arabic-Indic ٠–٩
+  if (cp >= 0xbe6 && cp <= 0xbef) return String(cp - 0xbe6) // Tamil ௦–௯
   return String(cp - 0x6f0) // Urdu ۰–۹ (U+06F0–U+06F9)
 }
 

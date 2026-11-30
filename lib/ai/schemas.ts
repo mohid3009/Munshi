@@ -105,7 +105,7 @@ export const FillRequestSchema = z.object({
   // The reply language for `say` (read-back templates follow the UI, FR-3).
   uiLang: UiLangSchema.optional(),
   // Language the form (labels, description) is written in (FR-6).
-  formLang: z.enum(['hi', 'en']).optional(),
+  formLang: z.enum(['hi', 'en', 'ta']).optional(),
   // Demo mode (PRD 13): replay the recorded sample instead of calling the AI.
   demo: z.boolean().optional(),
 })

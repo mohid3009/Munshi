@@ -4,9 +4,14 @@
 // text, and the reason lists those keywords.
 //   Latin keywords (English, Tanglish) match whole words; a plural "s" is allowed,
 //   so "fir" never matches "first" and "eb" never matches "web".
-//   Tamil-script keywords match as substrings, because Tamil attaches suffixes
-//   (மின்சாரமும் still contains மின்சாரம்).
-// ponytail: literal keywords only, no stemming or spelling tolerance; the LLM path covers paraphrase.
+//   Devanagari (Hindi) keywords also match whole words: बिल must not match inside बिलकुल.
+//   The danda । and other punctuation split words; matras stay inside a word.
+//   Hindi plural/oblique forms (गाँव, गाँवों) are listed as explicit keywords, never stemmed.
+//   Both sides drop the nukta and turn chandrabindu into anusvara (थोड़े = थोडे, गाँव = गांव),
+//   because speech engines vary. This lives here only: lib/checks/heard.ts is untouched.
+//   Tamil-script keywords match as substrings, because Tamil attaches suffixes.
+// ponytail: literal keywords only, no stemming; पेंशन/पेन्शन style spellings are listed both ways.
+// Limit: a single-word hit scores 0.6 (the confidence floor), so one generic word can suggest a route.
 import { normaliseText } from '../checks/heard'
 import { ROUTE_REASON_MAX, type RouteSuggestion, type UiLang } from '../ai/schemas'
 import type { ComplaintRoute } from './schema'
@@ -18,14 +23,19 @@ export interface RankHit {
 }
 
 const SPLIT_RE = /[^\p{L}\p{M}\p{N}]+/u
-const LATIN_RE = /^[a-z0-9 ]+$/
+const TAMIL_RE = /[஀-௿]/
 
 function tokens(text: string): string {
-  return normaliseText(text).split(SPLIT_RE).filter(Boolean).join(' ')
+  return normaliseText(text)
+    .replace(/़/g, '') // nukta
+    .replace(/ँ/g, 'ं') // chandrabindu -> anusvara
+    .split(SPLIT_RE)
+    .filter(Boolean)
+    .join(' ')
 }
 
 function matches(padded: string, keyword: string): boolean {
-  if (!LATIN_RE.test(keyword)) return padded.includes(keyword)
+  if (TAMIL_RE.test(keyword)) return padded.includes(keyword)
   return padded.includes(` ${keyword} `) || padded.includes(` ${keyword}s `)
 }
 
@@ -35,9 +45,12 @@ export function rankRoutes(text: string, routes: readonly ComplaintRoute[], limi
   const padded = ` ${body} `
   return routes
     .map((route) => {
+      const seen = new Set<string>() // spelling variants (गांव, गाँव) count once
       const matched = route.keywords.filter((k) => {
         const kw = tokens(k)
-        return kw !== '' && matches(padded, kw)
+        if (kw === '' || seen.has(kw) || !matches(padded, kw)) return false
+        seen.add(kw)
+        return true
       })
       const score = matched.reduce((sum, k) => sum + tokens(k).split(' ').length, 0)
       return { route, score, matched }

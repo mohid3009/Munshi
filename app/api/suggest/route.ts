@@ -123,8 +123,11 @@ export async function POST(request: Request): Promise<Response> {
 
   if (demo === true) {
     const validated = SuggestPayloadSchema.safeParse(findFixture('suggest', text))
-    if (!validated.success) return jsonError('no_fixture', 404)
-    return Response.json(toResponse(fromPayload(validated.data), validated.data.understood, 'demo', requestId, text))
+    if (validated.success) {
+      return Response.json(toResponse(fromPayload(validated.data), validated.data.understood, 'demo', requestId, text))
+    }
+    // Not a recorded sample: the free keyword ranker, never a provider call.
+    return Response.json(toResponse(fromKeywords(text, uiLang), '', 'keywords', requestId, text))
   }
 
   let payload: SuggestPayload | null = null

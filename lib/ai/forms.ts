@@ -6,11 +6,33 @@ import fallbackJson from '../../forms/fallback_letter.json'
 import jansunwaiJson from '../../forms/jansunwai_complaint.json'
 import rationJson from '../../forms/ration_card_correction.json'
 
-export type FormLang = 'hi' | 'en'
+export type FormLang = 'hi' | 'en' | 'ta'
 
+export const FORM_LANGS: readonly FormLang[] = ['hi', 'en', 'ta']
+
+export function isFormLang(value: unknown): value is FormLang {
+  return value === 'hi' || value === 'en' || value === 'ta'
+}
+
+/** Tamil is required on the letter every Tamil Nadu route uses, optional on the UP demo forms. */
 export interface LocalisedText {
   hi: string
   en: string
+  ta?: string
+}
+
+/**
+ * Text in the form language. Missing Tamil falls back to English (never Hindi,
+ * never empty); missing Hindi/English keep the old hi -> en order.
+ */
+export function localised(text: LocalisedText, lang: FormLang): { text: string; fellBack: boolean } {
+  const own = text[lang]
+  if (own) return { text: own, fellBack: false }
+  return { text: (lang === 'ta' ? text.en : text.hi) || text.en || text.hi, fellBack: true }
+}
+
+export function textIn(text: LocalisedText, lang: FormLang): string {
+  return localised(text, lang).text
 }
 
 export interface FormOption {
@@ -56,6 +78,8 @@ export interface FormDef {
   documents?: LocalisedText[]
   /** ADR-004: where the form came from; verified:false means "modelled on". */
   source?: FormSource
+  /** false while the Tamil text is an unreviewed draft. */
+  taReviewed?: boolean
   filedOnline?: boolean
   portalUrl?: string
   onlineGuide?: OnlineGuideStep[]
@@ -79,7 +103,7 @@ export function formFields(form: FormDef): FormField[] {
 }
 
 export function fieldLabel(field: FormField, lang: FormLang): string {
-  return field.label[lang] || field.label.hi || field.label.en
+  return textIn(field.label, lang)
 }
 
 /**
@@ -91,9 +115,10 @@ export function canonicalChoice(field: FormField, value: string, lang: FormLang)
   for (const option of field.options ?? []) {
     if (
       normaliseText(option.value) === wanted ||
-      normaliseText(option.label[lang]) === wanted ||
+      normaliseText(textIn(option.label, lang)) === wanted ||
       normaliseText(option.label.hi) === wanted ||
-      normaliseText(option.label.en) === wanted
+      normaliseText(option.label.en) === wanted ||
+      (option.label.ta !== undefined && normaliseText(option.label.ta) === wanted)
     ) {
       return option.value
     }

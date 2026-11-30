@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, PencilSimple, WarningCircle, X } from '@phosphor-icons/react'
 import { useApp } from '@/lib/app/AppContext'
 import { fieldConcern } from '@/lib/app/workspaceLogic'
-import { fieldLabel, type FormDef, type FormField, type FormSection } from '@/lib/ai/forms'
+import { fieldLabel, textIn, type FormDef, type FormLang, type FormField, type FormSection } from '@/lib/ai/forms'
 import type { FieldValue } from '@/lib/checks/merge'
 import { spacedDigits } from '@/lib/readback/templates'
 import { Button } from '../ui/Button'
@@ -27,9 +27,10 @@ interface Props {
 const CONTROL =
   'focus-ring w-full rounded-lg border border-stone-500 bg-paper px-4 py-2 text-base text-charcoal-900 transition-colors duration-200 ease-munshi hover:border-charcoal-600 focus:border-brand'
 
-function shown(field: FormField, value: string, lang: 'hi' | 'en'): string {
+function shown(field: FormField, value: string, lang: FormLang): string {
   if (field.type === 'choice') {
-    return field.options?.find((o) => o.value === value)?.label[lang] ?? value
+    const option = field.options?.find((o) => o.value === value)
+    return option ? textIn(option.label, lang) : value
   }
   return value
 }
@@ -169,7 +170,7 @@ function Row({
               <option value="" disabled />
               {field.options?.map((o) => (
                 <option key={o.value} value={o.value}>
-                  {o.label[lang]}
+                  {textIn(o.label, lang)}
                 </option>
               ))}
             </select>
@@ -237,7 +238,7 @@ export function FormPanel({ form, values, nextAsk, newKeys, editable, onSave, on
           letter.title
         ) : (
           <>
-            {t('workspace.formTitle')}: <span lang={lang}>{form.name[lang]}</span>
+            {t('workspace.formTitle')}: <span lang={lang}>{textIn(form.name, lang)}</span>
           </>
         )}
       </h2>
@@ -252,7 +253,7 @@ export function FormPanel({ form, values, nextAsk, newKeys, editable, onSave, on
       {sections.map((section, i) => (
         <div key={i} className="mt-6 first:mt-4">
           <h3 lang={lang} className="border-b border-charcoal-900 pb-2 text-body font-semibold text-brand">
-            {section.title[lang]}
+            {textIn(section.title, lang)}
           </h3>
           <ul className="flex flex-col divide-y divide-sand-300">
             {section.fields.map((field) => (

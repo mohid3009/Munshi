@@ -73,7 +73,7 @@ Same screen and same session, or anything else: no-op (same object).
 Request `{text ≤ 4000, uiLang: hi|en|ta, demo?}`. Response:
 `{requestId, routes: RouteSuggestion[≤3], suggestions: Suggestion[] (legacy form view), source: 'llm'|'keywords'|'demo', understood}`,
 `RouteSuggestion = {routeId, reason ≤ 160 chars, confidence 0..1}`.
-Server guarantees: every `routeId` exists in the catalogue (unknown/duplicate dropped), confidence clamped, reason cut. Empty `routes` means ask the user to repeat (FR-13: top confidence < 0.6, or the model saw < 2 facts). No key, provider error or invalid output twice → keyword ranker (`source: 'keywords'`, reason like `Matched: bill, meter`). Rate limited; bodies never logged.
+Server guarantees: every `routeId` exists in the catalogue (unknown/duplicate dropped), confidence clamped, reason cut. Empty `routes` means ask the user to repeat (FR-13: top confidence < 0.6, or the model saw < 2 facts). No key, provider error or invalid output twice → keyword ranker (`source: 'keywords'`, reason like `Matched: bill, meter`). The ranker covers English, Tanglish, Tamil script, Hindi (Devanagari) and Hinglish; Devanagari keywords match whole words, with nukta and chandrabindu variants folded. In demo mode a sentence with no recorded fixture also falls back to the ranker (`source: 'keywords'`) instead of returning 404. Rate limited; bodies never logged.
 Client-side offline: `suggestRoutesLocally(text, uiLang)` returns the same `RouteSuggestion[]`; `rankRoutes(text, COMPLAINT_ROUTES)` gives scores and matched keywords.
 Demo: `SAMPLE_STORY_TN` (`lib/ai/fixtures.ts`, server import) with `demo: true` replays `fixtures/sample-tn-electricity.json` for suggest and for `/api/fill` with `formId: 'fallback_letter'`.
 

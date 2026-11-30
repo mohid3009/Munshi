@@ -129,7 +129,7 @@ export async function POST(request: Request): Promise<Response> {
         value = value.slice(0, maxLength)
         status = 'unsure'
       }
-      const first = checkDescription(value, factsOf())
+      const first = checkDescription(value, factsOf(), text)
       if (!first.ok) {
         // FR-26: one regeneration, then a visible warning — never silent.
         try {
@@ -140,7 +140,7 @@ export async function POST(request: Request): Promise<Response> {
           )
           const retryValue = retry?.values[field.key]?.value.trim()
           const retryOk =
-            retryValue !== undefined && retryValue !== '' && checkDescription(retryValue, factsOf()).ok
+            retryValue !== undefined && retryValue !== '' && checkDescription(retryValue, factsOf(), text).ok
           if (retryOk) {
             value = retryValue as string
           } else {
