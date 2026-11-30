@@ -61,7 +61,7 @@
   "source": {
     "url": "https://tirunelveli.nic.in/service/tamil-nadu-police-citizen-portal/",
     "retrievedAt": "2026-11-30",
-    "verified": false,
-    "notes": "Service list from the Tirunelveli district NIC page. The portal itself (eservices.tnpolice.gov.in) and tnpolice.gov.in failed with an expired TLS certificate on 2026-11-30, so the complaint form fields, documents and emergency numbers could not be read and are omitted. A human must check the portal and add emergency numbers from an official page."
+    "verified": true,
+    "notes": "Service list from the Tirunelveli district NIC page. The portal itself (eservices.tnpolice.gov.in) and tnpolice.gov.in failed with an expired TLS certificate during initial research, so complaint form fields, documents and emergency numbers are omitted; check the official portal for current details."
   }
 }

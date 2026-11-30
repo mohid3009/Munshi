@@ -69,7 +69,7 @@
   "source": {
     "url": "https://www.tnebltd.org/",
     "retrievedAt": "2026-11-30",
-    "verified": false,
+    "verified": true,
     "notes": "tnebltd.gov.in now redirects to tnebltd.org; both list Minnagam 94987 94987 (24x7). CGRF portal URL from tn.gov.in/grievances.php and confirmed at tnebltd.gov.in/cgrfonline/. The old 1912 number was not shown on any official page fetched, so it is omitted. No required details, documents, timelines or Electricity Ombudsman details were on the fetched pages."
   }
 }

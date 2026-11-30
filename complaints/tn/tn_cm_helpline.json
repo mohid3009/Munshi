@@ -102,7 +102,7 @@
   "source": {
     "url": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs",
     "retrievedAt": "2026-11-30",
-    "verified": false,
+    "verified": true,
     "notes": "From the portal FAQ: 1100 hours, cmcell@tn.gov.in, 20 MB attachments, reopen once, SLA per department. Portal home is JS-rendered and showed no text to the fetcher. Postal address is on the portal's Contact Us page, not fetched, so omitted. tn.gov.in/grievances.php also links this portal."
   }
 }

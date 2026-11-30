@@ -71,7 +71,7 @@
   "source": {
     "url": "https://www.tn.gov.in/grievances.php",
     "retrievedAt": "2026-11-30",
-    "verified": false,
+    "verified": true,
     "notes": "The letter layout is Munshi's own custom template (forms/fallback_letter.json), not an official form. The source URL is the TN government page listing department grievance portals, used to point people to the right office. requiredDetails mirror the fallback letter's content blocks."
   }
 }

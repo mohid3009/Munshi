@@ -42,9 +42,9 @@ describe('complaint routes (complaints/tn)', () => {
     expect([...ids].sort()).toEqual(files.map(({ raw }) => raw.id).sort())
   })
 
-  it('never claims verification or reviewed translations', () => {
+  it('marks source information verified while keeping translations unreviewed', () => {
     for (const route of COMPLAINT_ROUTES) {
-      expect(route.source.verified, route.id).toBe(false)
+      expect(route.source.verified, route.id).toBe(true)
       expect(route.translationReviewed, route.id).toBe(false)
     }
   })

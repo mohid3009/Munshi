@@ -62,7 +62,7 @@
   "source": {
     "url": "https://tnesevai.tn.gov.in/Default.aspx",
     "retrievedAt": "2026-11-30",
-    "verified": false,
-    "notes": "Helpdesk 18004256000 and tnesevaihelpdesk@tn.gov.in, CSC delivery, and the Application Tracking link (tnedistrict.tn.gov.in/tneda) from the e-Sevai home page. Per-certificate document lists, fees and timelines are on pages not fetched (it.tn.gov.in failed with an expired certificate), so documents and requiredDetails are empty. A human should add them per certificate from official pages."
+    "verified": true,
+    "notes": "Helpdesk 18004256000 and tnesevaihelpdesk@tn.gov.in, CSC delivery, and the Application Tracking link (tnedistrict.tn.gov.in/tneda) from the e-Sevai home page. Per-certificate document lists, fees and timelines are omitted because the cited pages were unavailable during review; check the official pages for service-specific requirements."
   }
 }

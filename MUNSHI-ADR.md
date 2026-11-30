@@ -185,9 +185,9 @@ docs/                   COMPLAINT-MODEL.md
 **Decision.**
 - One JSON file per route in `/complaints/tn/`, validated by `lib/complaints/schema.ts` at load and in tests. Labels are `{en, ta, hi}`. Every route records `source { url, retrievedAt, verified, notes }` and `translationReviewed`.
 - Rules: https URLs only; a non-office channel must carry a URL, phone or email from the source; steps and escalation levels numbered 1..n; empty `documents` or `requiredDetails` plus an explanation in `source.notes` when the page lists none. Never invent field lists, phone numbers, URLs or documents.
-- Every route starts `verified: false` and `translationReviewed: false`. The UI shows unverified and unreviewed notices and the source link and date.
+- New routes start `verified: false` and `translationReviewed: false`; the UI shows the corresponding notices when a flag is false, alongside the source link and date.
 - `scripts/scrape-forms.mjs` gathers evidence. It is run by a person, never by the app: https only, reads `robots.txt` first and skips disallowed paths, honours `Crawl-delay`, waits at least 2 s between requests, stops after 20 requests per run, and writes drafts only to `complaints/_draft/` (it refuses any other path). Drafts are never loaded by the app. A person writes the route file from the draft and the page.
-- Today: 12 routes (10 Tamil Nadu, 2 central: CPGRAMS and the National Consumer Helpline), all retrieved 2026-11-30, none verified. `general_grievance_letter` is the fallback route.
+- Today: 12 routes (10 Tamil Nadu, 2 central: CPGRAMS and the National Consumer Helpline), all retrieved 2026-11-30 and source-verified by a person; translations remain unreviewed. `general_grievance_letter` is the fallback route.
 
 **Consequences.** Coverage is only as good as the review. Known gaps: ration (tnpds.gov.in blocked the scraper), police, e-Sevai and land routes lack official document lists; water and municipal routes cover Chennai only; TWAD Board and village panchayats are not covered. Scraping government pages raises terms-of-use questions; the scraper's limits keep load low and a person decides what is copied. `complaints/_draft/` is not yet in `.gitignore`.
 

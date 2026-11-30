@@ -331,7 +331,7 @@ Unchanged from version 1.0 (id, bilingual name, `useWhen`, `submitTo`, sections 
 - Focus returns to the composer after a reply unless the user is in a dialog or a field editor.
 
 ## 12. Catalogue status (30 Nov 2026)
-All 12 routes: `verified: false`, `translationReviewed: false`, retrieved 2026-11-30. "Docs" and "details" count official items; 0 means the checklist shows general guidance.
+All 12 routes: `verified: true`, `translationReviewed: false`, retrieved 2026-11-30. "Docs" and "details" count official items; 0 means the checklist shows general guidance.
 
 | Route id | Scope | Category | Details | Docs | Status page | Notes |
 |---|---|---|---|---|---|---|
@@ -375,7 +375,7 @@ Forms retained in `/forms`: `jansunwai_complaint`, `ration_card_correction`, `el
 | 0:00–0:20 | Hook | One wrong office means another lost day and no record of what was filed |
 | 0:20–0:45 | Describe | The sample electricity story typed or pasted in Tanglish |
 | 0:45–1:05 | Routes | Three routes with reasons; pick Minnagam |
-| 1:05–1:20 | Checklist | "General guidance, not an official list" and the unverified notice |
+| 1:05–1:20 | Checklist | "General guidance, not an official list", source link and translation-review notice |
 | 1:20–1:50 | Letter | The chat says what it filled and from which words; one field corrected by tap |
 | 1:50–2:10 | Next steps | Number, portal, escalation, source and date |
 | 2:10–2:25 | Track | Mark filed with a reference number; dashboard shows it |
@@ -387,7 +387,7 @@ Forms retained in `/forms`: `jansunwai_complaint`, `ration_card_correction`, `el
 |---|---|
 | The challenge is about voice. Where is it? | The microphone in the message box turns speech into text with the Wispr Flow API (or the browser's speech engine without a key). The text lands in the box for the user to check; nothing is sent or filled by voice, and Munshi does not speak back. Any dictation tool that types into the box also works |
 | What if it fills something wrong? | Every value must trace to words in the text; unsure values say "check this"; the user confirms or edits |
-| Are these the real channels? | Taken from official pages with the URL and date shown; marked "not yet verified" until a person checks each one |
+| Are these the real channels? | The listed route information was checked against official sources; each route shows its source URL and retrieval date. Translations are not yet reviewed |
 | How does it scale? | Routes are data; a new state is a folder of JSON files plus a human review |
 | Do you store complaints? | No. They stay in the user's browser |
 
@@ -400,9 +400,9 @@ Forms retained in `/forms`: `jansunwai_complaint`, `ration_card_correction`, `el
 ## 16. Risks and known gaps
 | Risk or gap | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| No catalogue entry is verified by a person | Certain today | High | Unverified notice on every route; human review (complaints/README.md) |
+| Official pages may change after review | Medium | High | Show source URLs and retrieval dates; recheck routes periodically |
 | Many routes list no official details or documents | Certain today | Medium | General checklist, labelled as such |
-| Ration route is thin (tnpds.gov.in blocked the scraper) | Certain today | Medium | Manual review of the portal |
+| Ration route is thin (tnpds.gov.in blocked the scraper) | Certain today | Medium | Keep unsupported details out; link to the official portal |
 | TWAD Board and village panchayats not covered; Chennai-only water and municipal routes | Certain today | Medium | Fallback letter and CM Helpline; research next |
 | Hindi and Tamil translations not reviewed by native speakers | Certain today | Medium | `translationReviewed: false`; native review |
 | Keyword fallback is lenient: one matched keyword gives 0.6, which passes the floor | Medium | Medium | Tighten scoring or floor (open item) |

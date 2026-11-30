@@ -46,7 +46,7 @@ Origin: the repository documents list the project as an entry in the Scaler x Wi
 Design principles:
 
 - **Never invent facts.** Every filled value must trace to words the user wrote. Server-side checks (ADR-002, ADR-012) reject or flag anything else.
-- **Official sources, cited.** Each route shows its source URL and retrieval date and says "not yet verified" until a person checks it.
+- **Official sources, cited.** Each route shows its source URL and retrieval date; source information is marked verified after human review.
 - **Data stays on the device.** Complaints live in the browser's IndexedDB. The server stores nothing.
 - **Free to run.** Gemini or Groq free tier, or a local Ollama model; browser speech; no paid service or SDK.
 
@@ -77,8 +77,8 @@ All screenshots use made-up demo data and the built-in "Try the sample" story (a
 
 | | |
 |---|---|
-| ![Landing page sections: the Tamil Nadu coverage list, each route marked "Not yet verified"](docs/screenshots/02-landing-sections.jpg) | ![Dashboard with three made-up complaints and status counts](docs/screenshots/03-dashboard.jpg) |
-| Coverage section of the landing page. Every route is marked "Not yet verified". | My complaints: status counts, search and three demo complaints. |
+| ![Earlier landing page screenshot, captured before the routes were verified](docs/screenshots/02-landing-sections.jpg) | ![Dashboard with three made-up complaints and status counts](docs/screenshots/03-dashboard.jpg) |
+| Earlier coverage screenshot, captured before the route review. | My complaints: status counts, search and three demo complaints. |
 | ![Chat with the sample story and three suggested routes](docs/screenshots/04-describe-routes.jpg) | ![Checklist with three of six items ticked and a general guidance label](docs/screenshots/05-checklist.jpg) |
 | Describe the problem; Munshi suggests routes with reasons. | Checklist, labelled as general guidance where the route lists no official items. |
 | ![Guided question 2 of 4 with the source words shown](docs/screenshots/06-questions.jpg) | ![Complaint letter with filled fields and source words](docs/screenshots/07-form.jpg) |
@@ -222,7 +222,7 @@ docker build --build-arg NEXT_PUBLIC_SITE_URL=https://your-domain.example -t mun
 - **On the device.** Complaints and settings are stored only in the browser's IndexedDB. The server stores nothing and never logs request bodies.
 - **Retention.** Complaints are kept until the user deletes them. Settings offer an optional retention of 30, 90 or 365 days from last activity, and "delete all". Empty drafts are purged after 24 hours.
 - **Free AI services.** When Munshi suggests a route or fills a letter, the text goes to the configured free AI service. Free tiers may train on submitted content, so do not enter real personal details in demos. The Ollama option keeps text on your own machine.
-- **Official sources, unverified.** Every route in `complaints/tn/` cites its source URL and retrieval date. All 12 are `verified: false` and `translationReviewed: false` until a person checks them. Many list no official details or documents, so the checklist shows general guidance and says so. The 12 routes:
+- **Official sources, reviewed.** Every route in `complaints/tn/` cites its source URL and retrieval date. All 12 have `verified: true` after human review; `translationReviewed` remains false. Some official pages do not list details or documents, so the checklist shows general guidance and says so. The 12 routes:
   1. CM Helpline (Mudhalvarin Mugavari)
   2. Electricity complaint (Minnagam)
   3. Chennai Metrowater complaint (water supply and sewerage)

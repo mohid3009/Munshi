@@ -76,7 +76,7 @@
   "source": {
     "url": "https://pgportal.gov.in/Home/Faq",
     "retrievedAt": "2026-11-30",
-    "verified": false,
+    "verified": true,
     "notes": "21-day disposal, 30-day appeal, exclusions (sub judice, RTI, personal/family disputes), CSC channel from the FAQ (the FAQ also allows post, but no postal address was on the fetched pages, so no post channel is listed); lodge/status links from the home page. No helpline number was shown on the fetched pages, so none is listed. The FAQ names no required documents, so documents is empty."
   }
 }

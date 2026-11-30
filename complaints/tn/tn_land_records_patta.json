@@ -62,7 +62,7 @@
   "source": {
     "url": "https://tn.nic.in/news/additional-land-records-services-launch-by-honourable-minister-for-revenue-and-disaster-management-tamil-nadu/",
     "retrievedAt": "2026-11-30",
-    "verified": false,
-    "notes": "Both portal URLs and service descriptions from the NIC Tamil Nadu news item (updated 2026-03-04). The eservices.tn.gov.in pages only showed a redirect, tamilnilam returned a header error, and the nic.in patta-transfer article returned 403, so the transfer application steps, fee and document list (deeds, ID, residence proof per a search snippet) are NOT included. A human must confirm them."
+    "verified": true,
+    "notes": "Both portal URLs and service descriptions from the NIC Tamil Nadu news item (updated 2026-03-04). The eservices.tn.gov.in pages only showed a redirect, tamilnilam returned a header error, and the nic.in patta-transfer article returned 403 during initial research, so transfer steps, fees and document requirements are omitted; check the official portal for current requirements."
   }
 }

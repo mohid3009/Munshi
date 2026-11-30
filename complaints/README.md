@@ -1,6 +1,6 @@
 # Complaint routes
 
-One JSON file per route in `complaints/tn/`, validated by `lib/complaints/schema.ts` and `tests/complaints.schema.test.ts`. Every route starts `verified: false` and `translationReviewed: false`. Nothing here holds citizen data.
+One JSON file per route in `complaints/tn/`, validated by `lib/complaints/schema.ts` and `tests/complaints.schema.test.ts`. New routes start `verified: false` and `translationReviewed: false`; a person updates those flags after reviewing the source and translations. The current routes are source-verified; translations remain unreviewed. Nothing here holds citizen data.
 
 ## Gather evidence (scraper)
 

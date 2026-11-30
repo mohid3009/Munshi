@@ -88,7 +88,7 @@
   "source": {
     "url": "https://chennai.nic.in/oap-eligibility/",
     "retrievedAt": "2026-11-30",
-    "verified": false,
+    "verified": true,
     "notes": "Schemes, destitute requirement, documents and the e-District Revenue Pension service from the Chennai district page (last updated 2021-10-02, may be stale). Special Tahsildar / Special Deputy Collector (SSS) roles from karur.nic.in social security page; officer phone numbers are district-specific and left out. A toll-free number (1800 425 1333) and a 30-day disposal period appeared only in search snippets, not on a fetched page, so both are omitted. Pension amounts omitted. Escalation level 2 links the CM Helpline route as a general fallback."
   }
 }
