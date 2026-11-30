@@ -2,11 +2,11 @@
   <title>Munshi</title>
   <!-- Mark: nib and writing stroke. -->
   <g>
-    <path d="M20 6.5 30 17 20 27.5 10 17Z" fill="#1D5B55"/>
-    <circle cx="20" cy="17" r="2.4" fill="#E59A2B"/>
-    <path d="M20 21v4.5" stroke="#E59A2B" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M11 33h18" stroke="#E59A2B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M20 6.5 30 17 20 27.5 10 17Z" fill="#24221F"/>
+    <circle cx="20" cy="17" r="2.4" fill="#F3ECDF"/>
+    <path d="M20 21v4.5" stroke="#F3ECDF" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M11 33h18" stroke="#24221F" stroke-width="2.2" stroke-linecap="round"/>
   </g>
   <!-- Wordmark. Falls back to the system sans if Manrope is not loaded. -->
-  <text x="42" y="27" font-family="Manrope, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="600" letter-spacing="-0.2" fill="#1B2420">Munshi</text>
+  <text x="42" y="27" font-family="Manrope, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="600" letter-spacing="-0.2" fill="#24221F">Munshi</text>
 </svg>

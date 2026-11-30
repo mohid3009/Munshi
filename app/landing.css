@@ -1,0 +1,419 @@
+/*
+ * Landing-only styles. Everything resolves through the design tokens in globals.css.
+ * Binding rules (DESIGN.md): flat colour only (no gradients anywhere, text included),
+ * sand surfaces with charcoal for navbar, footer, CTA band, primary buttons and ink;
+ * motion is transform and opacity only, 300-500 ms on --ease-munshi, ambient loops slower;
+ * prefers-reduced-motion shows the final state (see the bottom of this file and globals.css).
+ */
+
+html.landing-scroll {
+  scroll-behavior: smooth;
+}
+
+.lp {
+  --lp-nav: 72px; /* 16 px float plus the 56 px bar */
+}
+
+/* Hero heading and subheading never run wider than 680 px (landing-page-design B5). */
+.lp-measure {
+  max-inline-size: 42.5rem; /* 680 px at the base size, grows with the root scale */
+}
+
+/* ---- Navbar: a solid charcoal bar that floats off the top edge ----------------
+ * Centred, sized to its content on desktop, full width on phones. Condensing scales it down
+ * and lifts it 8 px (transform only), so nothing reflows. Radius: outer 16, 4 px padding,
+ * inner controls 12 (nested radius formula). No blur, no translucency.
+ */
+.lp-nav {
+  position: fixed;
+  inset-block-start: 16px;
+  inset-inline: 16px;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lp-nav-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  padding: 4px;
+  padding-inline-start: 16px;
+  border: 1px solid var(--color-navbar-border);
+  border-radius: var(--radius-2xl);
+  transform-origin: top center;
+  transition: transform 500ms var(--ease-munshi);
+}
+
+@media (max-width: 47.99rem) {
+  .lp-nav-bar {
+    inline-size: 100%;
+  }
+}
+
+.lp-nav[data-condensed='true'] .lp-nav-bar {
+  transform: translateY(-8px) scale(0.94);
+}
+
+.lp-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  padding-inline: 12px;
+  border-radius: var(--radius-xl);
+  color: var(--color-on-navbar-muted);
+  transition:
+    background-color 300ms var(--ease-munshi),
+    color 300ms var(--ease-munshi),
+    transform 300ms var(--ease-munshi);
+}
+
+.lp-nav-link:hover {
+  background-color: var(--color-navbar-hover);
+  color: var(--color-on-navbar);
+}
+
+.lp-nav-link:active {
+  transform: scale(0.98);
+}
+
+.lp-nav-link[aria-current='true'] {
+  color: var(--color-on-navbar);
+}
+
+.lp-nav-link[aria-current='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 12px;
+  inset-block-end: 8px;
+  block-size: 2px;
+  background-color: currentColor;
+}
+
+/* Full height mobile menu: a solid charcoal panel under the bar. Links rise 24 px while fading in,
+ * one after another (the step is set inline so the whole sequence stays within 400 ms). */
+.lp-menu-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  padding-block-start: var(--lp-nav);
+  background-color: var(--color-navbar);
+  color: var(--color-on-navbar);
+  animation: lp-fade 300ms var(--ease-munshi) both;
+}
+
+.lp-menu-link {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: lp-rise-24 240ms var(--ease-munshi) forwards;
+}
+
+@keyframes lp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lp-rise-24 {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Menu toggle: two bars that transform between a hamburger and a cross. */
+.lp-toggle-bar {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 2px;
+  background-color: var(--color-on-navbar);
+  transition: transform 500ms var(--ease-munshi);
+}
+
+.lp-toggle[aria-expanded='false'] .lp-toggle-bar:first-child {
+  transform: translateY(-4px);
+}
+
+.lp-toggle[aria-expanded='false'] .lp-toggle-bar:last-child {
+  transform: translateY(4px);
+}
+
+.lp-toggle[aria-expanded='true'] .lp-toggle-bar:first-child {
+  transform: rotate(45deg);
+}
+
+.lp-toggle[aria-expanded='true'] .lp-toggle-bar:last-child {
+  transform: rotate(-45deg);
+}
+
+/* ---- Tagline reveal (B11): every word starts muted and activates on its own ---- */
+.tagline-word {
+  opacity: 0.3;
+  transition: opacity 500ms var(--ease-munshi);
+}
+
+.tagline-word[data-on='true'] {
+  opacity: 1;
+}
+
+
+.lp-section {
+  scroll-margin-block-start: var(--lp-nav);
+  padding-block: 3rem;
+}
+
+@media (min-width: 48rem) {
+  .lp-section {
+    padding-block: 4rem;
+  }
+}
+
+
+/* ---- Alternating sections (landing only): data-theme='dark' re-scopes the dark tokens, this
+ * paints the full-bleed charcoal band. Flat edges, no shadow. App screens stay sand. */
+.lp-dark {
+  background-color: var(--color-sand-50);
+  color: var(--color-charcoal-900);
+}
+
+.lp-band {
+  padding-block: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .lp-band {
+    padding-block: 3rem;
+  }
+}
+
+/* ---- Hero entrance and scroll reveals ------------------------------------- */
+.lp-enter {
+  animation: lp-rise 700ms var(--ease-munshi) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll reveal: rise 32 px and fade over 700 ms, once (one IntersectionObserver, useReveal.ts). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms var(--ease-munshi),
+    transform 700ms var(--ease-munshi);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+[data-reveal][data-in='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Buttons on charcoal (sand fill) and links --------------------------- */
+.lp-btn-sand {
+  display: inline-flex;
+  min-block-size: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-on-navbar);
+  background-color: var(--color-on-navbar);
+  color: var(--color-navbar);
+  transition:
+    transform 300ms var(--ease-munshi),
+    background-color 300ms var(--ease-munshi);
+}
+
+.lp-nav .lp-btn-sand {
+  border-radius: var(--radius-xl); /* outer 16 minus 4 px gap */
+}
+
+/* Primary action on sand: charcoal fill, sand label. Hover, active, focus and disabled states. */
+.lp-btn {
+  display: inline-flex;
+  min-block-size: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-brand);
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  transition:
+    transform 300ms var(--ease-munshi),
+    background-color 300ms var(--ease-munshi),
+    border-color 300ms var(--ease-munshi);
+}
+
+.lp-btn:hover {
+  background-color: var(--color-brand-hover);
+  border-color: var(--color-brand-hover);
+}
+
+.lp-btn:active {
+  transform: scale(0.98);
+}
+
+.lp-btn:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.lp-btn-sand:hover {
+  background-color: var(--color-on-navbar-muted);
+}
+
+.lp-btn-sand:active {
+  transform: scale(0.98);
+}
+
+.lp-arrow {
+  transition: transform 300ms var(--ease-munshi);
+}
+
+.group:hover .lp-arrow {
+  transform: translateX(4px);
+}
+
+.group:hover .lp-arrow-down {
+  transform: translateY(4px);
+}
+
+[dir='rtl'] .group:hover .lp-arrow {
+  transform: translateX(-4px);
+}
+
+/* ---- Product mock panels --------------------------------------------------- */
+.lp-panel {
+  border: 1px solid var(--color-sand-300);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-sand-100);
+}
+
+.lp-stack {
+  display: grid;
+}
+
+.lp-stack > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 400ms var(--ease-munshi),
+    transform 400ms var(--ease-munshi);
+  pointer-events: none;
+}
+
+.lp-stack > [data-active='true'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.lp-step {
+  border-block-start: 1px solid var(--color-sand-300);
+  transition: opacity 300ms var(--ease-munshi);
+}
+
+.lp-step[data-active='false'] {
+  opacity: 0.55;
+}
+
+.lp-step-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- FAQ accordion: marker rotates, answer fades in (no height animation) -- */
+.lp-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-icon {
+  transition: transform 300ms var(--ease-munshi);
+}
+
+.lp-faq[open] .lp-faq-icon {
+  transform: rotate(45deg);
+}
+
+.lp-faq[open] .lp-faq-answer {
+  animation: lp-rise 400ms var(--ease-munshi) backwards;
+}
+
+/* ---- Rows: hairline lists with a quiet hover ------------------------------- */
+.lp-row {
+  border-block-start: 1px solid var(--color-sand-300);
+  transition: background-color 300ms var(--ease-munshi);
+}
+
+.lp-row:hover {
+  background-color: var(--color-sand-100);
+}
+
+/* ---- Reduced motion: final state at once, nothing travels ----------------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .lp-stack > * {
+    transform: none;
+  }
+
+  .lp-nav-bar {
+    transition: none;
+  }
+
+  .lp-menu-link {
+    opacity: 1;
+    transform: none;
+  }
+
+  .tagline-word {
+    opacity: 1;
+  }
+}
+
+/* Legal pages: a readable measure. */
+.lp-legal-measure {
+  max-inline-size: 42.5rem;
+}
+
+/* The nav "Start" lives in the mobile menu below md (an unlayered display rule beats utilities). */
+@media (max-width: 47.99rem) {
+  .lp-nav .lp-btn-sand {
+    display: none;
+  }
+}

@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useApp } from '@/lib/app/AppContext'
 import type { ScreenState } from '@/lib/state/reducer'
+import './transitions.css'
 import { Header } from './components/shell/Header'
 import { OfflineBanner } from './components/shell/OfflineBanner'
 import { SettingsSheet } from './components/shell/SettingsSheet'
-import { ServiceWorkerRegister } from './components/shell/ServiceWorkerRegister'
+import { ServiceWorkerCleanup } from './components/shell/ServiceWorkerCleanup'
 import { LanguagePicker } from './components/screens/LanguagePicker'
 import { Landing } from './components/screens/Landing'
 import { Setup } from './components/screens/Setup'
@@ -109,7 +110,7 @@ export default function Home() {
           setRefreshKey((n) => n + 1)
         }}
       />
-      <ServiceWorkerRegister />
+      <ServiceWorkerCleanup />
     </div>
   )
 }

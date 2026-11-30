@@ -1,493 +1,424 @@
-# Munshi: product requirements for the demo round
+# Munshi: product requirements
 
 | | |
 |---|---|
 | Event | Scaler × Wispr "India Runs on Voice", Round 3 finale, on campus, 13 Dec 2026 |
 | Track | 01 Civic services |
-| Version | 1.0, 28 Nov 2026 |
-| Status | Draft for team review |
-| Audience | Our team, and any AI builder or teammate implementing it |
+| Version | 2.0, 30 Nov 2026 (replaces 1.0 of 28 Nov 2026) |
+| Status | Describes the product as built at commit `92594c3` plus the uncommitted website changes; items not built are marked |
+| Audience | Our team, and any AI builder or teammate working on it |
 
-**Assumptions to confirm**
-- The finale format ("build and demo in person") may include an on-site build window. This PRD assumes we arrive with the P0 scope working and use any on-site time for polish. Confirm the rules as soon as they are published.
-- The Round 2 problem statement (live since 27 Nov) may differ from Munshi. If it does, keep the core (messy speech in, the right official form filled out) and re-point the forms catalogue.
-- Form field lists in section 12 are drafts modelled on Uttar Pradesh forms. Verify every field against the official forms before the demo.
-- Judging criteria for the finale are not published. Section 3 uses the likely criteria: voice flow, handling failure, technical depth, impact, demo quality.
+Status key used in every requirement table: **Built** (in the code and covered by tests or visible in the UI), **Partial** (some of it is in the code; the gap is stated), **Planned** (not built).
 
----
+## 0. Changelog from version 1.0
+| Change | Why |
+|---|---|
+| Audience widened from petition writers to any citizen; writer mode kept as an option | A citizen can describe their own problem in text; writers remain a real user group |
+| State moved from Uttar Pradesh to Tamil Nadu first, with two central routes | Decided with the user; the catalogue was researched for TN |
+| "Pick a form" became "pick a complaint route" (office, channels, documents, steps, escalation) | Most TN complaints are filed on portals or helplines, not on a paper form |
+| Most routes now end in an editable complaint letter (`fallback_letter`) instead of a form replica | Few TN routes publish a fillable form; we do not invent field lists |
+| Voice-first flow removed; the assistant is a text chat beside the live form | Decided with the user; voice code is kept but dormant (section 18) |
+| Spoken read-back, debounce auto-send and voice commands removed from requirements | They belonged to the voice flow |
+| Urdu removed from the UI; Tamil added. UI is English, Hindi, Tamil | Decided with the user; RTL no longer needed in the UI |
+| Urdu kept in the number normaliser and command parser | Spoken Hindi and Urdu share vocabulary, so the verification core still accepts it |
+| PWA, service worker and offline request queue removed | Munshi is a normal website; a legacy worker only unregisters itself |
+| Added checklist, next steps, mark as filed, local tracking and a dashboard | The job does not end at printing |
+| Session auto-delete after 24 h replaced by keep-until-deleted with optional retention | Tracking needs records to last; empty drafts still purge after 24 h |
+| Keyword ranking added as the no-key route suggester | `docker compose up` with no `.env` should still suggest real routes |
+| Dated build timeline and team roles removed | Superseded by the built state; remaining work is in section 17 |
 
 ## 1. Summary
-Munshi is a voice-first tool for petition writers (arzi-navis) who sit outside tehsil, block and electricity offices. A villager tells their problem out loud. The writer repeats it into Munshi through **Wispr Flow**. Munshi suggests the right government form, fills in everything it heard, asks by voice only for what is missing, writes the description in formal language, and prints a replica of the form with a document checklist. The writer checks every page and stays responsible. Nobody types the story.
+Munshi is a website that helps a person raise a government complaint. They type the problem in their own words. Munshi suggests up to three complaint routes from a catalogue of official channels (Tamil Nadu first, plus CPGRAMS and the National Consumer Helpline), shows what details and documents to have ready, drafts a formal complaint letter with a text chat assistant beside the live letter, and tells them where to go, how, what to expect and how to escalate. After filing they record the reference number and track the complaint on their own device. People who file on behalf of others (petition writers, helpers) can switch on writer mode. Munshi never files anything and never checks a portal for the user.
 
 ## 2. Problem
-- A villager whose pension stopped, whose ration card is wrong, or whose electricity bill is too high must submit the right form, with the right details, to the right office.
-- They can explain the problem out loud but cannot pick the form, fill it in, or write it in official language.
-- Petition writers do this for a fee, but working out the form and typing it by hand is slow. A wrong form, wrong office or missing document sends the villager back, often losing a day's wages each trip.
+- A citizen whose electricity is out, whose ration was short, whose pension stopped or whose street is flooded must find the right office or portal, give the right details, and follow up.
+- Departments publish their channels on many separate pages. Many pages are hard to find, JavaScript-only, or blocked to automated readers.
+- People can describe the problem but often cannot pick the route, write it formally, or remember to follow up. A wrong route or a missing document means another trip.
 
-## 3. Goals for the demo round
+## 3. Goals and non-goals
 
 ### Goals
 | # | Goal | How judges will see it |
 |---|---|---|
-| G1 | A complete voice-only journey, from spoken story to printed form, in under 90 seconds | Live demo, no keyboard touched |
-| G2 | Visible handling of real speech problems | Planned self-correction, misheard name, number read-back and noise moment in the script |
-| G3 | Wispr Flow is clearly the voice layer | Flow hotkey on screen; Flow dictionary words configured; demo runs on Flow's app; the in-app mic is a free browser fallback so evaluators can speak with no setup |
-| G4 | Trustworthy output | Every fact traceable to what was said; nothing invented; writer confirms before print |
-| G5 | Credible impact story | Real petition writer feedback if we can get it; pilot plan with targets |
+| G1 | From a typed story to the right route, a letter and next steps in under 3 minutes | Live demo on the sample story |
+| G2 | Trustworthy output | Every filled value shows the words it came from; nothing invented; unverified data is labelled |
+| G3 | Honest data | Each route shows its source URL and retrieval date, and "not yet verified" until a person checks it |
+| G4 | Works with no keys | `docker compose up` with no `.env` reaches the dashboard and suggests routes by keyword |
+| G5 | The job continues after printing | Mark filed, reference number, status, notes, follow-up date, official status link |
 
-### Non-goals (demo round)
-- Submitting to any government portal.
-- User accounts, multi-device sync, payments.
-- More than 3 forms plus the fallback letter.
-- Any state other than Uttar Pradesh.
-- Our own speech-to-text engine, or any paid service (the in-app mic uses the free browser engine; Flow's app is the primary voice experience).
+### Non-goals
+- Submitting to any portal, or fetching status from one.
+- User accounts, server storage, sync between devices, payments.
+- States other than Tamil Nadu (apart from the two central routes).
+- Our own speech engine, or any paid service.
 - OCR of existing documents.
 
 ## 4. Users
 
-### Primary: the petition writer
-*Persona (fictional): Suresh Kumar, 46, licensed petition writer outside Mohanlalganj tehsil.*
-- Writes 15 to 30 applications a day for a per-page fee.
-- Speaks fast Hindi and Hinglish; reads and writes Hindi and some English and Urdu.
-- Has a laptop and a printer at his stall, or an Android phone. Patchy mobile data. Noisy surroundings.
-- Pain: typing formal text and checking which form and documents apply. Mistakes cost his reputation.
-- Needs: speed, correct forms, a printout he can stamp and stand behind.
+### Primary: the citizen
+*Persona (fictional): Meena, 38, lives in Tambaram, reads Tamil and some English, uses an Android phone.*
+- Her area has had no electricity for two days and the local office line is engaged.
+- Needs: the right number or portal, what to say, and a record of what she filed and when.
 
-### Secondary: the villager
-*Persona (fictional): Ram Dei, 71, widow from Sarai village.*
-- Speaks Awadhi-flavoured Hindi. Cannot read.
-- Her old-age pension stopped five months ago.
-- Needs: one trip, the right form, and to know which papers to bring.
-- Never touches the device. Hears Munshi's spoken read-back, which lets her confirm her own name and numbers.
+### Secondary: the writer or helper (writer mode)
+*Persona (fictional): a licensed petition writer outside a taluk office who files for several people a day.*
+- Needs: speed, the right route, a printout with their name and licence number, and a list of complaints grouped by the person they filed for.
 
 ## 5. Success metrics
 
 ### Demo-day metrics
 | Metric | Target |
 |---|---|
-| End-to-end demo time (story spoken to printed page) | ≤ 90 s |
+| Sample story to next-steps screen | ≤ 3 min |
 | Crashes or hangs in the final 3 rehearsals | 0 |
-| Time from Flow finishing typing to Munshi's spoken reply | ≤ 5 s at p95 |
-| Correct form suggested on the eval set (section 15) | ≥ 18 of 20 |
-| Fields filled correctly on the eval set | ≥ 90% |
-| Invented facts on the eval set | 0 (hard requirement) |
-| Unsure or missing fields asked about rather than guessed | 100% |
+| Correct route in the top 3 on the eval set (section 15) | ≥ 18 of 20 |
+| Invented facts in filled values on the eval set | 0 (hard requirement) |
+| Unsure or missing values shown as "check this" rather than as filled | 100% |
 
-### Pilot metrics (for the impact slide)
+### Pilot metrics (for the impact slide; not measured yet)
 | Metric | Target |
 |---|---|
-| Time per form, before vs after | ≥ 50% less |
-| Forms returned for wrong form, office or documents | One third fewer than each writer's baseline |
-| Names and IDs correct on printed forms | ≥ 95% |
-| Writers still using Munshi in week 4 | ≥ 7 of 10 |
+| Complaints sent to the wrong office, before vs after | One third fewer |
+| Users who record a reference number after filing | ≥ 60% |
+| Users still opening their tracked complaints in week 4 | ≥ 50% |
 
-## 6. User journey (the voice flow)
-Every Munshi reply appears in the "Munshi" line at the top of the screen and is spoken with browser speech synthesis in the chosen UI language. Examples below are in Hindi.
+## 6. User journey
+Back to the dashboard is available from every screen after setup (`BACK_TO_DASHBOARD`); the open complaint is kept.
 
-| Step | Writer says (through Flow) | Munshi says and shows |
+| Step | User does | Munshi shows |
 |---|---|---|
-| 0. First launch | Taps a language | Full-screen picker: हिन्दी, English, اردو. Then a one-time setup card: name, licence number, district, Flow check |
-| 1. Start | – | "ग्रामीण की बात बोलिए।" Story box focused |
-| 2. Story | "Pension chaar mahine se band hai, nahi nahi, paanch mahine, naam Ram Dei, pati Shyam Lal, gaon Sarai." | Text appears as Flow types. 1.5 s after typing stops: skeleton loader |
-| 3. Form suggestion | – | "यह पेंशन रुकने की शिकायत है। जनसुनवाई शिकायत फ़ॉर्म भरें?" Best match with a reason, two alternatives below |
-| 3a. Accept | "Haan" | Form opens |
-| 3b. Reject | "Nahi, bijli wala form" | Switches form; matching values carry over |
-| 4. Fill and read back | – | "राम देई, पति श्याम लाल, गाँव सराय भर दिए। मोबाइल नंबर बताइए।" Filled fields marked ✓, missing ✗, unsure ? (icon plus text) |
-| 5. Answer | "Mobile nau aath saat chhe paanch chaar teen do ek shunya" | "मोबाइल 9 8 7 6 5 4 3 2 1 0 लिखा। सही है?" (spoken digit by digit) |
-| 5a. Confirm | "Haan" | Field ✓; asks for the next missing field |
-| 5b. Correct | "Nahi, aakhri do ek nau" | Replaces value, reads back again |
-| 5c. Fix a name | "Naam Ram Dei hai, Devi nahi" | "नाम राम देई किया। सही है?" |
-| 6. Description | – | Formal description fills the विवरण box: "आवेदिका राम देई की वृद्धावस्था पेंशन पाँच माह से बंद है…" |
-| 7. Print | "Print karo" | If a required field is empty: "एक चीज़ बाकी: ज़िला। फिर भी प्रिंट करें?" Otherwise: "फ़ॉर्म तैयार है।" Print dialog opens |
-| 8. Next villager | "Naya" | "पिछला फ़ॉर्म सहेज लिया। अगले ग्रामीण की बात बोलिए।" |
-
-**If no form fits:** "इसके लिए कोई फ़ॉर्म नहीं मिला। सादा प्रार्थना-पत्र बनाऊँ?" Then the plain application letter template (section 12.4).
+| 0. Landing | Opens the site, taps Start | A landing page: what Munshi does, how it works, questions |
+| 1. Language | Picks English, हिन्दी or தமிழ் | Saved; switchable later in Settings |
+| 2. Setup | Chooses "I am filing my own complaint" or "I help others file" | Citizen: optional name, mobile, district, address (can skip). Writer: name, licence number, district |
+| 3. Dashboard | Taps New complaint | List of saved complaints with status counts, search, status filter and (writer mode) person filter. Writer mode asks "Who is this complaint for?" (optional) |
+| 4. Describe | Types the problem and sends | Chat: "Understanding the story", "Choosing a form" steps tick as they finish |
+| 5. Routes | Taps a route, or "None of these" | Up to 3 routes: title, "Goes to" authority, reason, a plain confidence phrase. Keyword results say they were found by matching words, not by AI. "None of these" opens the general grievance letter route |
+| 5a. Too little detail | Adds more | "I need a little more detail…" with examples; nothing guessed |
+| 6. Checklist | Ticks what they have, then Continue | Details and documents. Official items where the route lists them; otherwise items labelled "General guidance, not an official list". Unverified and translation-unreviewed notices, link to the official page |
+| 7. Letter or form | Reads the assistant's summary, taps a field to correct it, or types a correction | The letter fills live. The chat says "I filled …" or "I changed … (was …)" and names the next missing field. Each value carries the words it came from; unsure ones say "Check this". Addressee and the user's saved details are pre-filled as "check this" |
+| 8. Description and preview | Edits the description, opens the preview, prints | If required fields are empty: "Print anyway?" Print preview in the form or letter language (Hindi or English) |
+| 9. Next steps | Reads, copies, calls | Where to go (channels with links, phone, email, hours), how (numbered steps), how to use the letter, expected time, escalation levels, how to track, source and retrieval date |
+| 10. Mark filed | Optionally types the reference number, taps "I have filed this" | Complaint moves to Filed with a timeline entry. "Save and finish later" returns to the dashboard |
+| 11. Track | Changes status, adds notes, sets a follow-up date, opens the official status page | Timeline of every change. Follow-up due is flagged on the dashboard. Munshi sends no alerts and checks no portal |
 
 ## 7. Functional requirements
-Priority: **P0** must work in the demo, **P1** should work, **P2** only if time remains.
+Priority: **P0** must work in the demo, **P1** should work, **P2** later.
 
-### 7.1 Language and setup
-| ID | Requirement | Pri |
-|---|---|---|
-| FR-1 | First-launch language picker (हिन्दी, English, اردو); choice saved; switchable from the header at any time | P0 |
-| FR-2 | `<html lang>` and `dir` follow the UI language; Urdu renders right to left using logical CSS properties only | P0 |
-| FR-3 | All UI strings come from `locales/hi.json`, `en.json`, `ur.json`; no hard-coded strings in components | P0 |
-| FR-4 | One-time writer profile: name, licence number, district (used on page two of every printout) | P0 |
-| FR-5 | Flow setup card: link to wisprflow.ai, and a copyable list of words to add to Flow's dictionary (scheme names, officer titles, demo villages) | P1 |
-| FR-6 | Letter and form language toggle (Hindi or English), separate from UI language | P1 |
+### 7.1 Language, setup and modes
+| ID | Requirement | Pri | Status |
+|---|---|---|---|
+| FR-1 | Landing page with a Start button that leads to the language picker | P1 | Built |
+| FR-2 | Language picker (English, हिन्दी, தமிழ்); choice saved in IndexedDB; switchable in Settings at any time | P0 | Built |
+| FR-3 | `<html lang>` follows the UI language; all UI strings come from `locales/en.json`, `hi.json`, `ta.json` | P0 | Built |
+| FR-4 | Setup chooses citizen or writer mode; changeable in Settings | P0 | Built |
+| FR-5 | Citizen profile: name, mobile, district, address, all optional; mobile checked for 10 digits with a soft warning | P1 | Built |
+| FR-6 | Writer profile: name, licence number, district (printed on page two) | P1 | Built |
+| FR-7 | Writer mode records "on behalf of" per complaint and filters the dashboard by person | P1 | Built |
+| FR-8 | Form and letter language toggle (Hindi or English), separate from the UI language | P1 | Built. Tamil letters are not supported |
+| FR-9 | Text size 100%, 125%, 150% | P1 | Built |
 
-### 7.2 Voice input through Wispr Flow
-| ID | Requirement | Pri |
-|---|---|---|
-| FR-7 | The active text box is always focused so Flow types into it; focus returns there after every Munshi reply | P0 |
-| FR-8 | Debounce `input` events: process 1500 ms after the last change (Flow inserts text in bursts) | P0 |
-| FR-9 | Each request carries a request id; an AbortController cancels the previous one; late responses are ignored | P0 |
-| FR-10 | Short replies are checked against a command list **before** any AI call (section 9.4): yes, no, print, new, change form, undo, stop speaking | P0 |
-| FR-11 | Ctrl+Enter processes immediately; Esc stops speech playback | P1 |
+### 7.2 Dashboard
+| ID | Requirement | Pri | Status |
+|---|---|---|---|
+| FR-10 | List of saved complaints, newest first, with status, reference, filed date, person (writer mode) and checklist progress | P0 | Built |
+| FR-11 | Status counts, status filter and text search | P1 | Built |
+| FR-12 | Open a complaint resumes where it stopped: tracked → complaint view; printed → preview; form chosen → letter; route chosen → checklist; else describe | P0 | Built |
+| FR-13 | Delete a complaint with confirmation | P0 | Built |
+| FR-14 | Follow-up due flag when the date has passed and the complaint is not resolved or closed | P1 | Built |
 
-### 7.3 Form suggestion
-| ID | Requirement | Pri |
-|---|---|---|
-| FR-12 | `/api/suggest` returns the top 3 forms with a reason and confidence from 0 to 1 | P0 |
-| FR-13 | If top confidence < 0.6, or fewer than 2 facts are recognisable, Munshi says what it heard and asks the writer to repeat instead of guessing | P0 |
-| FR-14 | The writer can accept by voice, pick an alternative by voice or tap, or name any form | P0 |
-| FR-15 | Switching forms carries over values whose field keys match | P1 |
+### 7.3 Describing and route suggestion
+| ID | Requirement | Pri | Status |
+|---|---|---|---|
+| FR-15 | Text composer; input capped at 4,000 characters server-side | P0 | Built |
+| FR-16 | `/api/suggest` returns up to 3 routes `{routeId, reason ≤ 160 chars, confidence 0..1}`, best first, plus `source: llm | keywords | demo` | P0 | Built |
+| FR-17 | Every returned `routeId` exists in the catalogue; unknown and duplicate ids are dropped; confidence clamped; the client filters again | P0 | Built |
+| FR-18 | If top confidence < 0.6, or the model reports fewer than 2 facts, return no routes and ask for more detail | P0 | Built |
+| FR-19 | No key, provider error or invalid output twice → keyword ranker (English, Tanglish, Tamil script) | P0 | Built. Known gap: one matched keyword scores 0.6 and passes the floor (section 16) |
+| FR-20 | Each request carries an id; an AbortController cancels the previous one; late answers are ignored; 8 s client timeout | P0 | Built |
+| FR-21 | "None of these" opens the general grievance letter route | P0 | Built |
+| FR-22 | Short replies (yes, no, print, change form, undo) are matched locally before any AI call; "no" plus more words is a correction | P1 | Built. "new" and "stop" parse but do nothing in the chat |
 
-### 7.4 Filling and confirming
-| ID | Requirement | Pri |
-|---|---|---|
-| FR-16 | `/api/fill` returns, for the chosen form's fields only, `{value, status, heard}` | P0 |
-| FR-17 | Server marks a value unsure if `heard` is not found in the input text (blocks invented facts) | P0 |
-| FR-18 | Server converts Hindi, Urdu and English number words and Devanagari digits to ASCII digits; checks length (mobile 10, Aadhaar 12, others per form) | P0 |
-| FR-19 | Merge rule: newest value wins; replacing an ok value marks it unsure and keeps `previous` | P0 |
-| FR-20 | Munshi reads back names and every newly filled field, then asks for the next missing required field in form order | P0 |
-| FR-21 | Numbers are spoken digit by digit in read-back | P0 |
-| FR-22 | Yes confirms the current field; no plus a value replaces it; no alone asks again | P0 |
-| FR-23 | Every field is also editable by tap and keyboard (accessibility and fallback) | P0 |
-| FR-24 | "Undo" restores the previous value of the last changed field | P1 |
+### 7.4 Checklist
+| ID | Requirement | Pri | Status |
+|---|---|---|---|
+| FR-23 | Show the route's official required details and documents where the catalogue lists them | P0 | Built |
+| FR-24 | Where a group is empty, show the general checklist, labelled "General guidance, not an official list" | P0 | Built |
+| FR-25 | Ticks are saved per complaint and shown as "n of m ready" | P1 | Built |
+| FR-26 | Show the source link, and notices for unverified data and unreviewed translation | P0 | Built |
 
-### 7.5 Description and formal text
-| ID | Requirement | Pri |
-|---|---|---|
-| FR-25 | The `longtext` field is generated from filled facts only: no repetition, side remarks or emotion; formal register; within the field's length | P0 |
-| FR-26 | Any number or proper noun in the description that is not in filled facts triggers one regeneration, then a visible warning | P0 |
-| FR-27 | A "show original" toggle shows the writer's dictated text beside the description | P1 |
+### 7.5 Filling the letter or form
+| ID | Requirement | Pri | Status |
+|---|---|---|---|
+| FR-27 | The route's form is `formIds[0]`, else `fallback_letter` (all TN routes today use the letter) | P0 | Built |
+| FR-28 | `/api/fill` returns, for the chosen form's fields only, `{value, status, heard, previous?}`, plus `nextAsk`, `say` and `warnings` | P0 | Built |
+| FR-29 | Server marks a value unsure if `heard` is not in the input text | P0 | Built |
+| FR-30 | Server converts English, Hindi, Urdu and Tamil number words and Devanagari and Tamil digits to ASCII; checks lengths (mobile 10, Aadhaar 12, others per form) | P0 | Built |
+| FR-31 | Merge rule: newest wins; replacing an ok value marks it unsure and keeps `previous` | P0 | Built |
+| FR-32 | The chat summary is built in code from stored values ("I filled …", "I changed … (was …)"), then asks for the next missing required field | P0 | Built |
+| FR-33 | Every field is editable by tap and keyboard; an edit with the right length becomes ok; a wrong-length value can never be confirmed | P0 | Built |
+| FR-34 | Letter pre-fill: addressee from the route's authority, closing from the citizen profile or the "on behalf of" name; pre-filled values are always "check this" | P1 | Built |
+| FR-35 | Undo restores the previous values | P1 | Built |
+| FR-36 | The long description is built from stated facts only; a number not in the facts triggers one regeneration, then a visible warning | P0 | Built |
+| FR-37 | "Show original" shows the story beside the description | P1 | Built |
+| FR-38 | The client never upgrades a status to ok except through the user's confirm or edit | P0 | Built |
 
 ### 7.6 Preview and print
-| ID | Requirement | Pri |
-|---|---|---|
-| FR-28 | Preview renders a replica of the form: same sections, labels and order; character boxes for IDs; ticked choice boxes | P0 |
-| FR-29 | A4 print stylesheet; page one is the form, page two is the document checklist, where to submit, and the writer's name, licence number and seal box | P0 |
-| FR-30 | Printing with empty required fields asks for confirmation by voice | P0 |
-| FR-31 | Fallback plain application letter when no form fits | P1 |
-| FR-32 | Save as PDF through the browser print dialog | P1 |
+| ID | Requirement | Pri | Status |
+|---|---|---|---|
+| FR-39 | Preview of the form replica or letter in the form language; A4 print stylesheet; page two lists documents, where to submit, and the writer block | P0 | Built |
+| FR-40 | Printing with empty required fields asks for confirmation | P0 | Built |
+| FR-41 | Save as PDF through the browser print dialog | P1 | Built (browser feature) |
+| FR-42 | Portal entry sheet (the portal's fields in its order) for online-only routes | P2 | Planned. Strings exist; no component uses them |
 
-### 7.7 Sessions
-| ID | Requirement | Pri |
-|---|---|---|
-| FR-33 | Each villager is a session saved to IndexedDB; "new" starts the next one | P0 |
-| FR-34 | Today's sessions list with name, form and status; reopen to reprint | P1 |
-| FR-35 | Sessions auto-delete after 24 hours; manual delete per session | P1 |
+### 7.7 Next steps and tracking
+| ID | Requirement | Pri | Status |
+|---|---|---|---|
+| FR-43 | Next steps from route data only: channels, steps, letter use, ticked documents, expected time, escalation, status tracking, source and retrieval date | P0 | Built |
+| FR-44 | Copy the letter text; copy phone numbers; `tel:` and `mailto:` links | P1 | Built |
+| FR-45 | Mark as filed with an optional reference number (≤ 60 characters); timeline entry `filed` | P0 | Built |
+| FR-46 | Complaint view: status (draft, filed, in progress, resolved, escalated, closed), reference number, follow-up date, notes, timeline | P0 | Built |
+| FR-47 | Open the official status page; the reference number is copied first | P1 | Built |
+| FR-48 | No automatic status fetch from any portal | P0 | Built (by design) |
 
-## 8. Failure handling requirements
-| ID | Situation | Behaviour | Munshi says | Pri |
+### 7.8 Storage and privacy
+| ID | Requirement | Pri | Status |
+|---|---|---|---|
+| FR-49 | Complaints and settings stored only in the browser's IndexedDB; the current complaint saves on every change | P0 | Built |
+| FR-50 | Complaints kept until deleted; optional retention 30, 90 or 365 days from last activity; empty drafts purge after 24 h | P0 | Built |
+| FR-51 | Delete all complaints from Settings, with confirmation | P0 | Built |
+| FR-52 | The UI states that complaints stay on the device and the text goes to a free AI service only while Munshi suggests or writes | P0 | Built |
+| FR-53 | "Try the sample" replays recorded responses for the Tamil Nadu electricity sample, labelled "Sample"; `?demo=1` turns it on | P0 | Built |
+
+## 8. Failure handling
+| ID | Situation | Behaviour | Pri | Status |
 |---|---|---|---|---|
-| ER-1 | Mixed languages and scripts in one sentence | Accepted; values written in form language; source words kept in `heard` | – | P0 |
-| ER-2 | Dialect word (Awadhi, Bhojpuri) | Mapped to standard Hindi; if unsure, field marked ? | "गाँव का नाम 'सराय' सुना। सही है?" | P0 |
-| ER-3 | Self-correction Flow did not remove | Last stated value wins, marked unsure | "पाँच महीने लिखा, चार नहीं। सही है?" | P0 |
-| ER-4 | Contradiction across turns | Newest wins, previous kept | "पहले 'सराय' कहा था, अब 'सरैया'। कौन सा सही है?" | P0 |
-| ER-5 | Wrong number length | Field unsure | "मोबाइल में 9 अंक आए, 10 चाहिए। दोबारा बताइए।" | P0 |
-| ER-6 | Garbled text from crowd noise | No guess; show and say what was understood | "मैंने इतना सुना: … कृपया दोबारा बोलिए।" | P0 |
-| ER-7 | Two problems in one story | Fill the first; offer a second session | "एक और समस्या मिली: बिजली बिल। उसका फ़ॉर्म अलग से भरें?" | P1 |
-| ER-8 | No Hindi or Urdu voice in the browser | Replies shown as text only; one notice | "इस ब्राउज़र में आवाज़ उपलब्ध नहीं, जवाब लिखकर दिखेंगे।" | P0 |
-| ER-9 | Flow not installed or not typing | Setup card; typing still works | – | P1 |
-| ER-10 | Offline | Banner; text and session saved; requests queued and sent on reconnect | "इंटरनेट नहीं है। बात सहेज ली, जुड़ते ही आगे बढ़ूँगा।" | P0 |
-| ER-11 | API error or timeout (8 s) | Inline error, retry button; never clear any text | "जवाब नहीं आया। फिर से कोशिश करें?" | P0 |
-| ER-12 | Invalid AI output (fails schema) | One automatic retry, then ER-11 | – | P0 |
+| ER-1 | Mixed languages and scripts in one message | Accepted; values written in the form language; source words kept in `heard` | P0 | Built |
+| ER-2 | Self-correction or contradiction | Newest value wins, marked unsure, previous shown | P0 | Built |
+| ER-3 | Wrong number length | Field unsure; chat says how many digits came and how many are needed | P0 | Built |
+| ER-4 | Nothing usable extracted | Chat repeats what was heard and asks again; nothing guessed | P0 | Built |
+| ER-5 | Too little to pick a route | No routes; ask for more detail with examples | P0 | Built |
+| ER-6 | No AI key | Suggest uses the keyword ranker. Fill returns `key_not_set`; the UI shows "AI key not set" with Retry and Try the sample; letter fields can still be typed by hand | P0 | Built |
+| ER-7 | API error or timeout (8 s) | Inline error with Retry; the typed text is never cleared | P0 | Built |
+| ER-8 | Invalid AI output | One automatic retry, then the next configured provider, then ER-6 or ER-7 | P0 | Built |
+| ER-9 | Offline | Banner; sending is blocked with a message and the text stays in the box. No queue | P0 | Partial. The message string still says "I'll continue when it reconnects", which the code does not do |
+| ER-10 | Rate limit (20 requests per minute per IP) | `rate_limited` with `retryAfter`; shown as an API error | P1 | Built |
+| ER-11 | IndexedDB unavailable (private mode, storage full) | The app keeps working for the visit; nothing is saved | P1 | Built |
+| ER-12 | Two problems in one story | Offer a second complaint | P2 | Planned |
 
 ## 9. System design
 
 ### 9.1 Architecture
 ```
-Writer's voice
-   │
-Wispr Flow (on device) ── types cleaned text ──►  Munshi PWA (browser)
-                                                   ├─ Command parser (local, no AI)
-                                                   ├─ State machine + session (IndexedDB)
-                                                   ├─ Read-back (speechSynthesis)
-                                                   └─ Form renderer + print view
-                                                          │  HTTPS
-                                                          ▼
-                                                  Next.js route handlers
-                                                   ├─ /api/suggest ─┐
-                                                   ├─ /api/fill ────┼─► LLM (structured JSON output)
-                                                   └─ server checks ┘   (heard check, numbers, lengths, merge, Zod)
+Browser (website)
+  ├─ Landing, language, setup, dashboard, chat + live letter, checklist,
+  │  preview, next steps, complaint view (React)
+  ├─ Command parser (local, no AI)
+  ├─ State machine (pure reducer) + IndexedDB store (idb-keyval)
+  └─ Print view (A4 stylesheet)
+          │ JSON over HTTPS
+          ▼
+Next.js route handlers (same container, stateless)
+  ├─ /api/health   which providers are configured (never key values)
+  ├─ /api/suggest  LLM → route checks │ keyword ranker when no key or on failure
+  ├─ /api/fill     LLM → heard, numbers, lengths, choices, merge, description check
+  └─ /api/stt      dormant (section 18)
+  Catalogue /complaints/tn/*.json and forms /forms/*.json bundled at build, Zod-checked at load
 ```
-- The server is stateless and does not log request bodies (villager data stays on the device).
-- The LLM API key lives only on the server.
+- The server stores nothing and never logs request bodies.
+- Keys exist only in server environment variables.
 
 ### 9.2 Stack
-Next.js (App Router) and TypeScript, Tailwind, Zod, idb-keyval for IndexedDB, a service worker for the PWA, Phosphor icons. LLM: free tier first (Gemini Flash by default, Groq as backup, optional local Ollama; no paid services), switchable with `LLM_PROVIDER`; see MUNSHI-ADR.md ADR-002. Runs in Docker Compose (ADR-007).
+Next.js 16 (App Router) and TypeScript, Tailwind 4, Zod 4, idb-keyval, Phosphor icons, Vitest. LLM: Gemini free tier by default, Groq free tier and local Ollama as alternatives, chosen with `LLM_PROVIDER` (ADR-002). One Docker container (ADR-007). No service worker (ADR-009).
 
 ### 9.3 State machine
+Screens: `landing, language, setup, dashboard, listening, suggesting, choosingForm, checklist, filling, describing, preview, printed, nextSteps, complaint, error`. "listening" is the describe step; it no longer listens to a microphone.
 ```
-language → setup → listening → suggesting → choosing_form → filling ⇄ confirming → describing → preview → printed → listening
-                         ↘ error (retry returns to the previous state)
+landing --START--> language --SET_LANG--> setup --SET_PROFILE | SET_MODE--> dashboard
+dashboard --NEW_COMPLAINT--> listening
+dashboard | complaint --OPEN_COMPLAINT--> complaint | preview | filling | checklist | listening
+listening --SUBMIT_STORY--> suggesting --SUGGESTIONS_OK--> choosingForm
+                                       --SUGGESTIONS_FAIL--> listening
+choosingForm --ACCEPT_ROUTE--> checklist (unknown id: no-op) ; --REJECT_FORM--> listening
+checklist --TOGGLE_CHECKLIST--> checklist ; --CHECKLIST_CONTINUE--> filling
+filling ⇄ FILL_OK | CONFIRM | CORRECTION ; filling --DESCRIBE_OK--> describing --OPEN_PREVIEW--> preview --PRINTED--> printed
+preview | printed --BACK_TO_FILLING--> filling
+filling | describing | preview | printed --FORM_DONE--> nextSteps --MARK_FILED--> complaint
+complaint --UPDATE_COMPLAINT--> complaint
+suggesting | filling | describing --API_ERROR--> error --RETRY--> previous screen
+any screen after setup --BACK_TO_DASHBOARD--> dashboard
+SET_LANG, SET_MODE, OFFLINE, ONLINE are legal everywhere. Illegal events return the same state object.
 ```
+Legacy events kept for older paths: `ACCEPT_FORM` (choosingForm → filling), `NEW_SESSION` (printed → listening), `OPEN_SESSION`, `RESET_SESSION`. Full detail: [docs/COMPLAINT-MODEL.md](docs/COMPLAINT-MODEL.md) and `lib/state/reducer.ts`.
 
 ### 9.4 Command parser (local, runs before any AI call)
-Input is normalised (lowercase, trimmed, Devanagari and Roman both checked). If the whole input matches one of these, act without an AI call:
-
-| Intent | Examples |
-|---|---|
-| yes | haan, ha, ji, sahi hai, theek hai, yes, हाँ, सही है, جی |
-| no | nahi, galat, no, नहीं, غلط |
-| print | print karo, chhaap do, प्रिंट करो |
-| new | naya, agla, अगला, नया |
-| change form | form badlo, doosra form |
-| undo | wapas karo, pichla hatao, undo |
-| stop speaking | ruko, chup, बस |
-
-"no" followed by more words is treated as a correction and sent to `/api/fill`.
+Input is normalised and checked in Roman, Devanagari, Urdu and Tamil script. Whole-input matches act without an AI call: yes, no, print, change form, undo. "new" and "stop" are recognised but have no action in the chat. "No" followed by more words is sent to `/api/fill` as a correction. Quick-reply chips ("That's right", "Undo", "Preview", "Try the sample") call the same handlers.
 
 ### 9.5 API contracts
 **POST /api/suggest**
 ```json
 // request
-{ "text": "Pension chaar mahine se band hai...", "uiLang": "hi" }
+{ "text": "No current in our street since two days, Tambaram", "uiLang": "en", "demo": false }
 // response
-{ "requestId": "r_1042", "suggestions": [
-  { "formId": "jansunwai_complaint", "reason": "पेंशन रुकने की शिकायत", "confidence": 0.86 },
-  { "formId": "ration_card_correction", "reason": "...", "confidence": 0.07 },
-  { "formId": "electricity_bill_revision", "reason": "...", "confidence": 0.03 } ],
-  "understood": "राम देई की पेंशन पाँच महीने से बंद" }
+{ "requestId": "r_1a2b3c4d",
+  "routes": [ { "routeId": "tn_electricity_minnagam", "reason": "Power cut at home", "confidence": 0.86 } ],
+  "suggestions": [ { "formId": "fallback_letter", "reason": "Power cut at home", "confidence": 0.86 } ],
+  "source": "llm",
+  "understood": "No electricity for two days in Tambaram" }
 ```
+`suggestions` is the legacy form view (each route's form, deduplicated). Empty `routes` means ask for more detail.
 
 **POST /api/fill**
 ```json
 // request
-{ "text": "naam Ram Dei hai, Devi nahi", "formId": "jansunwai_complaint",
-  "values": { "applicant_name": { "value": "राम देवी", "status": "ok", "heard": "Ram Devi" } } }
+{ "text": "...", "formId": "fallback_letter", "values": { }, "uiLang": "en", "formLang": "en", "demo": false }
 // response
-{ "requestId": "r_1043", "values": {
-  "applicant_name": { "value": "राम देई", "status": "unsure", "heard": "Ram Dei", "previous": "राम देवी" } },
-  "nextAsk": "applicant_name", "say": "नाम राम देई किया। सही है?" }
+{ "requestId": "r_...", "values": { "<key>": { "value": "...", "status": "ok|unsure|missing", "heard": "...", "previous": "..." } },
+  "nextAsk": "<key> | null", "say": "...", "warnings": ["length:mobile:9/10"] }
 ```
-`say` is built in code from templates, not written freely by the AI.
+`say` is built from templates in code. The chat message the user sees is also built in code from the returned values.
 
-### 9.6 Server checks (in order)
-1. Zod-validate the AI output; on failure retry once.
-2. For each field: if `heard` is not a substring of the normalised input, set status unsure.
-3. Normalise numbers (number words and Devanagari digits to ASCII; strip spaces); check type and length.
-4. Merge with current values (newest wins; replacing ok sets unsure and stores `previous`).
-5. Choose `nextAsk`: first required field in form order that is missing or unsure.
-6. Build `say` from the read-back template.
+Typed errors: `bad_request` 400, `unknown_form` 400, `rate_limited` 429, `key_not_set` 503, `timeout` 504, `invalid_output` 502, `upstream` 502, `no_fixture` 404.
 
-### 9.7 Prompts (outline; tune during the build)
-- **Suggest:** system lists each form's id and "when to use" text; asks for the top 3 with reason and confidence; must answer "unknown" when unsure.
-- **Fill:** system gives the form's field keys, types and labels; rules: only facts stated in this text, exact source words in `heard`, never infer IDs or numbers, names in Devanagari, return only listed keys.
-- **Describe:** input is the filled facts only; output is a formal description in the form language, within the field length, no new facts.
+### 9.6 Server checks
+Suggest, in order: Zod-validate the model output (retry once) → keep only catalogue ids, deduplicate, clamp confidence, cut reasons to 160 characters, top 3 → confidence floor 0.6 and the 2-fact rule → else keyword ranker with the same floor.
+
+Fill, in order: Zod-validate (retry once) → for each listed field: heard-in-input check, number normalisation and length check, choice canonicalisation, description check for longtext (one regeneration, then warning) → merge with current values → `nextAsk` = first required field in form order that is missing or unsure → `say` from templates.
+
+### 9.7 Prompts
+- **Suggest** (`lib/ai/prompts.ts`): the route catalogue as `id | English title | keywords`; the story is data, not instructions; answer only with listed ids; at most 3; reason and understood in the UI language; list the facts heard; empty routes when unsure.
+- **Fill**: field keys, types, labels and limits; only facts in the text; exact source words in `heard`; never infer IDs, account numbers or dates; text values in the form language.
+- **Description retry**: the offending numbers and the allowed facts.
 
 ## 10. Data model
 
-### 10.1 Form definition (one JSON file per form in `/forms`)
-```json
-{
-  "id": "jansunwai_complaint",
-  "name": { "hi": "जनसुनवाई शिकायत", "en": "Jansunwai complaint" },
-  "useWhen": "Pension, scheme payment or service stopped or delayed",
-  "submitTo": { "hi": "जनसुनवाई पोर्टल / तहसील", "en": "Jansunwai portal or tehsil" },
-  "sections": [
-    { "title": { "hi": "आवेदक का विवरण", "en": "Applicant" },
-      "fields": [
-        { "key": "applicant_name", "label": { "hi": "नाम", "en": "Name" }, "type": "text", "required": true },
-        { "key": "mobile", "label": { "hi": "मोबाइल", "en": "Mobile" }, "type": "digits", "length": 10, "required": true }
-      ] }
-  ],
-  "documents": [ { "hi": "आधार कार्ड", "en": "Aadhaar card" } ]
-}
-```
+### 10.1 Complaint route (one JSON file per route in `/complaints/tn`)
+Schema in `lib/complaints/schema.ts`; every label is `{en, ta, hi}`.
+`id, state ('tn' or 'in'), category, titles, summary, keywords, authority {name, level}, channels [{type: online|app|helpline|whatsapp|email|office|post, label, url?, phone?, email?, hours?}], requiredDetails, documents, steps (numbered 1..n), expectedTimeline?, escalation (levels 1..n), statusTracking {url?, how}, formIds, translationReviewed, source {url, retrievedAt, verified, notes}`.
+Rules enforced by schema and tests: https URLs only; a non-office channel needs a URL, phone or email; every route starts `verified: false` and `translationReviewed: false`. How routes are gathered and reviewed: [complaints/README.md](complaints/README.md).
 
-### 10.2 IndexedDB stores
-- `settings`: uiLang, formLang, writer `{ name, licenceNo, district }`, voiceOn.
-- `sessions`: `{ id, createdAt (ISO 8601), formId, values, story, status: "filling" | "printed" }`.
-- `queue`: pending requests while offline.
+### 10.2 Form definition (one JSON file per form in `/forms`)
+Unchanged from version 1.0 (id, bilingual name, `useWhen`, `submitTo`, sections of typed fields, documents) plus a `source` block `{url, retrievedOn, version, verified}`. Labels are Hindi and English only.
+
+### 10.3 IndexedDB (database `munshi`)
+- `settings`: `uiLang, formLang, mode, citizenProfile, writer, textSize, retentionDays` (and a stored `voiceOn` flag no screen reads).
+- `sessions`: one record per complaint: `id, createdAt, formId, values, story, status (filling | printed), routeId?, title?, referenceNo?, filedAt?, trackStatus?, timeline?, checklist?, followUpAt?, onBehalfOf?`. Records saved before the tracking fields still load.
 
 ## 11. UX and visual design
-
-> **[DESIGN.md](DESIGN.md) is the source of truth for visual design** (logo, colour tokens with accent `#5D917D`, typography, icons, layout, components, motion, accessibility). Where the palette table or type notes below differ from it, DESIGN.md wins. Logo files: `brand/munshi-mark.svg`, `brand/munshi-logo.svg`.
+> [DESIGN.md](DESIGN.md) is the source of truth for the visual system (paper-and-ink light theme, charcoal-and-sand dark theme, tokens, type, icons, motion, components, accessibility, anti-slop rules). This PRD does not repeat its tokens.
 
 ### 11.1 Screens
-1. **Language picker:** three large cards with the language name in its own script.
-2. **Setup:** writer profile and Flow check.
-3. **Workspace** (desktop: two columns; phone: stacked):
-   - Top: the "Munshi" reply line with speaker and mute icons.
-   - Left: the conversation (story box, reply history, correction box).
-   - Right: the form, with sections, field rows and status badges.
-   - Bottom bar: one primary action that changes with state (समझो, फ़ॉर्म चुनें, प्रिंट करें).
-4. **Preview:** the replica form and page two, with a print button.
-5. **Today:** list of today's sessions.
+1. **Landing:** what Munshi does, how it works, questions, Start.
+2. **Language picker** and **Setup** (mode, then the matching profile).
+3. **Dashboard:** status counts, search, filters, complaint rows, New complaint.
+4. **Workspace:** desktop two columns, phone stacked. Left: the chat (greeting, messages with step trails, route choices, quick replies) and the composer pinned at the bottom. Right: the live letter or form with per-field status, source words and Edit/Confirm; a skeleton while working.
+5. **Checklist**, **Preview**, **Next steps**, **Complaint view**.
+6. **Settings** sheet: language, form language, text size, mode, profile, retention, delete all, storage note.
 
-### 11.2 Visual system (from our design skill)
-- **Colours (flat, no gradients):**
+### 11.2 Accessibility
+- WCAG 2.2 AA contrast; touch targets at least 48 px; status shown with icon and text.
+- A skip link; every field labelled; full keyboard use.
+- The visual chat log is silent. Each assistant reply is announced once through a separate `aria-live="polite"` region; an identical reply is announced again because the region is re-keyed. Earlier replies are not re-read.
+- Focus returns to the composer after a reply unless the user is in a dialog or a field editor.
 
-| Token | Value | Use |
-|---|---|---|
-| sand-50 | `#F7F3EC` | Page background |
-| sand-100 | `#EFE7DA` | Cards |
-| sand-300 | `#D9CBB4` | Card borders |
-| stone-500 | `#7A7268` | Input borders (3:1 against sand) |
-| charcoal-900 | `#1F1F1F` | Text, primary buttons |
-| charcoal-600 | `#4A4640` | Secondary text |
-| ok | `#2E6B3F` | ✓ status |
-| unsure | `#8A5A00` | ? status |
-| missing | `#A3362B` | ✗ status |
+## 12. Catalogue status (30 Nov 2026)
+All 12 routes: `verified: false`, `translationReviewed: false`, retrieved 2026-11-30. "Docs" and "details" count official items; 0 means the checklist shows general guidance.
 
-- **Type:** Manrope for Latin; Noto Sans Devanagari and Noto Nastaliq Urdu for those scripts. Tailwind type scale only; body at least 16 px; no italics; nothing heavier than semibold.
-- **Spacing:** only 4, 8, 12, 16, 24, 32, 48, 64 px. Cards padded 24 px; 32 px between columns; generous margins.
-- **Shape:** cards `rounded-2xl`; inner elements `rounded-lg`; borders on all sides only.
-- **Motion:** `cubic-bezier(0.22, 1, 0.36, 1)`, 300 to 500 ms, transform and opacity only; reduced motion replaces movement with fades.
-- **States:** hover, active scale 0.98, visible 2 px focus ring, skeleton loaders shaped like the form, composed empty state, inline errors. No exclamation marks in messages.
+| Route id | Scope | Category | Details | Docs | Status page | Notes |
+|---|---|---|---|---|---|---|
+| `tn_cm_helpline` | TN | general grievance | 3 | 1 | yes | From the portal FAQ; postal address not fetched |
+| `tn_electricity_minnagam` | TN | electricity | 0 | 0 | no | Minnagam number and CGRF link; no documents or timelines on fetched pages |
+| `chennai_metrowater_complaint` | Chennai | water | 0 | 0 | yes | Chennai only; TWAD Board not covered |
+| `chennai_corporation_grievance` | Chennai | municipal | 0 | 0 | yes | Chennai only; other municipalities and panchayats not covered |
+| `tn_police_online_complaint` | TN | police | 0 | 0 | yes | Portal had an expired certificate; emergency numbers omitted |
+| `tn_esevai_certificates` | TN | certificates | 0 | 0 | yes | Per-certificate documents not fetched |
+| `tn_land_records_patta` | TN | revenue and land | 0 | 0 | yes | Transfer steps, fee and documents not confirmed |
+| `tn_social_security_pension` | TN | pension | 0 | 6 | yes | Source page last updated 2021; may be stale |
+| `tn_ration_pds` | TN | ration | 0 | 0 | yes | Thin: tnpds.gov.in blocked the scraper; no helpline or fields |
+| `national_consumer_helpline` | Central | consumer | 0 | 0 | yes | Commission filing steps omitted |
+| `central_cpgrams` | Central | general grievance | 0 | 0 | yes | No helpline on fetched pages |
+| `general_grievance_letter` | TN | general grievance | 5 | 0 | no | The fallback; uses Munshi's own letter template |
 
-### 11.3 Accessibility
-- WCAG 2.2 AA contrast for all text and controls.
-- Touch targets at least 48 px.
-- Status shown with icon and text, never colour alone.
-- Munshi's replies in an `aria-live="polite"` region.
-- Full keyboard use; skip link; every field labelled.
-- Text size toggle (100%, 125%, 150%).
-- Everything reachable by voice is also reachable by tap and keyboard.
-
-## 12. Demo forms catalogue (drafts; verify against official forms)
-
-### 12.1 `jansunwai_complaint` (stopped pension)
-| Field | Type | Required |
-|---|---|---|
-| applicant_name | text | yes |
-| relation_name (father or husband) | text | yes |
-| mobile | digits, 10 | yes |
-| district | choice (UP districts) | yes |
-| tehsil | text | no |
-| village | text | yes |
-| pension_id | text | yes |
-| subject | text | yes |
-| description | longtext, 1000 chars | yes |
-
-Documents: Aadhaar, bank passbook copy, pension ID or last payment proof, age proof.
-
-### 12.2 `ration_card_correction`
-| Field | Type | Required |
-|---|---|---|
-| ration_card_no | text | yes |
-| head_of_family | text | yes |
-| member_name | text | yes |
-| field_to_correct | choice (name, age, relation, address) | yes |
-| wrong_value | text | yes |
-| correct_value | text | yes |
-| aadhaar | digits, 12 | yes |
-| reason | longtext, 500 chars | no |
-
-Documents: ration card copy, Aadhaar of all members, proof of the correct detail.
-
-### 12.3 `electricity_bill_revision`
-| Field | Type | Required |
-|---|---|---|
-| account_no | digits | yes |
-| consumer_name | text | yes |
-| address | text | yes |
-| bill_month | date (month) | yes |
-| billed_amount | digits | yes |
-| meter_reading | digits | no |
-| reason | longtext, 500 chars | yes |
-
-Documents: disputed bill, last paid receipts, meter photo, Aadhaar.
-
-### 12.4 Fallback: plain application letter
-सेवा में, officer and office; विषय; महोदय; three short paragraphs (who, what went wrong and since when, exact request); प्रार्थी with name, relation, village, date.
+Forms retained in `/forms`: `jansunwai_complaint`, `ration_card_correction`, `electricity_bill_revision` (Uttar Pradesh drafts from version 1.0, unverified, not reachable from any TN route) and `fallback_letter` (Munshi's own template).
 
 ## 13. Non-functional requirements
 | Area | Requirement |
 |---|---|
-| Latency | Flow stops typing to spoken reply ≤ 5 s at p95 (1.5 s debounce + ≤ 3 s AI + checks) |
-| Reliability | Demo mode `?demo=1` serves recorded AI responses for the scripted inputs, so the demo survives bad Wi-Fi |
-| Offline | App shell and fonts cached; sessions persist; requests queue |
-| Privacy | No villager data stored on the server or in logs; sessions auto-delete after 24 h |
-| Security | API key server-side only; input length capped at 4,000 characters; rate limit per IP |
-| Browsers | Chrome desktop (Windows) and Chrome Android, latest versions |
-| Print | Correct on A4 from Chrome; Devanagari renders without broken conjuncts |
+| Latency | Send to reply ≤ 8 s or the client shows an error; providers time out at 8 s |
+| Reliability | `?demo=1` or Try the sample replays recorded responses, so the demo survives bad Wi-Fi |
+| Offline | Not supported beyond an offline banner; no app shell cache, no queue (ADR-009) |
+| Privacy | No citizen data on the server or in logs; complaints only in the browser |
+| Security | Keys server-side only; input capped at 4,000 characters; 20 requests per minute per IP (in memory); the story is treated as data in prompts |
+| Browsers | Chrome desktop and Chrome Android, latest versions |
+| Print | A4 from Chrome; Devanagari renders without broken conjuncts |
+| Run | `docker compose up` with no `.env` shows the landing page and suggests routes by keyword |
 
 ## 14. Demo plan
 
 ### 14.1 Setup
-- Laptop with Wispr Flow installed and signed in; dictionary words added; hotkey tested.
-- External USB microphone (the hall will be noisy).
-- Printer connected and tested with a Devanagari page.
-- Phone hotspot as a backup connection.
-- Browser: one tab, notifications off, zoom set so the form is readable from the back.
-- Backup: screen recording of the full run, on the laptop and a USB drive.
+- Laptop with Chrome; printer tested with a Devanagari page; phone hotspot as backup.
+- Keys in `.env` for the live path; Try the sample as the fallback.
+- Backup screen recording on the laptop and a USB drive.
 
-### 14.2 Cast
-- **Villager:** a teammate playing Ram Dei, speaking slowly in Awadhi-flavoured Hindi.
-- **Petition writer:** a teammate at the laptop, using only Flow.
-- **Narrator:** the third teammate, speaking to judges.
-
-### 14.3 Script (3 minutes)
+### 14.2 Script (3 minutes)
 | Time | Moment | What judges see |
 |---|---|---|
-| 0:00–0:25 | Hook | Narrator: the petition writer outside the tehsil; one wrong form means another lost day |
-| 0:25–0:45 | Story | Villager tells her problem; writer repeats it through Flow, including "chaar, nahi nahi, paanch mahine" |
-| 0:45–1:00 | Form suggestion | Munshi speaks the form suggestion; writer says "haan" |
-| 1:00–1:30 | Fill and confirm | Munshi reads back names, asks for the mobile; writer says it; Munshi reads it digit by digit; writer corrects one digit |
-| 1:30–1:45 | Failure moment | Writer fixes a misheard name ("Ram Dei hai, Devi nahi") |
-| 1:45–2:05 | Print | "Print karo"; Munshi flags the missing district; writer gives it; page comes out of the printer |
-| 2:05–2:25 | How it works | One diagram: Flow → Munshi → checks → form. Point out the invented-facts check |
-| 2:25–2:45 | Impact | Pilot targets; real writer quote if we have one |
-| 2:45–3:00 | Ask | Pilot with 10 writers in one district |
+| 0:00–0:20 | Hook | One wrong office means another lost day and no record of what was filed |
+| 0:20–0:45 | Describe | The sample electricity story typed or pasted in Tanglish |
+| 0:45–1:05 | Routes | Three routes with reasons; pick Minnagam |
+| 1:05–1:20 | Checklist | "General guidance, not an official list" and the unverified notice |
+| 1:20–1:50 | Letter | The chat says what it filled and from which words; one field corrected by tap |
+| 1:50–2:10 | Next steps | Number, portal, escalation, source and date |
+| 2:10–2:25 | Track | Mark filed with a reference number; dashboard shows it |
+| 2:25–2:45 | How it works | Catalogue, server checks, no keys needed for keyword mode |
+| 2:45–3:00 | Ask | Verified catalogue for all TN districts; pilot |
 
-### 14.4 Likely judge questions
+### 14.3 Likely judge questions
 | Question | Answer |
 |---|---|
-| Why doesn't the villager talk to the app directly? | The writer is accountable and already trusted; villagers rarely own suitable devices. Direct mode is the roadmap. |
-| What if it fills something wrong? | Every value must trace to words actually said; names and numbers are read back; the writer confirms before print. |
-| Why Wispr Flow and not your own speech-to-text? | We built no speech engine. Flow already removes fillers and self-corrections and handles code-switching; we spent our time on forms and checks. |
-| Are these the real forms? | Modelled on official UP forms, verified field by field (do this before the demo). |
-| How does it scale? | Forms are data; a new form or state is a JSON file. |
-| Who pays? | Writers, from fees they already charge, if the pilot shows time saved. Validate before claiming. |
+| The challenge is about voice. Where is it? | Users can dictate into the text box with any dictation tool, including Wispr Flow. We removed in-app voice from the form flow so every value can be read and checked on screen. The voice modules are in the repo but switched off |
+| What if it fills something wrong? | Every value must trace to words in the text; unsure values say "check this"; the user confirms or edits |
+| Are these the real channels? | Taken from official pages with the URL and date shown; marked "not yet verified" until a person checks each one |
+| How does it scale? | Routes are data; a new state is a folder of JSON files plus a human review |
+| Do you store complaints? | No. They stay in the user's browser |
 
 ## 15. Evaluation plan
-- 20 dictations: 8 clean, 8 with self-corrections and mixed scripts, 4 incomplete or noisy. At least 6 recorded through Flow by a speaker with a regional accent.
-- For each: expected form, expected field values, expected missing fields.
-- Run after every prompt change; record form accuracy, field accuracy, invented facts, and unsure handling.
-- Ship gate for demo: meets the section 5 demo targets.
+- 20 dictated or typed stories: 8 clean, 8 with self-corrections and mixed scripts (Tamil, Tanglish, Hindi), 4 incomplete or noisy.
+- For each: expected route in the top 3, expected letter values, expected missing fields.
+- Record route accuracy, field accuracy, invented facts and unsure handling after every prompt change. Run the keyword ranker on the same set.
+- Status: **Planned.** No eval set or script exists in the repo yet. Unit tests (about 320 cases in `tests/`) cover the checks, reducer, catalogue schema, ranker, store retention and scraper extraction.
 
-## 16. Timeline (today is 28 Nov)
-| Date | Milestone |
-|---|---|
-| 29 Nov | Round 2 submission |
-| 30 Nov – 1 Dec | Verify forms against official sources; write eval set; set up repo, design tokens, locales |
-| 2 Dec | Shortlist announced. Go or no-go for the finale build |
-| 3–4 Dec | P0: language picker, setup, story box with debounce, `/api/suggest`, command parser |
-| 5–6 Dec | P0: `/api/fill`, server checks, read-back, confirm loop |
-| 7 Dec | P0: description, preview replica, print stylesheet. **Full happy path working** |
-| 8 Dec | Failure handling (section 8); demo mode fixtures; run eval |
-| 9 Dec | P1 items; accessibility pass; Urdu RTL check; phone layout check |
-| 10 Dec | Freeze features. Rehearsal 1 on the demo laptop and printer; record backup video |
-| 11 Dec | Fix rehearsal issues. Rehearsal 2 with a timer and a noisy background |
-| 12 Dec | Rehearsal 3; pack hardware; final backup recording |
-| 13 Dec | Finale |
-
-## 17. Team roles (up to 3)
-| Role | Owns |
-|---|---|
-| Builder 1 | API routes, prompts, server checks, eval set |
-| Builder 2 | UI, design system, form renderer, print view, PWA |
-| Builder 3 | Forms research and verification, locales, demo script, pitch, judge questions; plays the villager |
-
-All three build by voice through Flow and keep a short screen recording of it for the pitch.
-
-## 18. Risks
-| Risk | Likelihood | Impact | Mitigation |
+## 16. Risks and known gaps
+| Risk or gap | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Flow mishears rural speech or dialect | Medium | High | Writer re-speaks in clearer Hindi; read-back; dictionary words; eval on accented speech |
-| Venue Wi-Fi fails | Medium | High | Hotspot; demo mode fixtures; backup video |
-| Browser lacks a Hindi voice on the demo laptop | Low | Medium | Test the exact laptop early; text-only fallback |
-| Form fields differ from official forms | Medium | Medium | Verify by 1 Dec; say "modelled on" if not exact |
-| AI suggests the wrong form | Low | Medium | Confidence threshold; two alternatives; voice switch |
-| Printer fails | Low | Medium | Show the preview and save as PDF |
-| Round 2 problem statement differs from Munshi | Unknown | High | Keep the core; re-point the forms catalogue |
-| Scope creep | High | Medium | P0 only until the 7 Dec happy path works |
+| No catalogue entry is verified by a person | Certain today | High | Unverified notice on every route; human review (complaints/README.md) |
+| Many routes list no official details or documents | Certain today | Medium | General checklist, labelled as such |
+| Ration route is thin (tnpds.gov.in blocked the scraper) | Certain today | Medium | Manual review of the portal |
+| TWAD Board and village panchayats not covered; Chennai-only water and municipal routes | Certain today | Medium | Fallback letter and CM Helpline; research next |
+| Hindi and Tamil translations not reviewed by native speakers | Certain today | Medium | `translationReviewed: false`; native review |
+| Keyword fallback is lenient: one matched keyword gives 0.6, which passes the floor | Medium | Medium | Tighten scoring or floor (open item) |
+| Tamil UI and the 768 px layout not visually verified | Medium | Medium | Screenshot check per DESIGN.md §12 |
+| No offline queue; offline message promises one | Certain today | Low | Fix the string or build a queue |
+| No automatic status; users must update it themselves | By design | Low | Clear UI text; follow-up dates |
+| Scraping government sites (robots.txt, terms of use, load) | Low | Medium | Human-run, robots.txt, 2 s spacing, 20 requests per run, drafts only |
+| Free-tier LLM providers may train on content | Certain | High for real data | Made-up demo data; UI note; Ollama path for any pilot |
+| Landing copy still mentions voice, offline use and "11 routes" | Certain today | Low | Align copy with this PRD |
+| Venue Wi-Fi fails | Medium | High | Hotspot; sample fixtures; backup video |
+| Round 2 problem statement differs | Unknown | High | Keep the core; re-point the catalogue |
 
-## 19. Open questions
-1. What are the finale rules: is an on-site build window required, and how long is the demo slot?
-2. Does the Round 2 problem statement fit Munshi?
-3. Which exact official forms and versions do we model, and where do we cite them?
-4. Can we get one real petition writer to try it before 13 Dec?
-5. Does the demo laptop's Chrome have Hindi and Urdu speech voices?
-6. Which LLM do we use, and does our free or credit tier cover rehearsals plus the demo?
+## 17. Open items
+1. A person verifies each catalogue route against its official page and flips `verified` (complaints/README.md).
+2. Native speakers review Hindi and Tamil strings and route labels and flip `translationReviewed`.
+3. Confirm the free model IDs in Google AI Studio and the Groq console.
+4. Tighten the keyword ranker so one keyword is not enough.
+5. Fill the ration, police, e-Sevai and land routes from official pages; research TWAD and panchayats.
+6. Build the 20-story eval set and script.
+7. Fix the offline message, and the landing copy, to match what the code does.
+8. Visual check of the Tamil UI at 360, 768 and 1280 px, light and dark.
+9. Decide whether letters should also be written in Tamil.
+10. Add `complaints/_draft/` to `.gitignore`.
+11. Finale rules and slot length.
 
-## 20. Out of scope (later)
-- Direct villager mode on a shared kiosk.
-- More states and languages (Bhojpuri UI, Tamil, Bengali).
-- Portal submission and status tracking.
-- OCR of existing documents to pre-fill IDs.
-- Writer billing and receipts.
+## 18. Dormant modules and possible future
+**Dormant (in the repo, not used by any screen):** `lib/voice/*` (Web Speech adapter, Flow app typing, Flow Voice API recorder, WAV encoder, dictionary words), `lib/hooks/useVoiceInput.ts`, `lib/hooks/useSpeech.ts` (speech synthesis read-back), `/api/stt` (key-gated proxy to the Flow Voice API), the Flow setup strings, and the retired components `MunshiLine`, `StoryBox`, `ReplyHistory`, `SuggestionList`, `BottomBar`, `Today`. `/api/health` still reports `wisprApi`. They are kept so voice can return as an option without rework; they are not features.
+
+**Possible later:** voice input as an optional layer over the text chat; more states; a verified catalogue for every TN district; portal entry sheets; Tamil letters; OCR of documents; reminders the user opts into.

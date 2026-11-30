@@ -6,38 +6,44 @@
  * Rules (binding, see DESIGN.md "Anti-slop"):
  * - Flat colour only. No gradients, no purple, no shadows except the sheet scrim.
  * - Utilities come from these tokens. No arbitrary hex values in components.
- * - Dark mode follows prefers-color-scheme, or an explicit .dark / [data-theme='dark']
- *   on <html>. Because the surface tokens invert, most components need no dark: class.
+ * - Sand (light) is the only default theme and the OS colour scheme is ignored. The dark
+ *   palette below applies only to an explicit .dark / [data-theme='dark'] on <html>. Because the surface tokens invert, most components need no dark: class.
  */
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* ---- Colour: light (default) -------------------------------------------
-   * Theme "paper and ink": warm paper, green-black ink, a deep teal for the
-   * single action, saffron kept for the mark and "check this" accents.
-   * sand-50   page (paper on the desk)      sand-100  raised surface, cards
+   * Theme "charcoal and sand", 80-20: SAND is ~80% of the screen (page, panels,
+   * rows, form surfaces); CHARCOAL is ~20% (navbar, footer, primary buttons,
+   * text, selected states, key icons). No teal, no saffron, no second accent.
+   * sand-50   page                          sand-100  raised surface, cards
    * sand-200  hover and neutral fill        sand-300  hairlines and dividers
    * stone-500 input borders (3:1 on every surface that carries an input)
    * charcoal  ink: 900 body, 800 hover, 600 secondary
-   * brand     deep teal: primary button, links, focus; on-brand is its label
-   * saffron   decorative only (2:1 on paper, never text, never the only cue)
+   * brand     the action colour = charcoal; on-brand is its sand label
+   * navbar    charcoal bar in BOTH themes; on-navbar sand text; focus ring on it is sand
    * ok / unsure / missing always travel with an icon and a word
    */
-  --color-sand-50: #f4ede0;
-  --color-sand-100: #fbf7ec;
-  --color-sand-200: #eae1cf;
-  --color-sand-300: #d3c5a8;
-  --color-stone-500: #797c70;
-  --color-charcoal-900: #1b2420;
-  --color-charcoal-800: #2a3732;
-  --color-charcoal-600: #46524b;
-  --color-paper: #fffdf8;
+  --color-sand-50: #f3ecdf;
+  --color-sand-100: #faf6ec;
+  --color-sand-200: #e8dec9;
+  --color-sand-300: #d2c4a8;
+  --color-stone-500: #7a7266;
+  --color-charcoal-900: #24221f;
+  --color-charcoal-800: #34312d;
+  --color-charcoal-600: #55504a;
+  --color-paper: #fdfaf3;
 
-  --color-brand: #1d5b55;
-  --color-brand-hover: #154641;
-  --color-on-brand: #faf5e9;
-  --color-saffron: #e59a2b;
+  --color-brand: #24221f;
+  --color-brand-hover: #3a3732;
+  --color-on-brand: #f3ecdf;
+
+  --color-navbar: #24221f;
+  --color-navbar-hover: #3a3732;
+  --color-navbar-border: #4a463f;
+  --color-on-navbar: #f3ecdf;
+  --color-on-navbar-muted: #cfc6b5;
 
   --color-ok: #23653a;
   --color-ok-soft: #e0eddc;
@@ -46,11 +52,11 @@
   --color-missing: #a22f27;
   --color-missing-soft: #f8dfd8;
 
-  --color-accent: #2f7a70;
-  --color-accent-strong: #1d5b55;
-  --color-focus: #1d5b55;
+  --color-accent: #55504a;
+  --color-accent-strong: #24221f;
+  --color-focus: #24221f;
   /* Scrim keeps its own values: charcoal-900 inverts, a scrim must not. */
-  --color-scrim: rgb(27 36 32 / 0.55);
+  --color-scrim: rgb(36 34 31 / 0.55);
 
   /* ---- Type ---------------------------------------------------------------
    * Manrope (latin) first; the script faces follow so mixed strings keep
@@ -257,64 +263,73 @@
   --text-display--letter-spacing: 0;
 }
 
-/* ---- Colour: dark ---------------------------------------------------------
- * A real dark theme, not an inversion: deep green-black paper, cream ink, the
- * teal lifted to a light tint with a dark label. Every pair keeps WCAG AA
- * (4.5:1 text, 3:1 borders and focus); measured values are in DESIGN.md.
+/* ---- Colour: dark (opt-in only; never automatic) ---------------------------
+ * Its own palette, same 80-20 spirit: warm charcoal surfaces dominate (the "sand"
+ * tokens become charcoal steps), sand is the ink and the action fill. The navbar
+ * stays charcoal but one step lighter than the page, with a hairline border.
+ * Every pair keeps WCAG AA; measured values are in DESIGN.md.
  */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --color-sand-50: #111917;
-    --color-sand-100: #18211e;
-    --color-sand-200: #212d29;
-    --color-sand-300: #33433d;
-    --color-stone-500: #7e8f86;
-    --color-charcoal-900: #f0eadb;
-    --color-charcoal-800: #dad6c6;
-    --color-charcoal-600: #b8c2b8;
-    --color-paper: #141c19;
-    --color-brand: #7cc6b8;
-    --color-brand-hover: #9ad6ca;
-    --color-on-brand: #0e1816;
-    --color-saffron: #f0b450;
-    --color-ok: #78c595;
-    --color-ok-soft: #1b3326;
-    --color-unsure: #edb04a;
-    --color-unsure-soft: #392c14;
-    --color-missing: #ee9188;
-    --color-missing-soft: #3e2220;
-    --color-accent: #5fa89b;
-    --color-accent-strong: #7cc6b8;
-    --color-focus: #7cc6b8;
-    --color-scrim: rgb(5 9 8 / 0.72);
-  }
-}
-
 .dark,
-:root[data-theme='dark'] {
-  --color-sand-50: #111917;
-  --color-sand-100: #18211e;
-  --color-sand-200: #212d29;
-  --color-sand-300: #33433d;
-  --color-stone-500: #7e8f86;
-  --color-charcoal-900: #f0eadb;
-  --color-charcoal-800: #dad6c6;
-  --color-charcoal-600: #b8c2b8;
-  --color-paper: #141c19;
-  --color-brand: #7cc6b8;
-  --color-brand-hover: #9ad6ca;
-  --color-on-brand: #0e1816;
-  --color-saffron: #f0b450;
+[data-theme='dark'] {
+  --color-sand-50: #1a1816;
+  --color-sand-100: #232120;
+  --color-sand-200: #2e2b28;
+  --color-sand-300: #433f39;
+  --color-stone-500: #8c8477;
+  --color-charcoal-900: #ede4d3;
+  --color-charcoal-800: #d9d0be;
+  --color-charcoal-600: #b5ac9b;
+  --color-paper: #1f1d1b;
+  --color-brand: #ede4d3;
+  --color-brand-hover: #faf4e6;
+  --color-on-brand: #1a1816;
+  --color-navbar: #2a2724;
+  --color-navbar-hover: #3a3631;
+  --color-navbar-border: #4a453e;
+  --color-on-navbar: #ede4d3;
+  --color-on-navbar-muted: #bdb4a3;
   --color-ok: #78c595;
   --color-ok-soft: #1b3326;
   --color-unsure: #edb04a;
   --color-unsure-soft: #392c14;
   --color-missing: #ee9188;
   --color-missing-soft: #3e2220;
-  --color-accent: #5fa89b;
-  --color-accent-strong: #7cc6b8;
-  --color-focus: #7cc6b8;
-  --color-scrim: rgb(5 9 8 / 0.72);
+  --color-accent: #b5ac9b;
+  --color-accent-strong: #ede4d3;
+  --color-focus: #ede4d3;
+  --color-scrim: rgb(8 7 6 / 0.72);
+}
+
+/* Light re-scope: sand 'paper' inside a dark section (landing product mocks). Same values as
+ * the @theme block above. */
+[data-theme='light'] {
+  --color-sand-50: #f3ecdf;
+  --color-sand-100: #faf6ec;
+  --color-sand-200: #e8dec9;
+  --color-sand-300: #d2c4a8;
+  --color-stone-500: #7a7266;
+  --color-charcoal-900: #24221f;
+  --color-charcoal-800: #34312d;
+  --color-charcoal-600: #55504a;
+  --color-paper: #fdfaf3;
+  --color-brand: #24221f;
+  --color-brand-hover: #3a3732;
+  --color-on-brand: #f3ecdf;
+  --color-navbar: #24221f;
+  --color-navbar-hover: #3a3732;
+  --color-navbar-border: #4a463f;
+  --color-on-navbar: #f3ecdf;
+  --color-on-navbar-muted: #cfc6b5;
+  --color-ok: #23653a;
+  --color-ok-soft: #e0eddc;
+  --color-unsure: #855000;
+  --color-unsure-soft: #fbeac4;
+  --color-missing: #a22f27;
+  --color-missing-soft: #f8dfd8;
+  --color-accent: #55504a;
+  --color-accent-strong: #24221f;
+  --color-focus: #24221f;
+  --color-scrim: rgb(36 34 31 / 0.55);
 }
 
 @layer base {
@@ -323,15 +338,20 @@
   }
 
   .dark,
-  :root[data-theme='dark'] {
+  [data-theme='dark'] {
     color-scheme: dark;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-      color-scheme: dark;
-    }
+  [data-theme='light'] {
+    color-scheme: light;
   }
+
+  /* A scoped theme sets its own ink so it reads right standing alone (landing sections). */
+  [data-theme='dark']:not(html),
+  [data-theme='light']:not(html) {
+    color: var(--color-charcoal-900);
+  }
+
 
   /* Text size toggle: 100 / 125 / 150 percent. rem-based layout scales with it. */
   html {
@@ -346,6 +366,25 @@
 
   html[data-text='150'] {
     font-size: 150%;
+  }
+
+  /* Large screens: the root grows linearly from 1x at 1280 px to 1.25x at 1920 px and is capped at
+     1.5x (2560 px), multiplied with the text-size setting. Below 80rem nothing changes. All
+     rem-based sizes, widths and spacing follow. Media queries use the browser default rem, so
+     breakpoints are unaffected. */
+  @media screen and (min-width: 80rem) {
+    html {
+      --root-size: clamp(1rem, 1rem + (100vw - 80rem) * 0.00625, 1.5rem);
+      font-size: var(--root-size);
+    }
+
+    html[data-text='125'] {
+      font-size: calc(1.25 * var(--root-size));
+    }
+
+    html[data-text='150'] {
+      font-size: calc(1.5 * var(--root-size));
+    }
   }
 
   body {
@@ -460,6 +499,23 @@
     }
   }
 
+  /* From 1440 px the content column also widens (76 rem x the root scale: 1292 px at 1440,
+     1520 at 1920, 1824 at 2560), so it never sits in a narrow strip. */
+  @media screen and (min-width: 90rem) {
+    .container-page {
+      max-inline-size: 76rem;
+    }
+  }
+
+  /* The charcoal bar (both themes): sand text, and a sand focus ring because
+     the charcoal ring would vanish on it. */
+  .navbar {
+    background-color: var(--color-navbar);
+    color: var(--color-on-navbar);
+    border-block-end: 1px solid var(--color-navbar-border);
+    --color-focus: var(--color-on-navbar);
+  }
+
   /* Skeleton block: an opacity pulse while busy, static otherwise. Never a moving highlight. */
   .skeleton {
     border-radius: var(--radius-lg);
@@ -481,7 +537,7 @@
     inset-inline: 0.75rem;
     inset-block-end: 0.5rem;
     block-size: 2px;
-    background-color: var(--color-brand);
+    background-color: currentColor;
     transform: scaleX(0);
     transition: transform 300ms var(--ease-munshi);
   }

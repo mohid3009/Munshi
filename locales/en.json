@@ -4,18 +4,146 @@
     "skipToContent": "Skip to main content"
   },
   "landing": {
-    "eyebrow": "Voice-first complaint help",
-    "title": "Say the problem. Munshi finds the office.",
-    "subtitle": "Speak or type in your own words — Hindi, Tamil or English. Munshi turns it into a formal complaint, tells you where to take it, what to bring, and how to follow up.",
-    "cta": "Start",
-    "languagesLabel": "Available in",
-    "step1Title": "Tell it your way",
-    "step1Text": "Describe the problem as you would say it out loud. No form language needed.",
-    "step2Title": "Get the right office",
-    "step2Text": "Munshi suggests where the complaint goes, with a checklist of details and documents.",
-    "step3Title": "Print, file, follow up",
-    "step3Text": "Print a formal letter, file it in person or online, and track the reference number here.",
-    "privacy": "Everything stays on this device. No account and no server copy."
+    "title": "The right office for your complaint,\nwithout the runaround.",
+    "subtitle": "Type or dictate what went wrong, in English, Hindi or Tamil. Munshi shows which office handles it and what to bring.",
+    "privacy": "Complaints are saved in this browser only. No account, no server copy.",
+    "nav": {
+      "how": "How it works",
+      "coverage": "Coverage",
+      "trust": "Trust",
+      "faq": "Questions",
+      "start": "Start",
+      "menu": "Menu"
+    },
+    "hero": {
+      "ctaLong": "Start your complaint",
+      "proof": "{count} routes, each with its official source. English, Hindi and Tamil.",
+      "risk": "Free, no account, your data stays on your device."
+    },
+    "how": {
+      "label": "How it works",
+      "title": "From problem to counter in three steps.",
+      "s1Title": "Describe the problem",
+      "s1Text": "Type it, or dictate it with Wispr Flow or any dictation tool. No form language needed.",
+      "s2Title": "Get the right office",
+      "s2Text": "Munshi suggests which office or helpline takes this complaint, and says why.",
+      "s3Title": "See what to bring",
+      "s3Text": "A checklist of the details and documents you need, before you go or file online."
+    },
+    "mock": {
+      "note": "A sample screen. Your own complaints appear on your dashboard.",
+      "you": "You",
+      "munshi": "Munshi",
+      "userMsg": "My ration shop has not given rice for two months.",
+      "reply": "This looks like a ration card or ration shop problem. I suggest this route:",
+      "formTitle": "Complaint form",
+      "checklist": "Before you go",
+      "details": "Details to give",
+      "documents": "Documents to bring",
+      "tracker": "My complaints"
+    },
+    "get": {
+      "label": "What you get",
+      "title": "Everything between the problem and the counter.",
+      "i1Title": "The right office, with a reason",
+      "i1Text": "The office or helpline that takes this kind of complaint, with a short reason.",
+      "i2Title": "Every detail and document in one list",
+      "i2Text": "The details to give and the documents to carry, ticked off as you gather them.",
+      "i3Title": "A clear next step",
+      "i3Text": "Where to go, in what order, and who to approach if you do not hear back.",
+      "i4Title": "Every complaint in one place",
+      "i4Text": "Status, reference number and a follow up date for every complaint, kept in this browser."
+    },
+    "trust": {
+      "label": "Trust",
+      "title": "How Munshi keeps its answers accurate.",
+      "t1Title": "Stays on your device",
+      "t1Text": "Your complaints are saved in this browser only. Text goes to a free AI service only while Munshi drafts a suggestion or a letter.",
+      "t2Title": "Free to use",
+      "t2Text": "No fees and no account. Munshi runs on free services.",
+      "t3Title": "Official sources, cited",
+      "t3Text": "Each route links the official page it came from, and says plainly whether a person has checked it yet.",
+      "t4Title": "Never invents details",
+      "t4Text": "If you have not said it, Munshi asks. It does not guess names, numbers or dates.",
+      "status": "{verified} of {total} routes checked by a person so far. The rest are marked Not yet verified."
+    },
+    "never": {
+      "title": "What Munshi never does",
+      "n1": "Files a complaint on your behalf",
+      "n2": "Invents a name, number or date",
+      "n3": "Asks for money, a password or an account",
+      "n4": "Calls a route verified before a person has checked it"
+    },
+    "stats": {
+      "routes": "complaint routes",
+      "categories": "kinds of problem",
+      "channels": "contact channels listed",
+      "steps": "filing steps described"
+    },
+    "coverage": {
+      "label": "Coverage",
+      "title": "Tamil Nadu, route by route.",
+      "count": "{count} routes today",
+      "intro": "Every route comes from official pages, including central routes you can use from Tamil Nadu.",
+      "verified": "Verified",
+      "unverified": "Not yet verified",
+      "goesTo": "Handled by"
+    },
+    "faq": {
+      "title": "Questions people ask",
+      "q1": "Does it work in my language?",
+      "a1": "Munshi is available in English, Hindi and Tamil. Choose one on the first screen and change it any time from the menu.",
+      "q2": "What happens to what I write?",
+      "a2": "Your complaints are saved in this browser only. There is no account and no server copy. The text goes to a free AI service only while Munshi drafts a suggestion or a letter.",
+      "q3": "Is Munshi a government website?",
+      "a3": "No. Munshi is a helper. It prepares your complaint from official pages and gives you the portal link. You file it yourself.",
+      "q4": "Does it file the complaint for me?",
+      "a4": "No. It helps you describe the problem, lists the documents and opens the portal. After you file, you record the reference number and track it here.",
+      "q5": "What if my problem fits no route?",
+      "a5": "Munshi prepares a plain application letter instead, addressed to the office you name.",
+      "q6": "Do I need to install anything?",
+      "a6": "No. Munshi is a normal website: open it in your browser. There is nothing to install, and it needs an internet connection.",
+      "q7": "Can I speak instead of typing?",
+      "a7": "Munshi does not record audio. Use Wispr Flow or any dictation tool that types into a text box, or just type.",
+      "q8": "Which complaints does it cover?",
+      "a8": "Tamil Nadu first: {count} routes, including electricity, ration shops, water, police, land records, pensions and certificates, plus central routes you can use from Tamil Nadu.",
+      "q9": "Is the information up to date?",
+      "a9": "Each route names its official page and shows whether a person has checked it. Offices change details, so confirm on the official page before you go."
+    },
+    "cta": {
+      "title": "Start with one sentence about the problem.",
+      "text": "It takes a few minutes. Free, no account, and your data stays on your device."
+    },
+    "footer": {
+      "line": "A free helper for complaints in Tamil Nadu.",
+      "notGov": "Munshi is not a government website. You file the complaint yourself.",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    },
+    "flow": {
+      "caption": "Dictating with Wispr Flow",
+      "orType": "or type",
+      "sample": "Sample",
+      "matched": "Matched",
+      "checklist": "Checklist ready",
+      "alt": "Sample animation: someone dictates a complaint with Wispr Flow or types it, and Munshi names the office that handles it, the keywords it matched and a ready checklist."
+    },
+    "problem": {
+      "label": "The problem",
+      "title": "Most complaints stall before they are filed.",
+      "beforeTitle": "Without a guide",
+      "b1": "You are not sure which office or helpline handles it.",
+      "b2": "You reach the counter and a document is missing.",
+      "b3": "You file it, then lose the reference number.",
+      "afterTitle": "With Munshi",
+      "a1": "You describe it once and see the office, with the reason.",
+      "a2": "You carry a checklist of details and documents.",
+      "a3": "You keep the reference number and a follow up date on your device."
+    },
+    "tagline": {
+      "l1": "Describe the problem in your own words.",
+      "l2": "Walk in knowing the office and what to carry."
+    }
   },
   "langPicker": {
     "title": "Choose your language",
@@ -141,7 +269,14 @@
     "letterTitleCitizen": "Your complaint letter",
     "letterTitleWriter": "The complaint letter",
     "letterTo": "To",
-    "prefillSay": "I added the saved details and the office name. Please check them."
+    "prefillSay": "I added the saved details and the office name. Please check them.",
+    "emptyHowTitle": "How this works",
+    "emptyHow1": "Write what happened in your own words.",
+    "emptyHow2": "Munshi suggests the office that takes it.",
+    "emptyHow3": "You then get a checklist and the next steps.",
+    "emptyTryTitle": "Try one of these",
+    "emptyAsksTitle": "What Munshi will ask for",
+    "emptyAsksText": "Whatever the chosen office needs, such as where and when it happened, a way to contact you, and a short description. Anything you leave out is asked, never guessed."
   },
   "checklist": {
     "eyebrow": "Before you start",
@@ -160,7 +295,11 @@
     "optional": "If you have it",
     "continue": "Continue",
     "back": "Back",
-    "opensNewTab": "(opens in a new tab)"
+    "opensNewTab": "(opens in a new tab)",
+    "glanceTitle": "At a glance",
+    "reachTitle": "How to reach them",
+    "tipTitle": "A tip",
+    "tipText": "Tick items as you gather them. Your ticks stay on this device."
   },
   "nextSteps": {
     "title": "What to do next",
@@ -380,7 +519,13 @@
     "deleteTitle": "Delete this complaint?",
     "deleteBody": "It will be removed from this device. This cannot be undone.",
     "deleteYes": "Yes, delete",
-    "savedNote": "Saved only on this device until you delete it."
+    "savedNote": "Saved only on this device until you delete it.",
+    "overviewTitle": "Overview",
+    "statTotal": "On this device",
+    "statNextFollowUp": "Next follow-up",
+    "statNoFollowUp": "No follow-up date set",
+    "quickTitle": "Start with a common problem",
+    "quickHint": "Pick one. The example sentence goes into the chat, and you can edit it before sending."
   },
   "complaint": {
     "back": "Back to my complaints",
@@ -427,5 +572,73 @@
     "deleteYes": "Yes, delete",
     "cancel": "Cancel",
     "missing": "This complaint could not be found."
+  },
+  "quick": {
+    "electricity": {
+      "label": "Electricity",
+      "example": "There has been no power in my street since yesterday evening and nobody has come to fix it."
+    },
+    "water": {
+      "label": "Water supply",
+      "example": "We have had no water supply at home for several days."
+    },
+    "ration": {
+      "label": "Ration shop",
+      "example": "The ration shop is not giving me the full quantity of rice I am entitled to."
+    },
+    "police": {
+      "label": "Police",
+      "example": "My phone was stolen and I want to file a complaint."
+    },
+    "land": {
+      "label": "Land records",
+      "example": "The name on my patta is wrong and I want it corrected."
+    },
+    "certificates": {
+      "label": "Certificates",
+      "example": "I applied for an income certificate and have not received it."
+    },
+    "pension": {
+      "label": "Pension",
+      "example": "My pension has not arrived for several months."
+    },
+    "consumer": {
+      "label": "Consumer",
+      "example": "A product I bought is faulty and the shop will not refund me."
+    },
+    "general": {
+      "label": "Something else",
+      "example": "The road outside my house has been broken for months and nobody has repaired it."
+    }
+  },
+  "legal": {
+    "back": "Back to Munshi",
+    "privacy": {
+      "title": "Privacy",
+      "h1": "What stays on your device",
+      "p1": "Your complaints, profile and settings are saved in this browser (IndexedDB). Munshi has no accounts and keeps no server copy.",
+      "h2": "What leaves your device",
+      "p2": "When you ask for a route suggestion or a letter, the text you typed is sent to a free AI service so it can answer. The server that relays it does not store or log the text. Free AI services may use submitted content to improve their models, so do not enter real personal details while you try the demo.",
+      "h3": "Cookies",
+      "p3": "Munshi sets no cookies and has no tracking or advertising.",
+      "h4": "Your control",
+      "p4": "You can delete complaints from your dashboard, or clear this site's data in your browser settings to remove everything."
+    },
+    "terms": {
+      "title": "Terms",
+      "h1": "What Munshi is",
+      "p1": "Munshi is a free helper that prepares complaints for Tamil Nadu offices. It is not a government service and is not connected to any government department.",
+      "h2": "No legal advice",
+      "p2": "Munshi gives general information, not legal advice. You file the complaint yourself, and the outcome is up to the office.",
+      "h3": "Routes can be out of date",
+      "p3": "Each route links the official page it came from and shows whether a person has checked it. Offices change portals, numbers and rules. Confirm on the official page before you rely on it.",
+      "h4": "Use it with care",
+      "p4": "Check every detail Munshi prepares before you submit or sign anything. The service is provided as it is, with no promise that it will always be available."
+    }
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The address may be wrong, or the page has moved.",
+    "home": "Go to Munshi"
   }
 }

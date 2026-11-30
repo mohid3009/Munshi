@@ -231,7 +231,7 @@ export function FormPanel({ form, values, nextAsk, newKeys, editable, onSave, on
   const sections: FormSection[] = form.sections ?? [{ title: form.name, fields: form.blocks ?? [] }]
   return (
     <section id="workspace-form" aria-labelledby="form-title" className="card scroll-mt-4">
-      <span aria-hidden="true" className="animate-rule-in mb-3 block h-1 w-12 rounded-lg bg-saffron" />
+      <span aria-hidden="true" className="animate-rule-in mb-3 block h-1 w-12 rounded-lg bg-charcoal-900" />
       <h2 id="form-title" className="text-h3 font-semibold">
         {letter ? (
           letter.title

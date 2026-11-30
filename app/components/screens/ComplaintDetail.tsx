@@ -167,7 +167,7 @@ export function ComplaintDetail() {
         </div>
 
         <header className="flex flex-col gap-3">
-          <span aria-hidden="true" className="animate-rule-in h-1 w-12 rounded-lg bg-saffron" />
+          <span aria-hidden="true" className="animate-rule-in h-1 w-12 rounded-lg bg-charcoal-900" />
           <h1 className="break-words text-h1 font-semibold" lang={title.routeLang ? lang : undefined}>
             {title.text || t('complaint.untitled')}
           </h1>

@@ -46,7 +46,7 @@ export function Preview() {
     <main id="main-content" data-screen={state.screen} className="preview-main flex flex-1 flex-col">
       <div className="no-print sticky top-0 z-10 border-b border-sand-300 bg-sand-100">
         <div className="container-page flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-          <h1 className="text-h2 font-semibold">{t('preview.title')}</h1>
+          <h1 tabIndex={-1} className="text-h2 font-semibold">{t('preview.title')}</h1>
           <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:[&>button]:flex-1">
             <Button variant="secondary" onClick={() => dispatch({ type: 'BACK_TO_FILLING' })}>
               <ArrowLeft size={20} weight="regular" aria-hidden="true" className="rtl:rotate-180" />

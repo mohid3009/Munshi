@@ -1,0 +1,243 @@
+/*
+ * Landing text styles (landing-page-design skill, B1). Every piece of landing text uses one of
+ * these names; sizes are Tailwind scale steps and weights come from the style, never from loose
+ * utilities. Defined once, applied by class.
+ *
+ *   Heading 1   text-6xl  60/60  Bold (the single approved exception: the hero)
+ *   Heading 2   text-5xl  48/48  Semibold      Heading 3  text-4xl 36/40   Heading 4  text-3xl 30/36
+ *   Heading 5   text-2xl  24/32                Heading 6  text-xl  20/28
+ *   Title 1..5  20/28 18/28 16/24 14/20 12/16 Medium
+ *   Body 1..6   16/24 and 14/20, Semibold, Medium, Regular     Body 7  text-lg 18/28 Regular (new)
+ *   Button lg/md/sm/xsm, Caption 1..5
+ *
+ * Headings step down one scale step per breakpoint on phones (every value stays on the Tailwind
+ * scale). Devanagari and Tamil get generous leading and no negative tracking (DESIGN.md).
+ */
+
+.heading-1,
+.heading-2,
+.heading-3,
+.heading-4,
+.heading-5,
+.heading-6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.heading-1 {
+  font-size: 2.25rem; /* text-4xl on phones */
+  line-height: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.heading-2 {
+  font-size: 1.875rem; /* text-3xl */
+  line-height: 2.25rem;
+}
+.heading-3 {
+  font-size: 1.5rem; /* text-2xl */
+  line-height: 2rem;
+}
+.heading-4 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+@media (min-width: 48rem) {
+  .heading-1 {
+    font-size: 3rem; /* text-5xl */
+    line-height: 1;
+  }
+  .heading-2 {
+    font-size: 2.25rem; /* text-4xl */
+    line-height: 2.5rem;
+  }
+  .heading-3 {
+    font-size: 1.875rem; /* text-3xl */
+    line-height: 2.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .heading-1 {
+    font-size: 3.75rem; /* text-6xl */
+    line-height: 1;
+  }
+  .heading-2 {
+    font-size: 3rem; /* text-5xl */
+    line-height: 1;
+  }
+  .heading-3 {
+    font-size: 2.25rem; /* text-4xl */
+    line-height: 2.5rem;
+  }
+  .heading-4 {
+    font-size: 1.875rem; /* text-3xl */
+    line-height: 2.25rem;
+  }
+}
+
+.title-1,
+.title-2,
+.title-3,
+.title-4,
+.title-5 {
+  font-weight: 500;
+}
+.title-1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.body-1,
+.body-2,
+.body-3,
+.body-7 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-wrap: pretty;
+}
+.body-1 {
+  font-weight: 600;
+}
+.body-2 {
+  font-weight: 500;
+}
+.body-3 {
+  font-weight: 400;
+}
+.body-4,
+.body-5,
+.body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-wrap: pretty;
+}
+.body-4 {
+  font-weight: 600;
+}
+.body-5 {
+  font-weight: 500;
+}
+.body-6 {
+  font-weight: 400;
+}
+/* Body 7: lead text, text-lg Regular (added to the skill's Body group for subheadings). */
+.body-7 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+}
+
+.button-lg,
+.button-md,
+.button-sm,
+.button-xsm {
+  font-weight: 600;
+}
+.button-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.button-xsm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.caption-1,
+.caption-2 {
+  text-wrap: pretty;
+}
+.caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+.caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+.caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+.caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+.caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+/* Section eyebrow: Caption 3 with tracking (Latin only). */
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Numerals in the numbers band: Heading 2 scale, tabular. */
+.stat-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Devanagari and Tamil: more leading, no negative tracking ------------- */
+:root:lang(hi) :is(.heading-1, .heading-2, .heading-3, .heading-4, .heading-5, .heading-6),
+:root:lang(ta) :is(.heading-1, .heading-2, .heading-3, .heading-4, .heading-5, .heading-6) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+:root:lang(hi) :is(.title-1, .title-2, .title-3, .title-4, .title-5, .body-1, .body-2, .body-3, .body-4, .body-5, .body-6, .body-7, .button-lg, .button-md, .button-sm, .caption-1, .caption-2, .caption-3, .caption-4, .caption-5) {
+  line-height: 1.7;
+}
+
+:root:lang(ta) :is(.title-1, .title-2, .title-3, .title-4, .title-5, .body-1, .body-2, .body-3, .body-4, .body-5, .body-6, .body-7, .button-lg, .button-md, .button-sm, .caption-1, .caption-2, .caption-3, .caption-4, .caption-5) {
+  line-height: 1.8;
+}
+
+:root:lang(hi) .eyebrow,
+:root:lang(ta) .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}

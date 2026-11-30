@@ -1,0 +1,269 @@
+/*
+ * Hero animation (FlowToForm). One 12 s loop, three examples of 4 s each. Every layer and every
+ * child runs the SAME duration with a delay of k * 4 s plus its own offset, so they stay in
+ * step and loop together. Transform and opacity only; flat tokens; no filter, blur or gradient.
+ * The panel is slanted with a static transform; only the children move.
+ * Radii: panel 16 (2xl) with 12 px padding, so inner shapes get 4 px; shapes nested deeper
+ * (gap under 8) stay square (nested radius formula).
+ */
+.flow {
+  --flow-dur: 12s;
+  inline-size: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+/* Large screens: the panel takes the whole 5-column slot so it carries the weight of the heading. */
+@media screen and (min-width: 90rem) {
+  .flow {
+    inline-size: min(100%, 32rem);
+  }
+}
+
+.flow-tilt {
+  transform: perspective(1200px) rotate(-4deg) rotateY(-12deg);
+  transform-origin: center;
+}
+
+[dir='rtl'] .flow-tilt {
+  transform: perspective(1200px) rotate(4deg) rotateY(12deg);
+}
+
+@media (max-width: 40rem) {
+  .flow-tilt {
+    transform: perspective(1200px) scale(0.94) rotate(-3deg) rotateY(-8deg);
+  }
+
+  [dir='rtl'] .flow-tilt {
+    transform: perspective(1200px) scale(0.94) rotate(3deg) rotateY(8deg);
+  }
+}
+
+.flow-panel {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-sand-300);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-sand-100);
+}
+
+.flow-head {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.flow-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--color-sand-300);
+  border-radius: 4px;
+  color: var(--color-charcoal-600);
+}
+
+/* The three examples share one grid cell, so the stage is as tall as the tallest: no layout shift. */
+.flow-stage {
+  display: grid;
+}
+
+.flow-ex {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  opacity: 0;
+  animation: flow-layer var(--flow-dur) var(--ease-munshi) infinite both;
+  animation-delay: calc(var(--k) * 4s);
+}
+
+.flow-dict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flow-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  block-size: 24px;
+  animation: flow-dim var(--flow-dur) var(--ease-munshi) infinite both;
+  animation-delay: calc(var(--k) * 4s);
+}
+
+.flow-bar {
+  display: block;
+  inline-size: 2px;
+  block-size: 24px;
+  background-color: var(--color-charcoal-900);
+  transform: scaleY(var(--s));
+  animation: flow-pulse 840ms var(--ease-munshi) infinite alternate;
+  animation-delay: calc(var(--b) * -120ms);
+}
+
+.flow-caption {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.flow-box {
+  min-block-size: 56px;
+  padding: 8px;
+  border: 1px solid var(--color-stone-500);
+  border-radius: 4px;
+  background-color: var(--color-paper);
+}
+
+.flow-w {
+  opacity: 0;
+  animation: flow-on var(--flow-dur) var(--ease-munshi) infinite both;
+  animation-delay: calc(var(--k) * 4s + var(--t));
+}
+
+.flow-link {
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  animation: flow-pop var(--flow-dur) var(--ease-munshi) infinite both;
+  animation-delay: calc(var(--k) * 4s + 1.9s);
+}
+
+.flow-result {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--color-sand-300);
+  border-radius: 4px;
+  background-color: var(--color-sand-50);
+  opacity: 0;
+  animation: flow-rise var(--flow-dur) var(--ease-munshi) infinite both;
+  animation-delay: calc(var(--k) * 4s + 2.3s);
+}
+
+.flow-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.flow-muted {
+  color: var(--color-charcoal-600);
+}
+
+.flow-done {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+/* ---- Timeline (percent of 12 s; 4 s = 33.3 %) ----------------------------- */
+@keyframes flow-layer {
+  0% {
+    opacity: 0;
+  }
+  2%,
+  31% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flow-dim {
+  0%,
+  13% {
+    opacity: 1;
+  }
+  17%,
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes flow-pulse {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flow-on {
+  0% {
+    opacity: 0;
+  }
+  2%,
+  34% {
+    opacity: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flow-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  4%,
+  20% {
+    opacity: 1;
+    transform: none;
+  }
+  21%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes flow-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  5%,
+  15% {
+    opacity: 1;
+    transform: none;
+  }
+  16%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* Off screen or tab hidden: FlowPause sets data-paused. */
+.flow[data-paused='true'] .flow-ex,
+.flow[data-paused='true'] .flow-ex * {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: no loop. A static final frame of example 1. */
+@media (prefers-reduced-motion: reduce) {
+  .flow-ex {
+    opacity: 0;
+  }
+
+  .flow-ex:first-child {
+    opacity: 1;
+  }
+
+  .flow-ex:first-child .flow-w,
+  .flow-ex:first-child .flow-link,
+  .flow-ex:first-child .flow-result {
+    opacity: 1;
+    transform: none;
+  }
+}

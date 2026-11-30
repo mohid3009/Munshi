@@ -2,24 +2,17 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { sessionToRow } from '../lib/session/rows'
 
-// Load the plain-JS worker and pull out its bypass predicate.
+// Munshi is a website, not a PWA: public/sw.js only removes workers an earlier build installed.
 const src = readFileSync('public/sw.js', 'utf8')
-const shouldHandle = new Function(`${src.split('self.addEventListener')[0]}; return shouldHandle`)() as (
-  r: { method: string; url: string },
-  origin: string,
-) => boolean
 
-const O = 'https://munshi.test'
-describe('sw bypass', () => {
-  it('handles same-origin GET pages and assets', () => {
-    expect(shouldHandle({ method: 'GET', url: `${O}/` }, O)).toBe(true)
-    expect(shouldHandle({ method: 'GET', url: `${O}/_next/static/a.js` }, O)).toBe(true)
+describe('legacy service worker cleanup', () => {
+  it('handles no requests and caches nothing', () => {
+    expect(src).not.toMatch(/addEventListener\(\s*['"]fetch['"]/)
+    expect(src).not.toMatch(/cache\.(put|add|addAll)\(/)
   })
-  it('never touches villager data paths', () => {
-    expect(shouldHandle({ method: 'POST', url: `${O}/api/fill` }, O)).toBe(false)
-    expect(shouldHandle({ method: 'GET', url: `${O}/api/health` }, O)).toBe(false)
-    expect(shouldHandle({ method: 'POST', url: `${O}/` }, O)).toBe(false)
-    expect(shouldHandle({ method: 'GET', url: 'https://x.test/a' }, O)).toBe(false)
+  it('clears its caches and unregisters itself', () => {
+    expect(src).toMatch(/caches\.delete/)
+    expect(src).toMatch(/registration\.unregister\(\)/)
   })
 })
 

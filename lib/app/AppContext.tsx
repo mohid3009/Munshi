@@ -14,7 +14,8 @@
  *   lang            current UI Locales ('en' until one is chosen)
  *   hydrated        true once stored settings were read (avoid flashing the picker)
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { runTransition, transitionDirection } from './transition'
 import { initialState, reducer, type AppState, type StateEvent } from '../state/reducer'
 import { DEFAULT_SETTINGS, loadSettings, purgeExpired, saveSession, saveSettings, type AppSettings } from '../session/store'
 import { getStrings, t as translate, UI_LANGS, type Locales, type StringKey } from '../i18n'
@@ -55,9 +56,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     void saveSettings(patch)
   }, [])
 
+  // Mirror of the reducer state (advanced per event) so a screen change is known before React renders.
+  const latest = useRef(state)
+  // Events held while a view transition waits to snapshot, so order is preserved.
+  const queued = useRef<StateEvent[] | null>(null)
+  if (!queued.current) latest.current = state
+
   const dispatch = useCallback(
     (event: StateEvent) => {
-      rawDispatch(event)
+      const before = latest.current
+      const after = reducer(before, event)
+      latest.current = after
+      if (queued.current) queued.current.push(event)
+      else if (after.screen !== before.screen) {
+        const q = (queued.current = [event])
+        runTransition(
+          () => {
+            queued.current = null
+            q.forEach(rawDispatch)
+          },
+          transitionDirection(before.screen, after.screen, event.type),
+        )
+      } else rawDispatch(event)
       if (event.type === 'SET_LANG' && isLocale(event.uiLang)) updateSettings({ uiLang: event.uiLang })
       if (event.type === 'SET_MODE') updateSettings({ mode: event.mode })
       // An empty profile (setup skipped) is not stored, so setup shows again next launch.

@@ -2,7 +2,7 @@
   "name": "munshi-2",
   "version": "0.1.0",
   "private": true,
-  "description": "Munshi — voice-first form filling for Indian government paperwork (PWA + API in one Next.js container)",
+  "description": "Munshi — a citizen complaint assistant for Tamil Nadu: suggests the right route, lists what you need, tracks the outcome (website + API in one Next.js container)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

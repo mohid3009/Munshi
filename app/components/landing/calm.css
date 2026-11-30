@@ -1,0 +1,70 @@
+/* Calm hero backdrop. Colour via tokens only; motion is transform and opacity only;
+ * static under reduced motion. Shapes sit far below text contrast concerns: they are
+ * one sand step away from the page colour. */
+.calm {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 100vw;
+  margin-inline-start: -50vw; /* full-bleed past the 72rem container */
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.calm-shape {
+  position: absolute;
+  background: var(--color-sand-200);
+  opacity: 0.55;
+  will-change: transform;
+  animation: calm-drift var(--calm-dur) ease-in-out infinite alternate;
+}
+.calm-a {
+  --calm-dur: 70s;
+  --dx: 4%;
+  --dy: 3%;
+  --sc: 1.06;
+  inline-size: 58vw;
+  block-size: 58vw;
+  max-inline-size: 52rem;
+  max-block-size: 52rem;
+  inset-block-start: -22%;
+  inset-inline-start: -12%;
+  border-radius: 62% 38% 55% 45% / 48% 58% 42% 52%;
+}
+.calm-b {
+  --calm-dur: 90s;
+  --dx: -3%;
+  --dy: 4%;
+  --sc: 1.05;
+  inline-size: 46vw;
+  block-size: 40vw;
+  max-inline-size: 40rem;
+  max-block-size: 34rem;
+  inset-block-end: -18%;
+  inset-inline-end: -8%;
+  border-radius: 45% 55% 40% 60% / 58% 42% 60% 40%;
+  opacity: 0.42;
+}
+.calm-c {
+  --calm-dur: 110s;
+  --dx: 2%;
+  --dy: -3%;
+  --sc: 1.08;
+  inline-size: 30vw;
+  block-size: 30vw;
+  max-inline-size: 26rem;
+  max-block-size: 26rem;
+  inset-block-start: 34%;
+  inset-inline-start: 46%;
+  border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+  opacity: 0.32;
+}
+
+@keyframes calm-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(var(--dx), var(--dy)) scale(var(--sc)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calm-shape { animation: none; will-change: auto; }
+}

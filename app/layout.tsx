@@ -37,10 +37,19 @@ const tamil = localFont({
   adjustFontFallback: false,
 })
 
+const TITLE = 'Munshi: find the right office for your complaint in Tamil Nadu'
+const DESCRIPTION =
+  'Describe a problem in English, Hindi or Tamil. Munshi shows the office that handles it and what to bring. Free, no account.'
+
+// metadataBase turns the relative canonical and og:image URLs into absolute ones. Set
+// NEXT_PUBLIC_SITE_URL where the site is hosted; the default is the local dev address.
 export const metadata: Metadata = {
-  title: 'Munshi',
-  description:
-    'Voice-first form filling for Indian government paperwork. Dictate in your own words; Munshi fills the form.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  title: { default: TITLE, template: '%s | Munshi' },
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: 'Munshi', title: TITLE, description: DESCRIPTION, url: '/' },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function RootLayout({

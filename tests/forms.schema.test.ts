@@ -339,6 +339,10 @@ const PLACEHOLDERS: Record<string, string[]> = {
   'checklist.progress': ['done', 'total'],
   'nextSteps.level': ['n'],
   'nextSteps.retrieved': ['date'],
+  'landing.hero.proof': ['count'],
+  'landing.faq.a8': ['count'],
+  'landing.trust.status': ['verified', 'total'],
+  'landing.coverage.count': ['count'],
 }
 
 function flatten(value: unknown, prefix = ''): Record<string, string> {

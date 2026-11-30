@@ -42,7 +42,8 @@ const BRAND = [
   { token: 'brand', className: 'bg-brand' },
   { token: 'brand-hover', className: 'bg-brand-hover' },
   { token: 'on-brand', className: 'bg-on-brand' },
-  { token: 'saffron', className: 'bg-saffron' },
+  { token: 'navbar', className: 'bg-navbar' },
+  { token: 'on-navbar', className: 'bg-on-navbar' },
   { token: 'accent', className: 'bg-accent' },
   { token: 'focus', className: 'bg-focus' },
 ]
@@ -172,7 +173,7 @@ export default function GalleryPage() {
       <div className="space-y-12">
         <Section
           title="Brand"
-          note="Teal nib, saffron vent and stroke. Flat, two colours, follows the theme."
+          note="Charcoal nib with sand vent and stroke (swapped on the navbar). Flat, two colours, follows the theme."
         >
           <div className="flex flex-wrap items-center gap-6 rounded-2xl border border-sand-300 bg-sand-100 p-6">
             <Logo size={48} />
@@ -180,7 +181,7 @@ export default function GalleryPage() {
               <Logo size={36} />
               <span className="text-h3 font-semibold">Munshi</span>
             </span>
-            <PageTitle title="Page title with saffron rule" intro="One line of context under the heading." />
+            <PageTitle title="Page title with charcoal rule" intro="One line of context under the heading." />
           </div>
         </Section>
 
@@ -189,7 +190,7 @@ export default function GalleryPage() {
             <Swatches label="Surfaces" items={SURFACES} />
             <Swatches label="Text and action" items={TEXT} />
             <Swatches label="Status" items={STATUS} />
-            <Swatches label="Brand, saffron and focus" items={BRAND} />
+            <Swatches label="Brand, navbar and focus" items={BRAND} />
           </div>
         </Section>
 
@@ -382,7 +383,7 @@ export default function GalleryPage() {
                 <Check size={16} weight="regular" aria-hidden="true" /> tick 300
               </span>
               <span className="animate-settle rounded-lg border border-brand bg-paper px-2 py-0.5 text-label font-semibold text-brand">settle 500</span>
-              <span className="animate-rule-in h-1 w-12 rounded-lg bg-saffron" />
+              <span className="animate-rule-in h-1 w-12 rounded-lg bg-charcoal-900" />
             </div>
           </div>
         </Section>

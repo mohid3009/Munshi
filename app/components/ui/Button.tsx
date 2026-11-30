@@ -4,11 +4,12 @@ import { forwardRef } from 'react'
 import { CircleNotch } from '@phosphor-icons/react'
 import { cn } from './cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'charcoal'
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** primary = one per screen; secondary = alternate action; ghost = low emphasis. */
+  /** primary = one per screen; secondary = alternate action; ghost = low emphasis;
+   * charcoal = primary action in the sand-and-charcoal landing theme. */
   variant?: ButtonVariant
   /** Fill the container width (mobile bottom bar). */
   block?: boolean
@@ -19,8 +20,10 @@ export interface ButtonProps
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
     'border border-brand bg-brand text-on-brand hover:border-brand-hover hover:bg-brand-hover',
+  charcoal:
+    'border border-charcoal-900 bg-charcoal-900 text-sand-50 hover:border-charcoal-800 hover:bg-charcoal-800',
   secondary:
-    'border border-stone-500 bg-transparent text-charcoal-900 hover:border-charcoal-600 hover:bg-sand-200',
+    'border border-charcoal-900 bg-transparent text-charcoal-900 hover:border-charcoal-600 hover:bg-sand-200',
   ghost:
     'border border-transparent bg-transparent text-charcoal-900 hover:bg-sand-200',
 }

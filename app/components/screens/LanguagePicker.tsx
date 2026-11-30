@@ -12,7 +12,7 @@ const GREETINGS = [
   { lang: 'ta', text: 'வணக்கம்' },
 ] as const
 
-/** A form drawn as bars: label, value, and a saffron highlight on the line to check. Decorative only. */
+/** A form drawn as bars: label, value, and a highlight bar on the line to check. Decorative only. */
 function FormSketch() {
   const rows = [
     { w: 'w-2/3', tick: true },
@@ -34,7 +34,7 @@ function FormSketch() {
               className={`animate-rule-in h-3 rounded-lg bg-charcoal-900 ${r.w}`}
               style={{ animationDelay: `${480 + i * 140}ms` }}
             />
-            {r.mark ? <span className="animate-rule-in h-1 w-1/2 rounded-lg bg-saffron" style={{ animationDelay: '1000ms' }} /> : null}
+            {r.mark ? <span className="animate-rule-in h-1 w-1/2 rounded-lg bg-charcoal-600" style={{ animationDelay: '1000ms' }} /> : null}
           </div>
           {r.tick ? (
             <CheckCircle size={20} weight="regular" className="shrink-0 text-ok" />

@@ -194,7 +194,7 @@ export function Dashboard() {
 function DashboardTitle({ title }: { title: string }) {
   return (
     <div className="flex flex-col gap-3">
-      <span aria-hidden="true" className="animate-rule-in h-1 w-12 rounded-lg bg-saffron" />
+      <span aria-hidden="true" className="animate-rule-in h-1 w-12 rounded-lg bg-charcoal-900" />
       <h1 tabIndex={-1} className="text-h1 font-semibold focus:outline-none">
         {title}
       </h1>

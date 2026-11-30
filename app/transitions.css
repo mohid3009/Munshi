@@ -1,0 +1,66 @@
+/* Screen transitions (View Transitions API). Transform and opacity only; tokens from globals.css. */
+
+/* The header keeps still; everything else is the root snapshot that animates. */
+header.navbar {
+  view-transition-name: site-header;
+}
+
+html {
+  --vt-x: 24px;
+  --vt-ms: 360ms;
+}
+html[dir='rtl'] {
+  --vt-x: -24px;
+}
+
+/* The snapshot animation replaces the mount animation while it runs (no double animation). */
+html[data-vt] .animate-screen-in {
+  animation: none;
+}
+
+::view-transition-group(site-header) {
+  animation-duration: 0s;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--vt-ms);
+  animation-timing-function: var(--ease-munshi, cubic-bezier(0.22, 1, 0.36, 1));
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+@keyframes vt-out { to { opacity: 0; transform: translateX(calc(var(--vt-x) * -1)); } }
+@keyframes vt-in { from { opacity: 0; transform: translateX(var(--vt-x)); } }
+@keyframes vt-out-back { to { opacity: 0; transform: translateX(var(--vt-x)); } }
+@keyframes vt-in-back { from { opacity: 0; transform: translateX(calc(var(--vt-x) * -1)); } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+
+html[data-vt='forward']::view-transition-old(root) { animation-name: vt-out; }
+html[data-vt='forward']::view-transition-new(root) { animation-name: vt-in; }
+html[data-vt='back']::view-transition-old(root) { animation-name: vt-out-back; }
+html[data-vt='back']::view-transition-new(root) { animation-name: vt-in-back; }
+html[data-vt='fade']::view-transition-old(root) { animation-name: vt-fade-out; animation-duration: 220ms; }
+html[data-vt='fade']::view-transition-new(root) { animation-name: vt-fade-in; animation-duration: 220ms; }
+
+/* Reduced motion: the JS skips the transition; this is the belt-and-braces fallback. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 150ms;
+  }
+  html[data-vt]::view-transition-old(root) { animation-name: vt-fade-out; }
+  html[data-vt]::view-transition-new(root) { animation-name: vt-fade-in; }
+}
+
+/* Headings take focus after a change; no ring on a non-interactive heading. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}

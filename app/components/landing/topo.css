@@ -1,0 +1,49 @@
+/* Topographic contour backdrop. Colour via tokens only; motion is transform
+ * and opacity only; static under reduced motion; paused off-screen. */
+.topo {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 100vw;
+  margin-inline-start: -50vw; /* full-bleed past the 72rem container */
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.topo svg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  fill: none;
+  stroke: var(--color-charcoal-900);
+  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.1;
+  will-change: transform;
+  animation: topo-drift var(--topo-dur, 90s) ease-in-out infinite alternate;
+}
+.topo path {
+  vector-effect: non-scaling-stroke;
+}
+.topo svg:nth-child(1) { --topo-dur: 110s; --dx: 2%; --dy: -1.5%; --rot: 1deg; --sc: 1.02; opacity: 0.08; }
+.topo svg:nth-child(2) {
+  --topo-dur: 80s; --dx: -2.5%; --dy: 2%; --rot: -1.2deg; --sc: 1.03;
+  animation: topo-drift 80s ease-in-out infinite alternate, topo-breathe 70s ease-in-out infinite alternate;
+}
+.topo svg:nth-child(3) { --topo-dur: 65s; --dx: 1.5%; --dy: 2.5%; --rot: 0.8deg; --sc: 1.015; opacity: 0.09; }
+.topo[data-paused='true'] svg { animation-play-state: paused; }
+
+@keyframes topo-drift {
+  from { transform: translate(0, 0) rotate(0deg) scale(1); }
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(var(--sc)); }
+}
+@keyframes topo-breathe {
+  from { opacity: 0.07; }
+  to { opacity: 0.13; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topo svg { animation: none !important; will-change: auto; }
+}

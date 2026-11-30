@@ -7,7 +7,7 @@ If this file and another doc disagree, this file wins on visuals. Implementation
 
 ## 1. Principles
 
-0. Theme: **paper and ink**. Warm paper, green-black ink, one deep teal for the action, saffron kept for the mark and small accents. Civic and warm, never a SaaS dashboard.
+0. Theme: **charcoal and sand**, on the 80-20 rule (about 80% sand surface, 20% charcoal). Warm sand, charcoal ink and action, no accent colour. Civic and warm, never a SaaS dashboard.
 1. Calm, paper-like, legible at arm's length in a crowded office.
 2. One primary action per screen; everything else recedes.
 3. Status is always icon **and** word; colour is a reinforcement, never the message.
@@ -21,8 +21,8 @@ If this file and another doc disagree, this file wins on visuals. Implementation
 | `brand/munshi-mark.svg` | App icon, favicon, avatar, print header mark | 24 px |
 | `brand/munshi-logo.svg` | Landing header, README, print footer | 120 px wide |
 
-- Motif: a flat quill nib (brand teal `#1D5B55`) with a saffron vent, slit and writing
-  stroke (`#E59A2B`). Two colours only. In the app (`Logo.tsx`) both follow the theme tokens. No gradients, no outlines, no shadows.
+- Motif: a flat quill nib (charcoal `#24221F`) with a sand vent and slit (`#F3ECDF`) and a charcoal
+  base stroke. Two colours only. In the app (`Logo.tsx`) both follow the theme tokens. No gradients, no outlines, no shadows.
 - Geometry is built from straight edges and circles so it survives at 16 px.
 - Clear space on all sides: half the mark's width. Never place the mark on a photo.
 - The wordmark is Manrope semibold, tracked -0.2. Do not re-typeset it in another face.
@@ -32,53 +32,91 @@ If this file and another doc disagree, this file wins on visuals. Implementation
 
 Flat fills only. Tokens are the API: components use `bg-sand-100`, never `#EFE7DA`.
 
+### The 80-20 rule (theme: charcoal and sand)
+
+The user asked for a charcoal-and-sand palette on the 80-20 rule. Our reading: **sand is the
+~80%** (page, panels, rows, form surfaces, chat bubbles, sheets) and **charcoal the ~20%**
+(navbar, footer, primary buttons, text, selected states, key icons). Everything else is minimal.
+There is **no teal, no saffron and no second accent**: links, focus rings, selected states and
+rules are charcoal. Only the status colours (ok, check this, missing) survive, always with an icon
+and a word, and only on small badges and banners. The sand theme is the **only** default: the OS `prefers-color-scheme` is ignored, so the page is never charcoal. A dark palette exists but applies only when `.dark` or `[data-theme='dark']` is set on `<html>` explicitly (nothing in the UI sets it). In that opt-in dark theme the same split holds with the roles
+renamed: the `sand-*` tokens become warm charcoal surfaces (still the 80%), sand becomes the ink
+and the action fill, and the navbar is a lighter charcoal step with a hairline border.
+
+**Landing exception (user request, landing page only).** The landing page alternates light and dark sections about 50/50: hero light, then stats dark, problem light, tagline dark, benefits light, how it works dark, coverage light, trust dark, FAQ light, then the charcoal closing band plus footer (one block). The app screens (dashboard, workspace, checklist, next steps, complaint, settings, setup, language picker, legal pages) stay 80-20 sand. Dark sections carry `data-theme='dark'` (the dark tokens are scoped to any element, not only `<html>`) plus `.lp-dark`; the product mock panels sit on them as sand "paper" via `data-theme='light'` (one surface level). Contrast on the dark sections is the Dark column below, measured live: headings 14.0, muted text 7.9, `on-brand` on `brand` 14.0, focus ring 14.0 (all above AA). The floating navbar stays charcoal with its hairline border.
+
 ### Light (default)
 
 | Token | Value | Role |
 |---|---|---|
-| `sand-50` | `#F4EDE0` | Page (paper on the desk) |
-| `sand-100` | `#FBF7EC` | Raised surface: cards, bubbles, sheets |
-| `sand-200` | `#EAE1CF` | Hover surface, neutral chip fill, skeleton |
-| `sand-300` | `#D3C5A8` | Card borders, dividers (decorative) |
-| `stone-500` | `#797C70` | Input and control borders |
-| `charcoal-900` | `#1B2420` | Ink: body text |
-| `charcoal-800` | `#2A3732` | Ink, one step softer |
-| `charcoal-600` | `#46524B` | Secondary text, hints, placeholders |
-| `paper` | `#FFFDF8` | Input and print surface |
-| `brand` / `brand-hover` | `#1D5B55` / `#154641` | Primary button, links, selected state |
-| `on-brand` | `#FAF5E9` | Label on `brand` |
-| `saffron` | `#E59A2B` | Decorative only: mark, page rule, highlight bars |
+| `sand-50` | `#F3ECDF` | Page |
+| `sand-100` | `#FAF6EC` | Raised surface: cards, bubbles, sheets |
+| `sand-200` | `#E8DEC9` | Hover surface, neutral chip fill, skeleton |
+| `sand-300` | `#D2C4A8` | Card borders, dividers (decorative) |
+| `stone-500` | `#7A7266` | Input and control borders |
+| `charcoal-900` | `#24221F` | Ink: body text, headings, rules |
+| `charcoal-800` | `#34312D` | Ink, one step softer |
+| `charcoal-600` | `#55504A` | Secondary text, hints, placeholders |
+| `paper` | `#FDFAF3` | Input and print surface |
+| `brand` / `brand-hover` | `#24221F` / `#3A3732` | Primary button, links, selected state (charcoal) |
+| `on-brand` | `#F3ECDF` | Sand label on `brand` |
+| `navbar` / `navbar-hover` | `#24221F` / `#3A3732` | Navbar and footer fill; hover and current item |
+| `navbar-border` | `#4A463F` | Hairline under the bar, select border, dividers |
+| `on-navbar` / `on-navbar-muted` | `#F3ECDF` / `#CFC6B5` | Navbar text and icons; secondary links |
 | `ok` / `ok-soft` | `#23653A` / `#E0EDDC` | Confirmed |
 | `unsure` / `unsure-soft` | `#855000` / `#FBEAC4` | Please check |
 | `missing` / `missing-soft` | `#A22F27` / `#F8DFD8` | Missing or invalid |
-| `accent` | `#2F7A70` | Decorative fills, large graphics |
-| `accent-strong` / `focus` | `#1D5B55` | Accent text and links, 2 px focus ring |
-| `scrim` | `rgb(27 36 32 / 0.55)` | Sheet backdrop |
+| `accent` | `#55504A` | Secondary borders and icons (charcoal-600) |
+| `accent-strong` / `focus` | `#24221F` | Accent text and links, 2 px focus ring (sand `on-navbar` inside `.navbar`) |
+| `scrim` | `rgb(36 34 31 / 0.55)` | Sheet backdrop |
 
-Measured (WCAG ratios): ink on page 13.7, on card 14.9; `charcoal-600` on page 7.0, on card 7.6,
-on sand-200 6.3; `on-brand` on `brand` 7.2 (hover 9.7); `brand` text on page 6.7, on card 7.3;
-`ok` on `ok-soft` 5.8; `unsure` on `unsure-soft` 5.6; `missing` on `missing-soft` 5.6;
-`stone-500` against page 3.7, card 4.0, paper 4.2, sand-200 3.3 (UI, needs 3:1).
-`saffron` is 2.0:1 on paper and `accent` 4.4:1, so neither carries text or a lone signal.
+### Dark (own palette: warm charcoal surfaces, sand ink)
 
-### Dark (its own palette: green-black paper, cream ink, lifted teal)
-
-Applied by `prefers-color-scheme: dark`, or `.dark` / `[data-theme='dark']` on `<html>`.
+Opt-in only: applied by `.dark` / `[data-theme='dark']` on `<html>`. It is **not** applied automatically from the OS setting.
 The same token names are redefined, so components need no `dark:` variants.
 
 | Token | Dark value | Role |
 |---|---|---|
-| `sand-50` / `100` / `200` / `300` | `#111917` / `#18211E` / `#212D29` / `#33433D` | Page, card, hover, border |
-| `stone-500` | `#7E8F86` | Control borders (5.2 on page, 4.8 on card) |
-| `charcoal-900` / `800` / `600` | `#F0EADB` / `#DAD6C6` / `#B8C2B8` | Ink (14.9), softer, secondary (9.7) |
-| `paper` | `#141C19` | Input surface |
-| `brand` / `brand-hover` / `on-brand` | `#7CC6B8` / `#9AD6CA` / `#0E1816` | Action fill, hover, label (9.2) |
-| `saffron` | `#F0B450` | Decorative |
-| `ok` / `ok-soft` | `#78C595` / `#1B3326` | 6.6 |
-| `unsure` / `unsure-soft` | `#EDB04A` / `#392C14` | 7.1 |
-| `missing` / `missing-soft` | `#EE9188` / `#3E2220` | 6.2 |
-| `accent` / `accent-strong` / `focus` | `#5FA89B` / `#7CC6B8` / `#7CC6B8` | Brand text 9.0 on page |
-| `scrim` | `rgb(5 9 8 / 0.72)` | Sheet backdrop |
+| `sand-50` / `100` / `200` / `300` | `#1A1816` / `#232120` / `#2E2B28` / `#433F39` | Page, card, hover, border |
+| `stone-500` | `#8C8477` | Control borders |
+| `charcoal-900` / `800` / `600` | `#EDE4D3` / `#D9D0BE` / `#B5AC9B` | Sand ink, softer, secondary |
+| `paper` | `#1F1D1B` | Input surface |
+| `brand` / `brand-hover` / `on-brand` | `#EDE4D3` / `#FAF4E6` / `#1A1816` | Sand action fill, hover, charcoal label |
+| `navbar` / `navbar-hover` / `navbar-border` | `#2A2724` / `#3A3631` / `#4A453E` | Charcoal bar, a step above the page, with a border |
+| `on-navbar` / `on-navbar-muted` | `#EDE4D3` / `#BDB4A3` | Navbar text; secondary links |
+| `ok` / `ok-soft` | `#78C595` / `#1B3326` | Confirmed |
+| `unsure` / `unsure-soft` | `#EDB04A` / `#392C14` | Please check |
+| `missing` / `missing-soft` | `#EE9188` / `#3E2220` | Missing or invalid |
+| `accent` / `accent-strong` / `focus` | `#B5AC9B` / `#EDE4D3` / `#EDE4D3` | Secondary, text, focus |
+
+### Contrast (WCAG ratios, computed; text needs 4.5, UI 3)
+
+| Pair | Light | Dark |
+|---|---|---|
+| ink (`charcoal-900`) on page / card / sand-200 / paper | 13.5 / 14.7 / 11.9 / 15.2 | 14.0 / 12.7 / 11.1 / 13.3 |
+| `charcoal-600` on page / card / sand-200 / paper | 6.8 / 7.4 / 6.0 / 7.7 | 7.9 / 7.1 / 6.3 / 7.5 |
+| `on-brand` on `brand` (hover) | 13.5 (10.1) | 14.0 (16.1) |
+| `on-navbar` on `navbar` (hover) | 13.5 (10.1) | 11.8 (9.5) |
+| `on-navbar-muted` on `navbar` (hover) | 9.4 (7.0) | 7.2 (5.8) |
+| `stone-500` on page / card / paper / sand-200 (UI, 3:1) | 4.0 / 4.4 / 4.6 / 3.6 | 4.8 / 4.3 / 4.5 / 3.8 |
+| focus ring on page (3:1) | 13.5 | 14.0 |
+| focus ring (`on-navbar`) on `navbar` | 13.5 | 11.8 |
+| `ok` on its soft / on page | 5.8 / 6.0 | 6.6 / 8.6 |
+| `unsure` on its soft / on page | 5.6 / 5.7 | 7.1 / 9.2 |
+| `missing` on its soft / on page | 5.6 / 6.0 | 6.2 / 7.6 |
+| navbar edge against page (shape) | 13.5 | 1.2 plus a 1.9 border |
+
+`sand-300` and `navbar-border` are decorative hairlines (1.5 to 1.9); controls use `stone-500`.
+
+### Navbar spec
+
+Charcoal in both themes (`.navbar` in `globals.css`: `navbar` fill, `on-navbar` text, 1 px
+`navbar-border` underneath), the same bar in the app header, the landing nav and the footer.
+Nav buttons are 48 px, text and icons `on-navbar`, hover and current page `navbar-hover`, the
+underline grows from the centre in `currentColor`. The focus ring is sand with a 2 px offset
+(`--color-focus` is redefined to `on-navbar` inside the bar). The language select is a bordered
+charcoal field with sand text. The Logo takes `onDark`, which swaps its two colours (sand nib,
+charcoal vent). The landing bar is a solid charcoal bar that floats 16 px off the top edge, centred and sized to its content (full width on phones), 16 px outer radius with 12 px controls, no blur. It condenses (scale and lift, transform only) once the page scrolls; its "Start" button is sand. Below 768 px the toggle opens a full height charcoal panel whose links rise 24 px while fading in, 60 ms apart (compressed so the sequence ends by 400 ms).
 
 The primary button is `brand` fill with an `on-brand` label in both themes.
 Print always uses the light palette on white, whatever the screen theme.
@@ -94,7 +132,7 @@ Print always uses the light palette on white, whatever the screen theme.
 
 Files live in `app/fonts/` and are committed; the Docker build never reaches the network.
 Stack order is Latin first, then the script face, so mixed strings keep Latin digits.
-Body copy is never below 16 px. Nothing heavier than semibold (600). No italics anywhere;
+Body copy is never below 16 px. Nothing heavier than semibold (600), with one recorded exception: the landing hero Heading 1 is bold (700), by the owner's request. Nothing else is above 600. No italics anywhere;
 `em`/`i` are normalised to upright.
 
 | Token | Size / line | Use |
@@ -107,6 +145,8 @@ Body copy is never below 16 px. Nothing heavier than semibold (600). No italics 
 | `text-body` | 16 / 26 | Field values, banners, body |
 | `text-label` | 14 / 20 | Field labels, hints, chips |
 | `text-meta` | 12 / 18 | Timestamps only, never field content |
+
+Landing text styles (`app/components/landing/type.css`, from the landing-page-design skill): `heading-1` to `heading-6`, `title-1` to `title-5`, `body-1` to `body-7`, `button-lg/md/sm/xsm`, `caption-1` to `caption-5`, each defined once on Tailwind scale steps. Headings step down one scale step on phones. `body-7` (18/28 regular) is a project addition for lead text. Heading 1 is bold (700), the only exception to the weight ceiling.
 
 Urdu is no longer a UI language; its font file and locale were removed.
 Devanagari and Tamil get more leading: `:root:lang(hi)` and `:root:lang(ta)` in `globals.css`
@@ -185,8 +225,8 @@ All are client components, typed, tokenised, and take their copy from props.
 App shell and screen components (`app/components/shell`, `screens`, `workspace`):
 
 - **Header**: logo, wordmark, `nav` with Today and Settings (underline grows from the centre on
-  hover), language select. 72 px tall, bottom border, not sticky. Wordmark hides under 25 rem when nav shows.
-- **PageTitle**: saffron rule (48 x 4 px), h1, one intro line. Used on Setup; the form panel repeats the rule.
+  hover), language select. 72 px tall, charcoal `.navbar` (see Navbar spec), not sticky. Wordmark hides under 25 rem when nav shows.
+- **PageTitle**: charcoal rule (48 x 4 px), h1, one intro line. Used on Setup; the form panel repeats the rule.
 - **Welcome** (`LanguagePicker`): two columns from 768 px. Start: mark, greeting in Devanagari, Latin
   and Tamil (art, `aria-hidden`), a form sketch built from bars. End: h1 and three 80 px language rows.
   Stacked on phones with the sketch hidden.
