@@ -260,9 +260,9 @@ docs/                   COMPLAINT-MODEL.md
 - Inbound (load, refresh, deep link, Back/Forward), `lib/app/useRouteSync.ts` resolves the path and dispatches `NAVIGATE {target, session?}` (or the existing `START`/`NEW_COMPLAINT`). `NAVIGATE` is legal only where the target is reachable: landing/language/setup before setup is done; after it the dashboard always, and a complaint screen only for a stored session that supports it (checklist needs a catalogue route, form and preview a form, next steps a route or form and not yet filed, the chat a not-yet-filed complaint). Ids are read from IndexedDB in the browser; a missing id goes to `/dashboard`. An illegal move is a no-op and the URL is replaced, never pushed, so URL and state cannot loop. Back/Forward pass over entries the app can no longer show.
 - `app/[...slug]/page.tsx` checks only the shape of the path (unknown shapes get the branded 404) and serves the same client shell with a per-route English title and `noindex`. No cookies; the server stores and logs no ids.
 
-**Consequences.** Back, Forward, refresh and links work. A Back across a page reload may make Next reload that entry; it then resolves like a deep link. A returning user opening `/` sees the server-rendered landing for a moment before the dashboard replaces it.
+**Consequences.** Back, Forward, refresh and links work. A Back across a page reload may make Next reload that entry; it then resolves like a deep link. Opening or refreshing `/` always shows the landing page, even for a returning user (`GO_LANDING`); the Start button continues to the dashboard. Deep links such as `/dashboard` still open their screen.
 
-**Note (30 Nov 2026).** The landing is reachable on demand after setup: the header's Home (a real link to `/`) dispatches `GO_LANDING`, which shows the landing and keeps the session; a Back/Forward onto `/` does the same. Start on that landing returns to the dashboard. The load rule is unchanged: loading or refreshing `/` as a configured user opens `/dashboard`.
+**Note (30 Nov 2026).** The landing is the front door even after setup: the header's Home (a real link to `/`) dispatches `GO_LANDING`, which shows the landing and keeps the session; opening or refreshing `/` and Back/Forward onto `/` do the same. Start on that landing returns to the dashboard.
 
 ---
 

@@ -66,7 +66,7 @@ dashboard|in-app        → dashboard (as BACK_TO_DASHBOARD)
 landing (landingInApp) → as from the dashboard (Back/Forward into the app); never language/setup
 Same screen and same session, or anything else: no-op (same object).
 ```
-`/` on a load or refresh opens the dashboard for a configured user (unchanged); Back/Forward onto `/`, or the header's Home, shows the landing (`GO_LANDING`).
+`/` always shows the landing, on a first visit, a load or refresh, Back/Forward onto it, or the header's Home (`GO_LANDING` for a configured user; their open complaint stays saved). Start goes to `/dashboard`. Deep links such as `/dashboard` open their own screen.
 `/complaints/new` on a load or a link starts a fresh draft (`NEW_COMPLAINT`); on Back/Forward it resumes the in-memory draft whose id the history entry carries.
 
 ## Suggestion contract (`POST /api/suggest`)
